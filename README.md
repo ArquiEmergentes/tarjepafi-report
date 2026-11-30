@@ -1714,25 +1714,25 @@ Una vez concluidas las épicas, ahora podemos proceder a encapsular las múltipl
 
 | User Story ID | Título | Descripción | Criterios de aceptación | Relacionado con (Epic ID) |
 | :--- | :--- | :--- | :--- | :--- |
-| **US01** | Registro de Asistencia Estudiantil | Como estudiante, quiero poder pasar mi tarjeta por un lector al entrar al salón de clases, para que mi asistencia sea registrada automáticamente. | **Scenario:** Registro de asistencia en clase.<br>Dado que el estudiante pasa su tarjeta por el lector, y la clase ha comenzado, cuando la tarjeta es leída, entonces su asistencia se registra automáticamente. <br> **Scenario:** Tarjeta no registrada. Dado que el estudiante pasa una tarjeta no registrada, cuando el lector la procesa, entonces se muestra un mensaje de error y no se registra la asistencia. <br> **Scenario:** Asistencia duplicada. Dado que el estudiante ya registró su asistencia, cuando vuelve a pasar la tarjeta, entonces el sistema evita duplicar el registro.|**EP03**|
-| **US02** | Confirmación de Asistencia | Como estudiante, quiero que el lector muestre un mensaje de "Asistencia tomada" en la pantalla, para que sepa que mi asistencia ha sido registrada.| **Scenario:** Mensaje de confirmación.<br>Dado que el estudiante pasa su tarjeta, y la asistencia ha sido registrada, cuando el lector procesa la tarjeta, entonces se muestra el mensaje "Asistencia tomada". | **EP03** |
-| **US03** | Reserva de Espacios de Estudio | Como estudiante, quiero poder usar mi tarjeta para reservar espacios de estudio en la universidad, de modo que pueda planificar mejor mi tiempo. | **Scenario:** Reserva de un espacio.<br>Dado que el estudiante quiere reservar un espacio, y tiene su tarjeta, cuando pasa la tarjeta por el lector en el área de reserva, entonces se confirma la reserva en la pantalla. **Scenario:** Espacio no disponible.<br>Dado que el estudiante intenta reservar un espacio ocupado, cuando pasa su tarjeta, entonces se muestra un mensaje indicando que el espacio no está disponible. | **EP04** |
-| **US04** | Visualización del Horario de Clase | Como estudiante, quiero que la tarjeta me muestre el horario de la clase en la pantalla del lector al pasarla, para confirmar la información antes de entrar. | **Scenario:** Confirmación del horario.<br>Dado que el estudiante pasa su tarjeta, y está registrado para una clase, cuando la tarjeta es leída, entonces el horario de la clase se muestra en el lector. | **EP04** |
+| **US01** | Registro de Asistencia Estudiantil | Como estudiante, quiero pasar mi tarjeta por el lector del aula, para que mi asistencia quede registrada sin pasar lista. | **Scenario:** Marca antes de que llegue el docente.<br>Dado que hay una clase en curso y estoy matriculado, cuando paso mi tarjeta, entonces mi marca queda pendiente y el lector muestra "Asistencia tomada".<br>**Scenario:** Confirmación.<br>Dado que mi marca está pendiente, cuando el docente pasa su tarjeta, entonces queda como presente o tardanza según mi hora de llegada.<br>**Scenario:** Tarjeta no registrada.<br>Dado que la tarjeta no está registrada, cuando el lector la procesa, entonces muestra "Tarjeta no registrada" y no registra asistencia.<br>**Scenario:** Asistencia duplicada.<br>Dado que ya registré mi asistencia, cuando vuelvo a pasar la tarjeta, entonces el sistema informa que ya fue registrada y no la duplica. | **EP03** |
+| **US02** | Confirmación de Asistencia | Como estudiante, quiero que el lector muestre "Asistencia tomada" junto con el curso y su horario, para confirmar que mi asistencia se registró en la clase correcta. | **Scenario:** Mensaje de confirmación.<br>Dado que paso mi tarjeta durante una clase en la que estoy matriculado, cuando se procesa la lectura, entonces el lector muestra "Asistencia tomada", el curso y la hora de inicio y fin.<br>**Scenario:** Sin clase en curso.<br>Dado que no hay clase en el aula, cuando paso mi tarjeta, entonces el lector informa que no hay una clase en curso. | **EP03** |
+| **US03** | Activación de Reservas de Espacios de Estudio | Como estudiante, quiero activar mi reserva pasando mi tarjeta por el lector del cubículo, para confirmar mi presencia y usar el espacio. | **Scenario:** Activación.<br>Dado que tengo una reserva confirmada, cuando paso mi tarjeta entre su inicio y los 10 minutos siguientes, entonces la reserva se activa, el espacio queda ocupado y el lector muestra hasta qué hora es mío.<br>**Scenario:** Antes de la hora.<br>Dado que mi reserva aún no comienza, cuando paso mi tarjeta, entonces el lector indica la hora de inicio.<br>**Scenario:** Sin reserva.<br>Dado que no tengo una reserva para ese espacio, cuando paso mi tarjeta, entonces el lector lo informa y el acceso queda denegado. | **EP04** |
+| **US04** | Visualización de Reportes Administrativos | Como personal administrativo, quiero generar reportes con la información recogida por los lectores, para conocer la asistencia y la afluencia del campus. | **Scenario:** Generación.<br>Dado que elijo un reporte semanal, mensual o semestral, cuando lo solicito, entonces el sistema lo genera y muestra la tasa de asistencia, los accesos concedidos y denegados, la hora de mayor afluencia y los lectores con incidencias.<br>**Scenario:** Detalle por día.<br>Dado que el reporte está generado, cuando lo abro, entonces veo las cifras de cada día con actividad.<br>**Scenario:** Periodo inválido.<br>Dado que la fecha inicial es posterior a la final, cuando solicito el reporte, entonces el sistema lo rechaza. | **EP05** |
 | **US05** | Uso en dispositivos moviles | Como visitante, quiero un diseño de la Landing Page funcional en dispositivos moviles, para visitar la pagina desde mi celular. | **Scenario:** Visualizacion en celulares.<br>Dado que el visitante ingresa desde un dispositivo móvil, cuando navega por la Landing Page, entonces el contenido se adapta correctamente al tamaño de la pantalla. | **EP01** |
 | **US06** | Acceso Multicentro con la Tarjeta | Como estudiante, quiero que la tarjeta funcione en múltiples puntos de acceso, como bibliotecas y laboratorios, para facilitar mi acceso a los recursos. | **Scenario:** Acceso a múltiples áreas.<br>Dado que el estudiante usa la tarjeta en diferentes puntos, y está autorizado para acceder, cuando pasa la tarjeta por el lector, entonces se le permite el acceso.**Scenario:** Acceso no autorizado.<br> Dado que el estudiante no tiene permisos, cuando pasa su tarjeta, entonces se deniega el acceso. | **EP04** |
-| **US07** | Participación en Eventos Universitarios | Como estudiante, quiero que la tarjeta me permita acceder a eventos universitarios, para participar en actividades extracurriculares. | **Scenario:** Acceso a eventos.<br>Dado que hay un evento universitario, y el estudiante tiene su tarjeta, cuando pasa la tarjeta por el lector en la entrada, entonces se permite su entrada al evento. | **EP04** |
-| **US08** | Identificación Estudiantil | Como estudiante, quiero que la tarjeta funcione como una forma de identificación, para ser reconocido fácilmente por el personal académico. | **Scenario:** Identificación al personal.<br>Dado que el estudiante presenta su tarjeta, y es abordado por el personal, cuando la tarjeta es leída, entonces su identidad es verificada. | **EP02** |
+| **US07** | Acceso a Recintos de Eventos | Como estudiante, quiero que mi tarjeta me permita ingresar a los recintos de eventos universitarios, para participar en actividades extracurriculares. | **Scenario:** Acceso autorizado.<br>Dado que un recinto de eventos admite mi rol o mi tarjeta tiene un permiso para él, cuando paso la tarjeta por su lector, entonces se muestra "Acceso concedido" y se registra el ingreso.<br>**Scenario:** Acceso no autorizado.<br>Dado que no tengo permiso para el recinto, cuando paso la tarjeta, entonces se muestra "Acceso denegado" y se registra el intento. | **EP04** |
+| **US08** | Identificación del Titular de una Tarjeta | Como personal administrativo, quiero consultar a quién pertenece una tarjeta, para verificar la identidad de la persona que la presenta. | **Scenario:** Tarjeta registrada.<br>Dado que conozco el UID o la leí en un lector, cuando la busco, entonces veo nombre, código, rol, programa y estado de la tarjeta.<br>**Scenario:** Tarjeta desconocida.<br>Dado que el UID no está registrado, cuando lo busco, entonces el sistema no devuelve ningún titular. | **EP02** |
 | **US09** | Sección de Preguntas Frecuentes (FAQ) | Como visitante, quiero consultar una sección de Preguntas Frecuentes en la Landing Page, para resolver dudas comunes sobre el funcionamiento y los costos de TarjePAFI de manera inmediata. | **Scenario:** Resolución de dudas autónoma.<br>Dado que el visitante tiene dudas sobre la implementación, cuando hace clic en una pregunta de la sección FAQ, entonces se despliega la respuesta correspondiente de forma clara y concisa. | **EP01** |
 | **US10** | Baja de Tarjeta para Estudiantes Retirados | Como administrador, quiero poder dar de baja una tarjeta de un estudiante que se ha retirado de la universidad, para asegurar que ya no tenga acceso a los servicios. | **Scenario:** Baja de tarjeta.<br>Dado que un estudiante se ha retirado, y el administrador lo registra, cuando se da de baja la tarjeta, entonces el acceso a los servicios se cancela.<br>**Scenario:** Tarjeta desactivada.<br>Dado que el administrador da de baja una tarjeta, cuando el estudiante intenta utilizarla, entonces el sistema rechaza el acceso.<br>**Scenario:** Confirmación de baja.<br>Dado que el administrador confirma la operación, cuando se procesa la baja, entonces el estado de la tarjeta cambia a "Desactivada". | **EP05** |
 | **US11** | Vinculación a Base de Datos | Como administrador, quiero que la tarjeta esté vinculada a la base de datos de estudiantes, para poder gestionar fácilmente su estado. | **Scenario:** Gestión de tarjetas.<br>Dado que la tarjeta está vinculada a un estudiante, y se actualiza la base de datos, cuando se registra un cambio, entonces la información de la tarjeta se actualiza automáticamente.<br> **Scenario:** Estudiante no encontrado.<br> Dado que la tarjeta no está vinculada a un estudiante, cuando se intenta actualizar la información, entonces el sistema muestra un mensaje de error.| **EP05** |
 | **US12** | Control de Acceso en Áreas Restringidas | Como administrador, quiero que la tarjeta proporcione un mensaje en el lector cuando un estudiante accede a un área restringida, para garantizar que solo los autorizados ingresen. | **Scenario:** Control de acceso.<br>Dado que un estudiante intenta acceder a un área restringida, y su tarjeta es leída, cuando no tiene permiso, entonces se muestra un mensaje de "Acceso denegado".<br>**Scenario:** Acceso autorizado.<br> Dado que el estudiante tiene permiso para ingresar, cuando pasa su tarjeta, entonces se muestra el mensaje "Acceso concedido". | **EP05** |
 | **US13** | Reactivación de Tarjetas | Como administrador, quiero tener la opción de reactivar una tarjeta si un estudiante vuelve a inscribirse, para facilitar su regreso. | **Scenario:** Reactivación de tarjeta.<br>Dado que un estudiante se reincorpora, y la tarjeta fue desactivada, cuando el administrador la reactiva, entonces el estudiante puede usarla nuevamente. | **EP05** |
 | **US14** | Personalización de Permisos de Acceso | Como administrador, quiero poder personalizar los permisos de acceso de cada tarjeta según el rol, para mantener un control adecuado. | **Scenario:** Permisos de acceso.<br>Dado que el administrador personaliza los permisos, y los asigna a una tarjeta, cuando la tarjeta es leída, entonces se verifica el acceso según los permisos.<br>**Scenario:** Permiso actualizado.<br> Dado que el administrador modifica los permisos de una tarjeta, cuando guarda los cambios, entonces los nuevos permisos se aplican.<br>**Scenario:** Usuario sin permiso.<br>Dado que el usuario no tiene autorización para un área, cuando intenta ingresar, entonces el sistema rechaza el acceso. | **EP05** |
-| **US15** | Desactivación Automática de Tarjetas | Como administrador, quiero que las tarjetas se desactiven automáticamente si un estudiante no completa su matrícula a tiempo, para mantener la seguridad. | **Scenario:** Desactivación automática.<br>Dado que un estudiante no completa su matrícula, y la fecha límite ha pasado, cuando el sistema verifica la matrícula, entonces la tarjeta se desactiva automáticamente.<br>**Scenario:** Matrícula completada.<br>Dado que el estudiante completa su matrícula antes de la fecha límite, cuando el sistema verifica su estado, entonces la tarjeta permanece activa. | **EP05** |
+| **US15** | Desactivación de Tarjetas por Matrícula Incompleta | Como administrador, quiero que se desactiven las tarjetas de los estudiantes que no completan su matrícula a tiempo, para mantener la seguridad. | **Scenario:** Vista previa.<br>Dado que venció la fecha límite, cuando consulto la verificación, entonces veo qué tarjetas se desactivarían sin cambiar ninguna.<br>**Scenario:** Desactivación.<br>Dado que venció la fecha límite, cuando se ejecuta la verificación (la tarea diaria o el administrador), entonces las tarjetas activas de estudiantes con matrícula pendiente se desactivan y queda el motivo en el historial.<br>**Scenario:** Matrícula completada o plazo vigente.<br>Dado que el estudiante completó su matrícula o la fecha límite no ha pasado, cuando se ejecuta la verificación, entonces su tarjeta permanece activa. | **EP05** |
 | **US16** | Registro de Asistencia Docente | Como profesor, quiero que la tarjeta guarde automáticamente la asistencia de los estudiantes que pasaron su tarjeta previamente cuando pase mi tarjeta por el lector, para ahorrar tiempo en el proceso de toma de asistencia. | **Scenario:** Registro de asistencia docente.<br>Dado que el profesor pasa su tarjeta al inicio de clase, y los estudiantes están presentes, cuando la tarjeta es leída, entonces se registra automáticamente la asistencia.<br>**Scenario:** Sin estudiantes registrados.<br> Dado que ningún estudiante pasó su tarjeta, cuando el profesor inicia la sesión, entonces el sistema informa que no existen asistencias registradas. | **EP03** |
-| **US17** | Registro de Horas de Trabajo | Como profesor, quiero que al finalizar la clase, al pasar de nuevo mi tarjeta por el lector, se registre mi salida, para tener un registro completo de mis horas trabajadas. | **Scenario:** Registro de horas trabajadas.<br>Dado que el profesor pasa su tarjeta al finalizar la clase, y el lector está activo, cuando la tarjeta es leída, entonces se registra la hora de salida.<br>**Scenario:** Registro de salida.<br> Dado que el profesor registró su entrada, cuando pasa nuevamente su tarjeta al finalizar la clase, entonces se registra la hora de salida.<br>**Scenario:** Sin registro de entrada.<br> Dado que el profesor no registró su entrada, cuando intenta registrar su salida, entonces el sistema muestra un mensaje de error. | **EP03** |
+| **US17** | Registro de Horas de Dictado | Como profesor, quiero que al pasar de nuevo mi tarjeta al finalizar la clase se registre mi salida, para tener completo el tiempo que dicté. | **Scenario:** Registro de salida.<br>Dado que registré mi llegada, cuando paso la tarjeta por segunda vez, entonces se registra la salida, se calcula la duración y la sesión se cierra.<br>**Scenario:** Salida duplicada.<br>Dado que ya registré mi salida, cuando paso la tarjeta otra vez, entonces el sistema informa que ya fue registrada.<br>**Scenario:** Sin clase asignada.<br>Dado que no tengo una clase en esa aula y hora, cuando paso la tarjeta, entonces el lector lo informa. | **EP03** |
 | **US18** | Confirmación de Registro de Asistencia | Como profesor, quiero que el sistema muestre un mensaje que confirme que mi asistencia ha sido registrada, para tener la seguridad de que el proceso se ha completado. | **Scenario:** Confirmación de asistencia.<br>Dado que el profesor pasa su tarjeta, y la asistencia ha sido registrada, cuando el lector procesa la tarjeta, entonces se muestra un mensaje de confirmación. | **EP03** |
-| **US19** | Consulta de Horas Trabajadas | Como trabajador, quiero que el lector muestre mis horas acumuladas de trabajo al final de cada semana, para poder revisar y gestionar mejor mi tiempo. | **Scenario:** Revisión de horas.<br>Dado que el trabajador pasa su tarjeta, y el lector tiene acceso a datos acumulados, cuando la tarjeta sea leída, entonces se muestran las horas acumuladas de trabajo.<br>**Scenario:** Consulta sin registros.<br>Dado que el trabajador no tiene horas registradas, cuando consulta su resumen semanal, entonces el sistema indica que no existen registros. | **EP03** |
+| **US19** | Consulta de Horas Trabajadas | Como administrador, quiero consultar las jornadas y permanencias en el campus de cada persona, para revisar las horas trabajadas. | **Scenario:** Consulta con registros.<br>Dado que un trabajador tiene entradas y salidas, cuando consulto sus permanencias en un rango de fechas, entonces veo cada una con su duración y el total de minutos.<br>**Scenario:** Jornada abierta.<br>Dado que aún no registra su salida, cuando consulto, entonces aparece abierta y no suma al total.<br>**Scenario:** Sin registros.<br>Dado que no hay registros en el rango, cuando consulto, entonces la lista está vacía y el total es cero. | **EP03** |
 | **US20** | Historial de Asistencia Docente | Como profesor, quiero que se registre la hora y fecha exacta en que escaneo mi tarjeta, para tener un historial preciso de mi asistencia. | **Scenario:** Registro de asistencia docente.<br>Dado que el profesor escanea su tarjeta, y se registra la hora y fecha, cuando se consulta el historial, entonces se muestra el registro de asistencia.<br>**Scenario:** Historial vacío.<br> Dado que no existen registros, cuando el profesor consulta su historial, entonces se muestra un mensaje indicando que no hay información disponible. | **EP03** |
 | **US21** | Registro de Asistencia en Reuniones | Como profesor, quiero que mi tarjeta me permita marcar mi asistencia a reuniones o capacitaciones, para llevar un control integral de mi tiempo. | **Scenario:** Registro en reuniones.<br>Dado que el profesor asiste a una reunión, y pasa su tarjeta al inicio, cuando la tarjeta es leída, entonces se registra su asistencia a la reunión. | **EP03** |
 | **US22** | Registro de Llegada a Clases | Como profesor, quiero que, al pasar mi tarjeta por el lector al inicio de la clase, se registre automáticamente mi llegada, para llevar un control de mis horas de trabajo. | **Scenario:** Registro de llegada.<br>Dado que el profesor pasa su tarjeta al inicio de la clase, y el lector está activo, cuando la tarjeta es leída, entonces se registra la hora de llegada.<br>**Scenario:** Fuera del horario.<br>Dado que no existe una clase programada, cuando el profesor pasa su tarjeta, entonces el sistema muestra un mensaje informativo. | **EP03** |
@@ -1742,36 +1742,45 @@ Una vez concluidas las épicas, ahora podemos proceder a encapsular las múltipl
 | **US26** | Visualización de Funcionalidades | Como visitante de la web, quiero ver una sección clara con las funcionalidades principales de TarjePAFI en la Landing Page, para entender rápidamente qué ofrece el producto antes de adquirirlo. | **Scenario:** Exploración de características.<br>Dado que el visitante entra a la Landing Page, cuando navega hacia la sección de beneficios, entonces puede leer un resumen claro de las funciones del sistema. | **EP01** |
 | **US27** | Acceso a Contacto y Soporte | Como visitante, quiero tener un botón de contacto visible en la Landing Page, para poder enviar mis dudas al equipo de TarjePAFI de manera rápida. | **Scenario:** Envío de consultas.<br>Dado que el usuario tiene dudas sobre el servicio, cuando hace clic en el botón de contacto, entonces se despliega un formulario o enlace directo para comunicarse con el equipo. | **EP01** |
 | **US28** | Liberacion de Reserva | Como administrador, quiero que los espacios reservados se liberen luego de 10 minutos, para que sean usados por un estudiante usuario que quiera reservar el espacio | **Scenario:** Espacio liberao.<br>Dado que el estudiante no llegue a tiempo a su reserva, cuando pasen 10 minutos desde su inicio, entonces el sistema liberar automaticamente el espacio resevrado. | **EP04** |
+| **US29** | Gestión de Reservas | Como administrador, quiero reservar un espacio de estudio para un estudiante y cancelar reservas, para ordenar su uso. | **Scenario:** Reserva.<br>Dado que el espacio requiere reserva y la franja futura está libre, cuando registro la reserva, entonces queda confirmada.<br>**Scenario:** Cruce de horario.<br>Dado que la franja se cruza con otra reserva, cuando la registro, entonces el sistema la rechaza.<br>**Scenario:** Cancelación.<br>Dado que la reserva está confirmada, cuando la cancelo, entonces la franja queda libre. | **EP04** |
+| **US30** | Panel del Día | Como administrador, quiero ver la actividad del día en un panel, para conocer el estado del campus. | **Scenario:** Cifras del día.<br>Dado que hay actividad, cuando consulto el panel, entonces veo la asistencia por estado, los accesos concedidos y denegados, las lecturas por hora, las más recientes y los lectores con incidencias. | **EP05** |
+| **US31** | Supervisión de Lectores e Incidencias | Como administrador, quiero enterarme cuando un lector deja de funcionar, para atenderlo. | **Scenario:** Lector sin comunicación.<br>Dado que un lector no envía señales durante más de tres intervalos, cuando el sistema lo evalúa, entonces lo marca desconectado y abre una incidencia.<br>**Scenario:** Resolución.<br>Dado que hay una incidencia abierta, cuando la marco como resuelta, entonces queda con su fecha de cierre. | **EP05** |
+| **US32** | Corrección y Justificación de Asistencia | Como profesor, quiero corregir o justificar la asistencia de mis estudiantes, para que el registro sea correcto. | **Scenario:** Corrección con motivo.<br>Dado que la sesión es mía y ya comenzó, cuando cambio el estado de un estudiante indicando el motivo, entonces se guarda quién lo cambió, cuándo y por qué.<br>**Scenario:** Sin motivo.<br>Dado que no indico un motivo, cuando intento guardar, entonces el sistema lo rechaza. | **EP03** |
+| **US33** | Bloqueo y Pérdida de Tarjetas | Como administrador, quiero bloquear una tarjeta o reportarla como perdida, para impedir su uso y conservar su historial. | **Scenario:** Bloqueo.<br>Dado que la tarjeta está activa, cuando la bloqueo indicando una nota, entonces sus lecturas se rechazan.<br>**Scenario:** Pérdida.<br>Dado que la tarjeta está activa, cuando la reporto como perdida, entonces cambia de estado y queda en el historial. | **EP05** |
 | **TS01** | Aprovisionamiento de cuentas administrativas | Como developer, quiero que el sistema cree automáticamente las cuentas administrativas iniciales al desplegarse, para que exista acceso a la plataforma sin un registro público. | **Scenario:** Creación inicial de administradores.<br>Dado que la base de datos no contiene cuentas administrativas, cuando se inicia la aplicación, entonces el AdminDataSeeder crea las cuentas con la contraseña cifrada en BCrypt y el rol ADMIN.<br>**Scenario:** Cuenta ya existente.<br>Dado que ya existe una cuenta con el mismo correo, cuando se inicia la aplicación, entonces el seeder omite su creación y no se generan duplicados. | **EP02** |
 | **TS02** | Endpoint de inicio de sesión | Como developer, quiero implementar el endpoint POST /api/v1/auth/sign-in, para que los administradores obtengan un token JWT con el que consumir la API. | **Scenario:** Credenciales válidas.<br>Dado que el administrador envía un correo y una contraseña registrados, cuando se procesa la solicitud, entonces la API responde 200 OK con un TokenResource que contiene el JWT.<br>**Scenario:** Credenciales inválidas.<br>Dado que la contraseña no coincide con el hash almacenado o el correo no existe, cuando se procesa la solicitud, entonces la API responde 401 Unauthorized sin indicar cuál de los datos es incorrecto.<br>**Scenario:** Correo con formato inválido.<br>Dado que el correo enviado no cumple el formato de EmailAddress, cuando se procesa la solicitud, entonces la API responde 400 Bad Request. | **EP02** |
 | **TS03** | Filtro de autenticación y autorización JWT | Como developer, quiero un filtro de seguridad que valide el JWT y el rol en cada endpoint protegido, para que solo el personal autorizado acceda a las operaciones administrativas. | **Scenario:** Token válido con rol permitido.<br>Dado que la solicitud incluye un JWT válido en la cabecera Authorization: Bearer con un rol permitido, cuando llega a un endpoint protegido, entonces la solicitud se procesa normalmente.<br>**Scenario:** Token ausente o expirado.<br>Dado que la solicitud no incluye token o este expiró, cuando llega a un endpoint protegido, entonces la API responde 401 Unauthorized.<br>**Scenario:** Rol no permitido.<br>Dado que el token es válido pero su rol no tiene acceso a la operación, cuando llega al endpoint, entonces la API responde 403 Forbidden. | **EP02** |
-| **TS04** | Endpoint de perfil autenticado | Como developer, quiero implementar el endpoint GET /api/v1/auth/me, para que la aplicación web muestre los datos del administrador que inició sesión. | **Scenario:** Consulta de perfil.<br>Dado que el administrador tiene un token válido, cuando consulta GET /api/v1/auth/me, entonces la API responde 200 OK con un UserResource que no incluye la contraseña.<br>**Scenario:** Cuenta desactivada.<br>Dado que la cuenta del token tiene estado INACTIVE o SUSPENDED, cuando se consulta el perfil, entonces la API responde 403 Forbidden. | **EP02** |
-| **TS05** | Endpoint de registro de lectores IoT | Como developer, quiero implementar el endpoint POST /api/v1/iot/readers, para que los administradores den de alta los lectores NFC instalados en el campus. | **Scenario:** Registro exitoso.<br>Dado que el administrador envía readerId, name, deviceType, location y configurationProfile válidos, cuando se procesa la solicitud, entonces la API responde 201 Created con el lector registrado y se publica ReaderRegistered.<br>**Scenario:** Lector duplicado.<br>Dado que ya existe un lector con el mismo readerId, cuando se procesa la solicitud, entonces la API responde 409 Conflict.<br>**Scenario:** Datos incompletos.<br>Dado que falta la ubicación o el tipo de dispositivo, cuando se procesa la solicitud, entonces la API responde 400 Bad Request. | **EP05** |
+| **TS04** | Endpoint de perfil autenticado | Como developer, quiero implementar GET /api/v1/auth/me, para que la aplicación web restaure la sesión del usuario. | **Scenario:** Consulta de perfil.<br>Dado un token válido, cuando se consulta, entonces la API responde 200 OK con el usuario sin la contraseña.<br>**Scenario:** Cuenta desactivada.<br>Dado que el usuario fue desactivado después de iniciar sesión, cuando se consulta, entonces la API responde 401 Unauthorized. | **EP02** |
+| **TS05** | Endpoint de registro de lectores IoT | Como developer, quiero implementar POST /api/v1/iot/readers, para dar de alta los lectores NFC del campus. | **Scenario:** Registro exitoso.<br>Dado un id, name, deviceType, spaceId y configuration válidos, cuando se procesa, entonces responde 201 Created con el lector en estado REGISTERED y publica iot.reader-status-changed.<br>**Scenario:** Duplicado.<br>Dado un id ya registrado, entonces responde 409 Conflict.<br>**Scenario:** Datos inválidos.<br>Dado un id, configuración o campo inválido, entonces responde 400; si el espacio no existe, 404. | **EP05** |
 | **TS06** | Endpoint de consulta de lector IoT | Como developer, quiero implementar el endpoint GET /api/v1/iot/readers/{readerId}, para que los administradores consulten el estado y la ubicación de un lector. | **Scenario:** Lector existente.<br>Dado que el lector está registrado, cuando se consulta por su readerId, entonces la API responde 200 OK con su estado, ubicación y última comunicación (lastSeenAt).<br>**Scenario:** Lector inexistente.<br>Dado que el readerId no existe, cuando se consulta, entonces la API responde 404 Not Found. | **EP05** |
-| **TS07** | Endpoint de configuración de lector IoT | Como developer, quiero implementar el endpoint PATCH /api/v1/iot/readers/{readerId}/configuration, para que los administradores actualicen los parámetros de funcionamiento de un lector. | **Scenario:** Configuración válida.<br>Dado que el lector existe y el ConfigurationProfile enviado es válido, cuando se procesa la solicitud, entonces la API responde 200 OK con la nueva configuración y se publica DeviceConfigured.<br>**Scenario:** Configuración inválida.<br>Dado que el perfil enviado no cumple las reglas del dominio, cuando se procesa la solicitud, entonces la API responde 400 Bad Request y la configuración anterior se mantiene. | **EP05** |
-| **TS08** | Endpoints de activación y desactivación de lectores | Como developer, quiero implementar los endpoints POST /api/v1/iot/readers/{readerId}/activate y /deactivate, para que los administradores habiliten o retiren lectores de operación. | **Scenario:** Activación.<br>Dado que el lector está inactivo, cuando se invoca /activate, entonces la API responde 200 OK, el lector pasa a estado activo y se publica DeviceActivated.<br>**Scenario:** Desactivación.<br>Dado que el lector está activo, cuando se invoca /deactivate, entonces la API responde 200 OK, se publica DeviceDeactivated y sus lecturas posteriores dejan de generar CardTapEvent.<br>**Scenario:** Lector inexistente.<br>Dado que el readerId no existe, cuando se invoca cualquiera de los endpoints, entonces la API responde 404 Not Found. | **EP05** |
-| **TS09** | Endpoints de telemetría y salud de lectores | Como developer, quiero implementar los endpoints GET /api/v1/iot/readers/{readerId}/telemetry y /health, para que los administradores supervisen el funcionamiento de cada lector. | **Scenario:** Consulta de telemetría.<br>Dado que el lector tiene telemetría registrada, cuando se consulta /telemetry, entonces la API responde 200 OK con la lista ordenada por capturedAt.<br>**Scenario:** Sin telemetría.<br>Dado que el lector no ha enviado telemetría, cuando se consulta /telemetry, entonces la API responde 200 OK con una lista vacía.<br>**Scenario:** Consulta de salud.<br>Dado que el lector existe, cuando se consulta /health, entonces la API responde 200 OK con su estado de salud y su última comunicación. | **EP05** |
+| **TS07** | Endpoint de configuración de lector IoT | Como developer, quiero implementar PUT /api/v1/iot/readers/{readerId}/configuration, para actualizar los parámetros de un lector. | **Scenario:** Configuración válida.<br>Dado un lector existente y una configuración válida, entonces responde 200 OK con la nueva configuración.<br>**Scenario:** Configuración inválida.<br>Dado un perfil que incumple las reglas, entonces responde 400 con la lista de reglas incumplidas y se mantiene la anterior. | **EP05** |
+| **TS08** | Endpoints de activación y desactivación de lectores | Como developer, quiero implementar /activate y /deactivate sobre un lector, para habilitarlo o retirarlo. | **Scenario:** Activación.<br>Dado un lector REGISTERED o INACTIVE, cuando se invoca /activate, entonces pasa a ACTIVE y se publica iot.reader-status-changed.<br>**Scenario:** Desactivación.<br>Dado un lector ACTIVE, DEGRADED u OFFLINE, cuando se invoca /deactivate, entonces pasa a INACTIVE y sus lecturas se rechazan.<br>**Scenario:** Acción no permitida o lector inexistente.<br>Entonces responde 409 Conflict o 404 Not Found. | **EP05** |
+| **TS09** | Telemetría y mantenimiento de lectores | Como developer, quiero exponer la telemetría de un lector y su mantenimiento, para supervisar su funcionamiento. | **Scenario:** Telemetría.<br>Dado un lector con datos, cuando se consulta /telemetry, entonces responde 200 OK con las muestras de la más reciente a la más antigua; sin datos, lista vacía.<br>**Scenario:** Estado.<br>Dado un lector existente, cuando se consulta su detalle, entonces muestra estado, última comunicación, telemetría, incidencias y últimas lecturas.<br>**Scenario:** Mantenimiento.<br>Cuando se invoca /start-maintenance o /end-maintenance, entonces el lector entra o sale de mantenimiento. | **EP05** |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | Como developer, quiero que el DeviceEventConsumer reciba las lecturas de los lectores desde RabbitMQ y las traduzca con el DevicePayloadAdapter, para publicar un CardTapEvent independiente del hardware. | **Scenario:** Lectura válida.<br>Dado que un lector registrado y activo publica una lectura CardTapped, cuando el consumidor la procesa, entonces se publica un CardTapEvent con eventId, readerId, spaceId, cardUid y tappedAt en la routing key iot.card-tap.<br>**Scenario:** Lector no habilitado.<br>Dado que la lectura proviene de un lector no registrado o desactivado, cuando el consumidor la procesa, entonces la lectura se descarta, se registra la incidencia y no se publica CardTapEvent.<br>**Scenario:** Mensaje malformado.<br>Dado que el payload no puede ser interpretado por el adaptador, cuando fallan los reintentos, entonces el mensaje se envía a la dead-letter queue sin bloquear la cola. | **EP03** |
 | **TS11** | Procesamiento de heartbeats y detección de lectores desconectados | Como developer, quiero procesar los heartbeats y la telemetría de los lectores, para detectar automáticamente cuándo un lector deja de comunicarse. | **Scenario:** Heartbeat recibido.<br>Dado que un lector envía un heartbeat o telemetría, cuando se procesa el mensaje, entonces se actualiza su lastSeenAt y su estado de salud.<br>**Scenario:** Lector sin comunicación.<br>Dado que un lector supera el umbral de tiempo sin enviar heartbeats, cuando se evalúa su conectividad, entonces se marca como desconectado, se registra una incidencia y se publica DeviceOfflineDetected. | **EP05** |
-| **TS12** | Creación y cierre de sesiones de clase desde eventos académicos | Como developer, quiero consumir los eventos ClassSessionStarted y ClassSessionEnded, para que las sesiones de clase existan en el sistema antes de que se registren las marcaciones. | **Scenario:** Sesión iniciada.<br>Dado que llega un ClassSessionStarted con un externalSessionCode nuevo, cuando el consumidor lo procesa, entonces se crea una ClassSession en estado SCHEDULED.<br>**Scenario:** Evento repetido.<br>Dado que ya existe una sesión con el mismo externalSessionCode, cuando llega el mismo evento, entonces no se crea una sesión duplicada.<br>**Scenario:** Sesión finalizada.<br>Dado que llega un ClassSessionEnded de una sesión con ventana abierta, cuando el consumidor lo procesa, entonces la ventana de asistencia se cierra. | **EP03** |
-| **TS13** | Registro de asistencia a partir de CardTapEvent | Como developer, quiero que el CardTapEventConsumer de Academic Attendance convierta cada CardTapEvent en un RegisterAttendanceCommand, para registrar la asistencia sin intervención manual. | **Scenario:** Marcación válida.<br>Dado que un estudiante matriculado pasa su tarjeta dentro de la tolerancia de una sesión con ventana abierta, cuando se procesa el evento, entonces se persiste un AttendanceRecord PRESENT y se publica AttendanceRecorded.<br>**Scenario:** Marcación tardía.<br>Dado que la lectura ocurre después de la tolerancia pero con la ventana abierta, cuando se procesa el evento, entonces el registro queda LATE y se publica LateAttendanceDetected.<br>**Scenario:** Evento duplicado.<br>Dado que el eventId ya fue procesado, cuando el evento llega nuevamente, entonces se descarta sin crear otro registro.<br>**Scenario:** Tarjeta no válida o sin sesión.<br>Dado que la tarjeta no es válida o no hay sesión en el aula a esa hora, cuando se procesa el evento, entonces se publica AttendanceRejected con CARD_NOT_VALID o NO_ACTIVE_SESSION. | **EP03** |
-| **TS14** | Endpoints de apertura y cierre de la ventana de asistencia | Como developer, quiero implementar los endpoints POST /api/v1/class-sessions/{sessionId}/attendance-window/open y /close, para controlar manualmente la ventana de asistencia cuando sea necesario. | **Scenario:** Apertura de ventana.<br>Dado que la sesión está en estado SCHEDULED, cuando se invoca /open, entonces la API responde 200 OK con windowStatus OPEN y se publica AttendanceWindowOpened.<br>**Scenario:** Transición inválida.<br>Dado que se intenta cerrar una ventana que nunca se abrió o abrir una ventana cerrada, cuando se procesa la solicitud, entonces la API responde 409 Conflict.<br>**Scenario:** Sesión inexistente.<br>Dado que el sessionId no existe, cuando se invoca el endpoint, entonces la API responde 404 Not Found. | **EP03** |
-| **TS15** | Endpoint de registro manual de asistencia | Como developer, quiero implementar el endpoint POST /api/v1/attendance-records, para registrar marcaciones manuales y probar el flujo sin depender de un lector físico. | **Scenario:** Registro manual exitoso.<br>Dado que un administrador envía eventId, cardUid, classroomId y checkInTime válidos, cuando se procesa la solicitud, entonces la API responde 201 Created con el AttendanceRecordResource.<br>**Scenario:** Asistencia ya registrada.<br>Dado que el titular ya tiene una asistencia válida en la sesión, cuando se envía otra marcación, entonces la API responde 409 Conflict.<br>**Scenario:** Usuario no administrador.<br>Dado que el token no tiene rol ADMIN, cuando se invoca el endpoint, entonces la API responde 403 Forbidden. | **EP03** |
-| **TS16** | Endpoint de justificación de inasistencias | Como developer, quiero implementar el endpoint POST /api/v1/class-sessions/{sessionId}/justifications, para registrar justificaciones aprobadas de inasistencia. | **Scenario:** Justificación de una inasistencia.<br>Dado que el titular no tiene registro o tiene un registro REJECTED en la sesión, cuando se envía cardHolderId y reason, entonces la API responde 201 Created con el registro en estado JUSTIFIED.<br>**Scenario:** Registro ya asistido.<br>Dado que el registro del titular está PRESENT o LATE, cuando se intenta justificar, entonces la API responde 409 Conflict.<br>**Scenario:** Motivo inválido.<br>Dado que el motivo está vacío o supera los 255 caracteres, cuando se procesa la solicitud, entonces la API responde 400 Bad Request. | **EP03** |
-| **TS17** | Endpoints de consulta de asistencia | Como developer, quiero implementar los endpoints GET de asistencia por sesión, historial por titular y estado por titular, para que la aplicación web muestre la información registrada. | **Scenario:** Asistencia por sesión.<br>Dado que la sesión existe, cuando se consulta GET /api/v1/class-sessions/{sessionId}/attendance, entonces la API responde 200 OK con la lista de registros.<br>**Scenario:** Historial por rango.<br>Dado que se envían parámetros from y to válidos, cuando se consulta GET /api/v1/card-holders/{cardHolderId}/attendance-history, entonces la API responde 200 OK con los registros del rango, o una lista vacía si no hay registros.<br>**Scenario:** Rango inválido.<br>Dado que from es posterior a to, cuando se consulta el historial, entonces la API responde 400 Bad Request. | **EP03** |
-| **TS18** | Endpoints de gestión de espacios | Como developer, quiero implementar los endpoints POST /api/v1/admin/spaces y PATCH /api/v1/admin/spaces/{spaceId}/status, para que la administración registre espacios y cambie su estado operativo. | **Scenario:** Alta de espacio.<br>Dado que el administrador envía un CreateSpaceResource válido con un spaceType permitido (incluidos CAMPUS_EXIT y EVENT_VENUE), cuando se procesa la solicitud, entonces la API responde 201 Created con el espacio en estado AVAILABLE y ocupación 0.<br>**Scenario:** Código duplicado o capacidad inválida.<br>Dado que el spaceCode ya existe o la capacidad es menor o igual a 0, cuando se procesa la solicitud, entonces la API responde 409 Conflict o 400 Bad Request respectivamente.<br>**Scenario:** Cambio a mantenimiento.<br>Dado que el espacio existe, cuando se envía un UpdateSpaceStatusResource con estado MAINTENANCE, entonces la API responde 200 OK y las lecturas posteriores en ese espacio se deniegan con SPACE_IN_MAINTENANCE.<br>**Scenario:** Espacio inexistente.<br>Dado que el spaceId no existe, cuando se envía el cambio de estado, entonces la API responde 404 Not Found. | **EP05** |
-| **TS19** | Endpoints de consulta de espacios y aforo | Como developer, quiero implementar los endpoints GET /api/v1/admin/spaces, /{spaceId} y /{spaceId}/occupancy, para que la administración supervise los espacios y su ocupación en tiempo real. | **Scenario:** Listado de espacios.<br>Dado que existen espacios registrados, cuando se consulta GET /api/v1/admin/spaces, entonces la API responde 200 OK con todos los espacios y su estado.<br>**Scenario:** Consulta de aforo.<br>Dado que el espacio existe, cuando se consulta /occupancy, entonces la API responde 200 OK con capacity, currentOccupancy e isFull.<br>**Scenario:** Espacio inexistente.<br>Dado que el spaceId no existe, cuando se consulta, entonces la API responde 404 Not Found. | **EP04** |
-| **TS20** | Endpoints de registro y cancelación de reservas | Como developer, quiero implementar los endpoints POST /api/v1/admin/spaces/{spaceId}/reservations y POST /api/v1/admin/reservations/{reservationId}/cancel, para que la administración programe y cancele reservas. | **Scenario:** Reserva registrada.<br>Dado que el espacio tiene política RESERVATION_REQUIRED, el titular tiene una credencial vigente y la franja es futura y está libre, cuando se envía un CreateReservationResource válido, entonces la API responde 201 Created con la reserva CONFIRMED y checkInWindowEnd igual a startTime + 10 minutos, y se publica ReservationCreated.<br>**Scenario:** Cruce de franja.<br>Dado que ya existe una reserva del mismo espacio que se cruza con la franja, cuando se procesa la solicitud, entonces la API responde 409 Conflict.<br>**Scenario:** Espacio no reservable o titular inválido.<br>Dado que el espacio está en MAINTENANCE o no tiene política RESERVATION_REQUIRED, o el titular no tiene una credencial vigente, cuando se procesa la solicitud, entonces la API responde 422 Unprocessable Entity.<br>**Scenario:** Cancelación.<br>Dado que la reserva está CONFIRMED, cuando se invoca /cancel, entonces la API responde 200 OK con estado CANCELLED y se publica ReservationCancelled.<br>**Scenario:** Cancelación inválida.<br>Dado que la reserva está CHECKED_IN, COMPLETED, FORFEITED o CANCELLED, cuando se invoca /cancel, entonces la API responde 409 Conflict. | **EP04** |
-| **TS21** | Endpoints de consulta de reservas | Como developer, quiero implementar los endpoints GET /api/v1/admin/reservations/{reservationId}, /api/v1/admin/reservations/active y /api/v1/admin/spaces/{spaceId}/reservations, para que la administración consulte las reservas programadas, las que están en curso y el historial por espacio. | **Scenario:** Reserva existente.<br>Dado que la reserva existe, cuando se consulta por su ID, entonces la API responde 200 OK con su estado, franja y checkedInAt.<br>**Scenario:** Reservas activas.<br>Dado que hay reservas CONFIRMED o CHECKED_IN dentro de su franja, cuando se consulta /active, entonces la API responde 200 OK con las reservas de todo el campus, o una lista vacía si no hay ninguna.<br>**Scenario:** Historial por espacio.<br>Dado que se envían parámetros from y to válidos, cuando se consulta /api/v1/admin/spaces/{spaceId}/reservations, entonces la API responde 200 OK con las reservas del espacio en ese rango.<br>**Scenario:** Recurso inexistente o rango inválido.<br>Dado que el reservationId o el spaceId no existe, o from es posterior a to, cuando se consulta, entonces la API responde 404 Not Found o 400 Bad Request respectivamente. | **EP04** |
-| **TS22** | Control de acceso, permanencia y activación de reservas a partir de CardTapEvent | Como developer, quiero que el SpaceCardTapEventConsumer procese cada CardTapEvent según el tipo y la política del espacio, para validar ingresos, salidas, accesos a ambientes y check-in de reservas. | **Scenario:** Ingreso al campus.<br>Dado que un titular con credencial vigente pasa por un torniquete CAMPUS_ENTRANCE con aforo disponible, cuando se procesa el evento, entonces se incrementa la ocupación, se abre una CampusPresence, se guarda un AccessRecord GRANTED y se publica CampusEntryGranted.<br>**Scenario:** Salida del campus.<br>Dado que el titular tiene una permanencia abierta y pasa por un torniquete CAMPUS_EXIT, cuando se procesa el evento, entonces se reduce la ocupación, se cierra la permanencia y se publica CampusExitRecorded con la duración.<br>**Scenario:** Salida sin ingreso.<br>Dado que el titular no tiene una permanencia abierta, cuando pasa por un torniquete CAMPUS_EXIT, entonces se concede la salida sin calcular duración y se publica ExitWithoutEntryDetected.<br>**Scenario:** Zona restringida.<br>Dado que un estudiante pasa su tarjeta en un espacio RESTRICTED_STAFF_ONLY, cuando se procesa el evento, entonces se guarda un AccessRecord DENIED con UNAUTHORIZED_ROLE y se publica SpaceAccessDenied.<br>**Scenario:** Check-in de reserva.<br>Dado que el titular de una reserva CONFIRMED pasa su tarjeta en un espacio RESERVATION_REQUIRED dentro de los 10 minutos, cuando se procesa el evento, entonces la reserva pasa a CHECKED_IN, el espacio a OCCUPIED y se publican ReservationActivated y SpaceOccupied.<br>**Scenario:** Lectura fuera de alcance.<br>Dado que el lector pertenece a un aula (CLASSROOM), cuando se procesa el evento, entonces se descarta sin AccessRecord; si el lector no tiene un espacio asociado, el mensaje se envía a la dead-letter queue.<br>**Scenario:** Evento duplicado.<br>Dado que el eventId ya fue procesado, cuando el evento llega otra vez, entonces se descarta sin modificar el aforo. | **EP04** |
+| **TS12** | Cierre automático de sesiones de clase | Como developer, quiero un proceso que cierre las sesiones que nadie cerró, para completar el registro de asistencia. | **Scenario:** Cierre.<br>Dado que pasaron 15 minutos desde el fin de una sesión abierta, cuando se ejecuta el proceso, entonces queda FINISHED y se publica attendance.session-closed.<br>**Scenario:** Inasistencias.<br>Dado un estudiante matriculado sin marca, cuando se cierra la sesión, entonces se crea un registro ABSENT de origen SYSTEM. | **EP03** |
+| **TS13** | Registro de asistencia a partir de CardTapEvent | Como developer, quiero que Academic Attendance consuma cada CardTapEvent, para registrar la asistencia sin intervención manual. | **Scenario:** Marca de estudiante.<br>Dado un estudiante matriculado y una clase en curso (desde 15 minutos antes del inicio), entonces se persiste su registro PENDING, o PRESENT / LATE si el docente ya llegó, y se publica attendance.recorded.<br>**Scenario:** Llegada del docente.<br>Entonces la sesión inicia y las marcas pendientes se confirman según la tolerancia.<br>**Scenario:** Evento duplicado.<br>Dado un evento ya procesado, entonces no se crea otro registro.<br>**Scenario:** Sin sesión o sin matrícula.<br>Entonces el lector informa el motivo y se publica attendance.rejected. | **EP03** |
+| **TS14** | Endpoint de confirmación de marcas pendientes | Como developer, quiero implementar POST /api/v1/class-sessions/{sessionId}/confirm-pending, para que el docente confirme las marcas pendientes. | **Scenario:** Confirmación.<br>Dado una sesión iniciada con marcas PENDING, entonces responde 200 OK con la cantidad confirmada.<br>**Scenario:** No corresponde.<br>Dado una sesión no iniciada o sin pendientes, entonces responde 409 Conflict; si es de otro docente, 403. | **EP03** |
+| **TS15** | Endpoint de corrección de asistencia | Como developer, quiero implementar PUT /api/v1/class-sessions/{sessionId}/attendance/{studentId}, para que el docente fije el estado de un estudiante. | **Scenario:** Corrección.<br>Dado un estado y un motivo válidos, entonces responde 200 OK con el registro de origen TEACHER_EDIT.<br>**Scenario:** Datos inválidos.<br>Sin motivo, con más de 255 caracteres o con estado PENDING, responde 400.<br>**Scenario:** Reglas.<br>Sesión no iniciada: 409; estudiante no matriculado: 422; usuario no docente o sesión ajena: 403. | **EP03** |
+| **TS16** | Endpoint de justificación de inasistencias | Como developer, quiero implementar POST /api/v1/class-sessions/{sessionId}/attendance/{studentId}/justify, para que el docente justifique una inasistencia. | **Scenario:** Justificación.<br>Dado un motivo válido en una sesión iniciada del docente, entonces el registro queda JUSTIFIED.<br>**Scenario:** Motivo inválido.<br>Dado un motivo vacío o de más de 255 caracteres, entonces responde 400. | **EP03** |
+| **TS17** | Endpoints de consulta de asistencia del docente | Como developer, quiero exponer las sesiones, la asistencia y las reuniones del docente, para que la aplicación web las muestre. | **Scenario:** Sesiones y asistencia.<br>Cuando se consulta GET /api/v1/class-sessions/mine, /{sessionId} o /{sessionId}/attendance, entonces responde 200 OK; la asistencia admite el cursor after.<br>**Scenario:** Historial propio.<br>Cuando se consulta /attendance/mine o /meetings/mine, entonces responde 200 OK con sus registros o una lista vacía.<br>**Scenario:** Sesión ajena.<br>Entonces responde 403 Forbidden. | **EP03** |
+| **TS18** | Endpoints de gestión de espacios | Como developer, quiero implementar POST /api/v1/spaces y PATCH /api/v1/spaces/{spaceId}/status, para registrar espacios y cambiar su estado. | **Scenario:** Alta.<br>Dado datos válidos (incluye CAMPUS_EXIT y EVENT_VENUE), entonces responde 201 Created con el espacio AVAILABLE.<br>**Scenario:** Código duplicado o datos inválidos.<br>Entonces responde 409 o 400.<br>**Scenario:** Mantenimiento.<br>Dado el estado MAINTENANCE, entonces las lecturas posteriores se deniegan con SPACE_IN_MAINTENANCE.<br>**Scenario:** Espacio inexistente.<br>Entonces responde 404. | **EP05** |
+| **TS19** | Endpoints de consulta de espacios y aforo | Como developer, quiero exponer GET /api/v1/spaces, /{spaceId} y /{spaceId}/occupancy, para supervisar los espacios y el aforo del campus. | **Scenario:** Listado.<br>Entonces responde 200 OK con los espacios y su estado.<br>**Scenario:** Aforo del campus.<br>Dado un ingreso o salida del campus, cuando se consulta /occupancy, entonces responde capacity, currentOccupancy, isFull y tracked verdadero.<br>**Scenario:** Otros espacios.<br>Entonces tracked es falso.<br>**Scenario:** Inexistente.<br>Entonces responde 404. | **EP04** |
+| **TS20** | Endpoints de registro y cancelación de reservas | Como developer, quiero implementar POST /api/v1/spaces/{spaceId}/reservations y POST /api/v1/reservations/{reservationId}/cancel, para programar y cancelar reservas. | **Scenario:** Registro.<br>Dado un espacio RESERVATION_REQUIRED, un titular con credencial activa y rol admitido y una franja futura libre, entonces responde 201 con la reserva CONFIRMED y checkInWindowEnd = startTime + 10 minutos, y publica space.reservation-created.<br>**Scenario:** Cruce.<br>Entonces responde 409.<br>**Scenario:** No reservable o titular inválido.<br>Entonces responde 422.<br>**Scenario:** Cancelación.<br>Dada una reserva CONFIRMED, entonces queda CANCELLED; en otro estado, 409. | **EP04** |
+| **TS21** | Endpoints de consulta de reservas | Como developer, quiero exponer GET /api/v1/reservations/{reservationId}, /api/v1/reservations/active y /api/v1/spaces/{spaceId}/reservations, para consultar reservas. | **Scenario:** Por id y activas.<br>Entonces responde 200 OK con la reserva, o las vigentes del campus.<br>**Scenario:** Por espacio.<br>Con from y to opcionales, responde las reservas del rango.<br>**Scenario:** Errores.<br>Recurso inexistente: 404; rango inválido: 400. | **EP04** |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | Como developer, quiero que Space and Facility procese cada CardTapEvent según el tipo y la política del espacio, para validar accesos, jornadas y reservas. | **Scenario:** Torniquete.<br>Dado un titular autorizado, entonces se guarda un AccessRecord GRANTED y se publica space.access-granted; si es personal, se abre o cierra su jornada.<br>**Scenario:** Salida sin entrada.<br>Dado personal sin jornada registrada ese día, entonces el lector informa que no hay una entrada.<br>**Scenario:** Zona restringida.<br>Dado un rol no admitido y sin permiso propio, entonces se guarda DENIED con UNAUTHORIZED_ROLE.<br>**Scenario:** Check-in de reserva.<br>Dentro de los 10 minutos, la reserva pasa a CHECKED_IN y el espacio a OCCUPIED.<br>**Scenario:** Aulas y duplicados.<br>Las marcas de estudiantes y docentes en aulas las resuelve asistencia; un evento repetido no se registra dos veces. | **EP04** |
 | **TS23** | Liberación automática y cierre de reservas | Como developer, quiero un proceso programado que se ejecute cada minuto, dé por perdidas las reservas sin check-in tras 10 minutos y complete las reservas cuya franja terminó, para evitar el acaparamiento y mantener actualizado el estado de los espacios. | **Scenario:** Reserva vencida.<br>Dado que una reserva CONFIRMED superó su checkInWindowEnd sin check-in, cuando se ejecuta el ReservationToleranceScheduler, entonces la reserva pasa a FORFEITED, su franja queda disponible y se publica ReservationForfeited.<br>**Scenario:** Envío de correo.<br>Dado que una reserva fue dada por perdida, cuando termina la transacción, entonces se envía de forma asíncrona un correo de aviso al correo del titular obtenido del directorio.<br>**Scenario:** Falla del servicio de correo.<br>Dado que el servicio de correo no está disponible, cuando se intenta enviar el aviso, entonces la reserva se mantiene como FORFEITED y el error queda registrado.<br>**Scenario:** Reserva finalizada.<br>Dado que una reserva CHECKED_IN llegó a su endTime, cuando se ejecuta el scheduler, entonces la reserva pasa a COMPLETED, el espacio vuelve a AVAILABLE y se publica SpaceReleased. | **EP04** |
-| **TS24** | Ingesta de eventos al historial de datos | Como developer, quiero que Data Management consuma los eventos de IoT Monitoring, Academic Attendance y Space and Facility, para almacenarlos como registros históricos inmutables. | **Scenario:** Evento válido.<br>Dado que llega un evento de asistencia, acceso o lectura con todos sus datos, cuando el consumidor lo procesa, entonces se persiste un DataRecord REGISTERED con su sourceContext y dataType y se publica DataRegistered.<br>**Scenario:** Evento duplicado.<br>Dado que el eventId ya existe en data_records, cuando el evento llega otra vez, entonces se descarta sin crear otro registro.<br>**Scenario:** Evento inconsistente.<br>Dado que la combinación de sourceContext y dataType no es coherente o faltan datos obligatorios, cuando se procesa el evento, entonces se publica DataRegistrationError y el registro no se usa en reportes. | **EP05** |
-| **TS25** | Endpoints de consulta de registros históricos | Como developer, quiero implementar los endpoints GET /api/v1/data-records, /{dataRecordId}, /period y /type/{dataType}, para que el dashboard consulte la información almacenada. | **Scenario:** Consulta por periodo.<br>Dado que se envía un rango de fechas válido, cuando se consulta /period, entonces la API responde 200 OK con los registros cuyo occurredAt está dentro del rango.<br>**Scenario:** Tipo de dato inválido.<br>Dado que el dataType no pertenece a la enumeración, cuando se consulta /type/{dataType}, entonces la API responde 400 Bad Request.<br>**Scenario:** Registro inexistente.<br>Dado que el dataRecordId no existe, cuando se consulta, entonces la API responde 404 Not Found. | **EP05** |
-| **TS26** | Endpoints de generación de reportes | Como developer, quiero implementar los endpoints POST /api/v1/reports/weekly, /monthly y /semester, para que la administración solicite reportes consolidados. | **Scenario:** Solicitud aceptada.<br>Dado que el administrador envía un periodo válido, cuando se procesa la solicitud, entonces la API responde 202 Accepted con el reporte en estado GENERATING.<br>**Scenario:** Reporte completado.<br>Dado que la consolidación termina correctamente, cuando se completa la generación, entonces el reporte pasa a GENERATED con su summary y totalRecords, y se publica el evento del tipo de reporte.<br>**Scenario:** Periodo inválido.<br>Dado que periodStart es posterior a periodEnd, cuando se procesa la solicitud, entonces la API responde 400 Bad Request. | **EP05** |
-| **TS27** | Endpoints de consulta de reportes | Como developer, quiero implementar los endpoints GET /api/v1/reports, /{reportId}, /weekly, /monthly y /semester, para que el dashboard muestre los reportes generados. | **Scenario:** Listado de reportes.<br>Dado que existen reportes generados, cuando se consulta GET /api/v1/reports, entonces la API responde 200 OK con la lista ordenada por periodo.<br>**Scenario:** Detalle de reporte.<br>Dado que el reporte existe, cuando se consulta por su reportId, entonces la API responde 200 OK con su summary y estado.<br>**Scenario:** Reporte inexistente.<br>Dado que el reportId no existe, cuando se consulta, entonces la API responde 404 Not Found. | **EP05** |
-| **TS28** | Endpoint de cambio de política de acceso de un espacio | Como developer, quiero implementar el endpoint PATCH /api/v1/admin/spaces/{spaceId}/access-policy, para que la administración personalice qué roles pueden acceder a cada espacio. | **Scenario:** Cambio de política.<br>Dado que el espacio existe, cuando el administrador envía un UpdateSpaceAccessPolicyResource con una política válida, entonces la API responde 200 OK con la nueva accessPolicy y las lecturas posteriores se evalúan con ella.<br>**Scenario:** Política inválida.<br>Dado que la política enviada no pertenece a AccessPolicyType, cuando se procesa la solicitud, entonces la API responde 400 Bad Request y se mantiene la política anterior.<br>**Scenario:** Espacio inexistente.<br>Dado que el spaceId no existe, cuando se procesa la solicitud, entonces la API responde 404 Not Found. | **EP05** |
-| **TS29** | Adaptador del directorio de titulares | Como developer, quiero implementar el CardHolderDirectoryPort con un adaptador simulado sobre la tabla card_holders, para que Space and Facility resuelva el titular, su rol, su correo y la vigencia de su credencial sin depender de otro bounded context. | **Scenario:** Tarjeta registrada y vigente.<br>Dado que el cardUid existe en card_holders con credential_active verdadero, cuando se invoca findByCardUid, entonces se retorna un CardHolderSnapshot con cardHolderId, role, email y credentialActive verdadero.<br>**Scenario:** Credencial no vigente.<br>Dado que la credencial del titular está desactivada, cuando se invoca findByCardUid, entonces se retorna el CardHolderSnapshot con credentialActive falso y la política deniega el acceso con CARD_INACTIVE.<br>**Scenario:** Tarjeta no registrada.<br>Dado que el cardUid no existe en el directorio, cuando se invoca findByCardUid, entonces se retorna un resultado vacío y la lectura se registra como DENIED con CARD_INACTIVE. | **EP04** |
-| **TS30** | Endpoint de consulta de permanencias en el campus | Como developer, quiero implementar el endpoint GET /api/v1/admin/card-holders/{cardHolderId}/campus-presences, para que la administración consulte las entradas y salidas de un titular y sus horas acumuladas. | **Scenario:** Consulta por rango.<br>Dado que el titular tiene permanencias registradas, cuando se consulta con parámetros from y to válidos, entonces la API responde 200 OK con la lista de permanencias, la duración de cada una y el total de minutos de las permanencias cerradas.<br>**Scenario:** Permanencia abierta.<br>Dado que el titular aún no registra su salida, cuando se consulta el rango, entonces la permanencia aparece con estado OPEN y sin duración, y no se suma al total.<br>**Scenario:** Sin registros.<br>Dado que el titular no tiene permanencias en el rango, cuando se consulta, entonces la API responde 200 OK con una lista vacía y total 0.<br>**Scenario:** Rango inválido.<br>Dado que from es posterior a to, cuando se consulta, entonces la API responde 400 Bad Request. | **EP03** |
+| **TS24** | Ingesta de eventos al historial de datos | Como developer, quiero que Data Management consuma los eventos de IoT, asistencia, espacios y credenciales, para guardarlos como registros inmutables. | **Scenario:** Evento válido.<br>Entonces se persiste un DataRecord con su sourceContext y dataType.<br>**Scenario:** Duplicado.<br>Dado el mismo evento otra vez, no se registra de nuevo.<br>**Scenario:** Inconsistente.<br>Dado un evento sin sujeto o con un origen que no produce ese tipo, entonces va a la dead-letter queue y no se usa en reportes. | **EP05** |
+| **TS25** | Endpoints de registros históricos y panel | Como developer, quiero implementar GET /api/v1/data-records y GET /api/v1/dashboard, para consultar la información almacenada. | **Scenario:** Filtros.<br>Cuando se filtra por type, source, subjectId, from o to, entonces responde 200 OK con una página y su cursor.<br>**Scenario:** Filtro inválido.<br>Entonces responde 400.<br>**Scenario:** Panel.<br>Cuando se consulta /dashboard con una fecha, entonces responde las cifras de ese día. | **EP05** |
+| **TS26** | Endpoints de generación de reportes | Como developer, quiero implementar POST /api/v1/reports/{type} con weekly, monthly o semester, para solicitar reportes consolidados. | **Scenario:** Solicitud.<br>Entonces responde 202 Accepted con el reporte GENERATING.<br>**Scenario:** Completado.<br>Al terminar pasa a GENERATED con summary y totalRecords; si falla, ERROR.<br>**Scenario:** Tipo o periodo inválido.<br>Entonces responde 400. | **EP05** |
+| **TS27** | Endpoints de consulta de reportes | Como developer, quiero implementar GET /api/v1/reports y /{reportId}, para mostrar los reportes generados. | **Scenario:** Listado.<br>Entonces responde 200 OK, primero los que se están generando y luego los más recientes.<br>**Scenario:** Detalle.<br>Entonces responde el resumen y las cifras por día.<br>**Scenario:** Inexistente.<br>Entonces responde 404. | **EP05** |
+| **TS28** | Endpoint de cambio de política de acceso de un espacio | Como developer, quiero implementar PATCH /api/v1/spaces/{spaceId}/access-policy, para definir qué roles acceden a cada espacio. | **Scenario:** Cambio.<br>Dado accessPolicy y allowedRoles válidos, entonces responde 200 OK y las lecturas posteriores usan la nueva política.<br>**Scenario:** Inválido o inexistente.<br>Entonces responde 400 o 404. | **EP05** |
+| **TS29** | Puerto del directorio de titulares | Como developer, quiero implementar CardHolderDirectoryPort en el módulo de credenciales, para que otros contextos resuelvan titular, rol y vigencia sin tocar sus tablas. | **Scenario:** Vigente.<br>Dado un UID registrado y activo, entonces se retornan el titular y su estado.<br>**Scenario:** No vigente.<br>La lectura se rechaza con CARD_INACTIVE.<br>**Scenario:** No registrada.<br>Se retorna vacío y la lectura se rechaza con CARD_NOT_REGISTERED. | **EP04** |
+| **TS30** | Endpoint de permanencias en el campus | Como developer, quiero implementar GET /api/v1/card-holders/{cardHolderId}/campus-presences, para consultar entradas, salidas y horas acumuladas. | **Scenario:** Rango.<br>Entonces responde las permanencias, su duración y totalMinutes.<br>**Scenario:** Abierta.<br>Aparece OPEN, sin duración y sin sumar.<br>**Scenario:** Sin registros.<br>Lista vacía y total 0.<br>**Scenario:** Rango inválido.<br>Responde 400. | **EP03** |
+| **TS31** | Simulación de lecturas desde la API | Como developer, quiero implementar POST /api/v1/iot/readers/{readerId}/taps, para probar el flujo sin un lector físico. | **Scenario:** Lectura resuelta.<br>Responde 200 con el resultado; si tarda más de 3 segundos, 202 PENDING.<br>**Scenario:** UID inválido.<br>Responde 400. | **EP05** |
+| **TS32** | Bloqueo de inicio de sesión | Como developer, quiero limitar los intentos fallidos, para dificultar ataques de fuerza bruta. | **Scenario:** Bloqueo.<br>Dados 5 intentos fallidos de un correo (o 30 desde una dirección), entonces responde 429 con Retry-After durante 5 minutos. | **EP02** |
+| **TS33** | Documentación OpenAPI | Como developer, quiero publicar la API en Swagger con ejemplos, errores y autorización, para que el frontend la consuma. | **Scenario:** Consulta.<br>Cuando se abre Swagger UI, entonces cada campo tiene un ejemplo, cada ruta describe sus errores y se puede ingresar el token. | **EP05** |
+| **TS34** | Reloj simulado del campus | Como developer, quiero mover el reloj del campus en el entorno de demostración, para reproducir clases y reservas. | **Scenario:** Consulta y cambio.<br>Cualquier usuario autenticado consulta la hora; solo el administrador la cambia.<br>**Scenario:** Reloj real.<br>Cuando se intenta cambiar, responde 409. | **EP05** |
 
 ## 3.3. Impact Mapping.
 
@@ -1792,12 +1801,12 @@ Una vez concluidas las épicas, ahora podemos proceder a encapsular las múltipl
 | **2** | **US27** | Acceso a Contacto y Soporte | Como usuario interesado, quiero tener un botón de contacto visible en la Landing Page, para poder enviar mis dudas al equipo de TarjePafi de manera rápida. | 2 |
 | **3** | **US05** | Uso en Dispositivos Móviles | Como visitante, quiero un diseño de la Landing Page funcional en dispositivos móviles, para visitar la página desde mi celular. | 2 |
 | **4** | **US09** | Sección de Preguntas Frecuentes (FAQ) | Como visitante, quiero consultar una sección de Preguntas Frecuentes en la Landing Page, para resolver dudas comunes sobre el funcionamiento y los costos de TarjePAFI de manera inmediata. | 2 |
-| **5** | **TS05** | Endpoint de registro de lectores IoT | Como developer, quiero implementar el endpoint POST /api/v1/iot/readers, para que los administradores den de alta los lectores NFC instalados en el campus. | 5 |
+| **5** | **TS05** | Endpoint de registro de lectores IoT | Como developer, quiero implementar POST /api/v1/iot/readers, para dar de alta los lectores NFC del campus. | 5 |
 | **6** | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | Como developer, quiero que el DeviceEventConsumer reciba las lecturas de los lectores desde RabbitMQ y las traduzca con el DevicePayloadAdapter, para publicar un CardTapEvent independiente del hardware. | 8 |
-| **7** | **TS12** | Creación y cierre de sesiones de clase desde eventos académicos | Como developer, quiero consumir los eventos ClassSessionStarted y ClassSessionEnded, para que las sesiones de clase existan en el sistema antes de que se registren las marcaciones. | 3 |
-| **8** | **TS13** | Registro de asistencia a partir de CardTapEvent | Como developer, quiero que el CardTapEventConsumer de Academic Attendance convierta cada CardTapEvent en un RegisterAttendanceCommand, para registrar la asistencia sin intervención manual. | 8 |
-| **9** | **US01** | Registro de Asistencia Estudiantil | Como estudiante, quiero poder pasar mi tarjeta por un lector al entrar al salón de clases, para que mi asistencia sea registrada automáticamente. | 5 |
-| **10** | **US02** | Confirmación de Asistencia | Como estudiante, quiero que el lector muestre un mensaje de "Asistencia tomada" en la pantalla, para que sepa que mi asistencia ha sido registrada. | 2 |
+| **7** | **TS12** | Cierre automático de sesiones de clase | Como developer, quiero un proceso que cierre las sesiones que nadie cerró, para completar el registro de asistencia. | 3 |
+| **8** | **TS13** | Registro de asistencia a partir de CardTapEvent | Como developer, quiero que Academic Attendance consuma cada CardTapEvent, para registrar la asistencia sin intervención manual. | 8 |
+| **9** | **US01** | Registro de Asistencia Estudiantil | Como estudiante, quiero pasar mi tarjeta por el lector del aula, para que mi asistencia quede registrada sin pasar lista. | 5 |
+| **10** | **US02** | Confirmación de Asistencia | Como estudiante, quiero que el lector muestre "Asistencia tomada" junto con el curso y su horario, para confirmar que mi asistencia se registró en la clase correcta. | 2 |
 | **11** | **US16** | Registro de Asistencia Docente | Como profesor, quiero que la tarjeta registre automáticamente la asistencia de los estudiantes al pasarla por el lector, para ahorrar tiempo en el proceso de toma de asistencia. | 5 |
 | **12** | **US18** | Confirmación de Registro de Asistencia Docente | Como profesor, quiero que el sistema muestre un mensaje que confirme que mi asistencia ha sido registrada, para tener la seguridad de que el proceso se ha completado. | 2 |
 | **13** | **US22** | Registro de Llegada a Clases | Como profesor, quiero que, al pasar mi tarjeta por el lector al inicio de la clase, se registre automáticamente mi llegada, para llevar un control de mis horas de trabajo. | 3 |
@@ -1805,47 +1814,56 @@ Una vez concluidas las épicas, ahora podemos proceder a encapsular las múltipl
 | **15** | **TS01** | Aprovisionamiento de cuentas administrativas | Como developer, quiero que el sistema cree automáticamente las cuentas administrativas iniciales al desplegarse, para que exista acceso a la plataforma sin un registro público. | 2 |
 | **16** | **TS02** | Endpoint de inicio de sesión | Como developer, quiero implementar el endpoint POST /api/v1/auth/sign-in, para que los administradores obtengan un token JWT con el que consumir la API. | 3 |
 | **17** | **TS03** | Filtro de autenticación y autorización JWT | Como developer, quiero un filtro de seguridad que valide el JWT y el rol en cada endpoint protegido, para que solo el personal autorizado acceda a las operaciones administrativas. | 3 |
-| **18** | **TS18** | Endpoints de gestión de espacios | Como developer, quiero implementar los endpoints POST /api/v1/admin/spaces y PATCH /api/v1/admin/spaces/{spaceId}/status, para que la administración registre espacios y cambie su estado operativo. | 3 |
-| **19** | **TS29** | Adaptador del directorio de titulares | Como developer, quiero implementar el CardHolderDirectoryPort con un adaptador simulado sobre la tabla card_holders, para que Space and Facility resuelva el titular, su rol, su correo y la vigencia de su credencial sin depender de otro bounded context. | 3 |
-| **20** | **TS20** | Endpoints de registro y cancelación de reservas | Como developer, quiero implementar los endpoints POST /api/v1/admin/spaces/{spaceId}/reservations y POST /api/v1/admin/reservations/{reservationId}/cancel, para que la administración programe y cancele reservas. | 5 |
-| **21** | **TS22** | Control de acceso, permanencia y activación de reservas a partir de CardTapEvent | Como developer, quiero que el SpaceCardTapEventConsumer procese cada CardTapEvent según el tipo y la política del espacio, para validar ingresos, salidas, accesos a ambientes y check-in de reservas. | 8 |
-| **22** | **US03** | Reserva y Activación de Espacios de Estudio | Como estudiante, quiero usar mi tarjeta para acceder a mis reservas para usarlas y confirmar mi presencia física en el cubículo. | 5 |
+| **18** | **TS18** | Endpoints de gestión de espacios | Como developer, quiero implementar POST /api/v1/spaces y PATCH /api/v1/spaces/{spaceId}/status, para registrar espacios y cambiar su estado. | 3 |
+| **19** | **TS29** | Puerto del directorio de titulares | Como developer, quiero implementar CardHolderDirectoryPort en el módulo de credenciales, para que otros contextos resuelvan titular, rol y vigencia sin tocar sus tablas. | 3 |
+| **20** | **TS20** | Endpoints de registro y cancelación de reservas | Como developer, quiero implementar POST /api/v1/spaces/{spaceId}/reservations y POST /api/v1/reservations/{reservationId}/cancel, para programar y cancelar reservas. | 5 |
+| **21** | **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | Como developer, quiero que Space and Facility procese cada CardTapEvent según el tipo y la política del espacio, para validar accesos, jornadas y reservas. | 8 |
+| **22** | **US03** | Activación de Reservas de Espacios de Estudio | Como estudiante, quiero activar mi reserva pasando mi tarjeta por el lector del cubículo, para confirmar mi presencia y usar el espacio. | 5 |
 | **23** | **TS23** | Liberación automática y cierre de reservas | Como developer, quiero un proceso programado que se ejecute cada minuto, dé por perdidas las reservas sin check-in tras 10 minutos y complete las reservas cuya franja terminó, para evitar el acaparamiento y mantener actualizado el estado de los espacios. | 5 |
 | **24** | **US28** | Liberación de Reserva | Como administrador, quiero que los espacios reservados se liberen luego de 10 minutos, para que sean usados por un estudiante usuario que quiera reservar el espacio. | 3 |
 | **25** | **US06** | Acceso Multicentro con la Tarjeta | Como estudiante, quiero que la tarjeta funcione en múltiples puntos de acceso, como bibliotecas y laboratorios, para facilitar mi acceso a los recursos. | 3 |
-| **26** | **TS19** | Endpoints de consulta de espacios y aforo | Como developer, quiero implementar los endpoints GET /api/v1/admin/spaces, /{spaceId} y /{spaceId}/occupancy, para que la administración supervise los espacios y su ocupación en tiempo real. | 2 |
-| **27** | **TS21** | Endpoints de consulta de reservas | Como developer, quiero implementar los endpoints GET /api/v1/admin/reservations/{reservationId}, /api/v1/admin/reservations/active y /api/v1/admin/spaces/{spaceId}/reservations, para que la administración consulte las reservas programadas, las que están en curso y el historial por espacio. | 3 |
-| **28** | **TS24** | Ingesta de eventos al historial de datos | Como developer, quiero que Data Management consuma los eventos de IoT Monitoring, Academic Attendance y Space and Facility, para almacenarlos como registros históricos inmutables. | 5 |
-| **29** | **TS25** | Endpoints de consulta de registros históricos | Como developer, quiero implementar los endpoints GET /api/v1/data-records, /{dataRecordId}, /period y /type/{dataType}, para que el dashboard consulte la información almacenada. | 3 |
-| **30** | **US19** | Visualización de Horas Acumuladas en Espacios | Como administrador, quiero ver qué tantas horas se usan diferentes espacios, para poder revisar y gestionar mejor los recursos. | 3 |
-| **31** | **TS14** | Endpoints de apertura y cierre de la ventana de asistencia | Como developer, quiero implementar los endpoints POST /api/v1/class-sessions/{sessionId}/attendance-window/open y /close, para controlar manualmente la ventana de asistencia cuando sea necesario. | 3 |
+| **26** | **TS19** | Endpoints de consulta de espacios y aforo | Como developer, quiero exponer GET /api/v1/spaces, /{spaceId} y /{spaceId}/occupancy, para supervisar los espacios y el aforo del campus. | 2 |
+| **27** | **TS21** | Endpoints de consulta de reservas | Como developer, quiero exponer GET /api/v1/reservations/{reservationId}, /api/v1/reservations/active y /api/v1/spaces/{spaceId}/reservations, para consultar reservas. | 3 |
+| **28** | **TS24** | Ingesta de eventos al historial de datos | Como developer, quiero que Data Management consuma los eventos de IoT, asistencia, espacios y credenciales, para guardarlos como registros inmutables. | 5 |
+| **29** | **TS25** | Endpoints de registros históricos y panel | Como developer, quiero implementar GET /api/v1/data-records y GET /api/v1/dashboard, para consultar la información almacenada. | 3 |
+| **30** | **US19** | Consulta de Horas Trabajadas | Como administrador, quiero consultar las jornadas y permanencias en el campus de cada persona, para revisar las horas trabajadas. | 3 |
+| **31** | **TS14** | Endpoint de confirmación de marcas pendientes | Como developer, quiero implementar POST /api/v1/class-sessions/{sessionId}/confirm-pending, para que el docente confirme las marcas pendientes. | 3 |
 | **32** | **US23** | Registro de Duración de Clases | Como profesor, quiero que, al pasar la tarjeta por el lector al inicio y fin, se registre automáticamente la duración de la clase, para tener un control más preciso sobre el tiempo de enseñanza. | 3 |
-| **33** | **TS17** | Endpoints de consulta de asistencia | Como developer, quiero implementar los endpoints GET de asistencia por sesión, historial por titular y estado por titular, para que la aplicación web muestre la información registrada. | 3 |
+| **33** | **TS17** | Endpoints de consulta de asistencia del docente | Como developer, quiero exponer las sesiones, la asistencia y las reuniones del docente, para que la aplicación web las muestre. | 3 |
 | **34** | **US20** | Historial de Asistencia Docente | Como profesor, quiero que se registre la hora y fecha exacta en que escaneo mi tarjeta, para tener un historial preciso de mi asistencia. | 3 |
-| **35** | **TS30** | Endpoint de consulta de permanencias en el campus | Como developer, quiero implementar el endpoint GET /api/v1/admin/card-holders/{cardHolderId}/campus-presences, para que la administración consulte las entradas y salidas de un titular y sus horas acumuladas. | 3 |
-| **36** | **US17** | Registro de Horas de Trabajo del Personal | Como trabajador, quiero que al finalizar la jornada, al pasar de nuevo mi tarjeta por el lector, se registre mi salida, para tener un registro completo de mis horas trabajadas. | 3 |
+| **35** | **TS30** | Endpoint de permanencias en el campus | Como developer, quiero implementar GET /api/v1/card-holders/{cardHolderId}/campus-presences, para consultar entradas, salidas y horas acumuladas. | 3 |
+| **36** | **US17** | Registro de Horas de Dictado | Como profesor, quiero que al pasar de nuevo mi tarjeta al finalizar la clase se registre mi salida, para tener completo el tiempo que dicté. | 3 |
 | **37** | **US21** | Registro de Asistencia en Reuniones | Como profesor, quiero que mi tarjeta me permita marcar mi asistencia a reuniones o capacitaciones, para llevar un control integral de mi tiempo. | 2 |
 | **38** | **US24** | Cierre de Turno | Como trabajador, quiero que la tarjeta sirva como herramienta de registro de salida del trabajo, para llevar un registro exacto de mis horas trabajadas. | 3 |
-| **39** | **TS15** | Endpoint de registro manual de asistencia | Como developer, quiero implementar el endpoint POST /api/v1/attendance-records, para registrar marcaciones manuales y probar el flujo sin depender de un lector físico. | 2 |
-| **40** | **TS16** | Endpoint de justificación de inasistencias | Como developer, quiero implementar el endpoint POST /api/v1/class-sessions/{sessionId}/justifications, para registrar justificaciones aprobadas de inasistencia. | 3 |
-| **41** | **US07** | Participación en Eventos Universitarios | Como estudiante, quiero que la tarjeta me permita acceder a eventos universitarios, para participar en actividades extracurriculares. | 3 |
-| **42** | **US08** | Identificación Estudiantil | Como estudiante, quiero que la tarjeta funcione como una forma de identificación, para ser reconocido fácilmente por el personal académico. | 2 |
-| **43** | **TS26** | Endpoints de generación de reportes | Como developer, quiero implementar los endpoints POST /api/v1/reports/weekly, /monthly y /semester, para que la administración solicite reportes consolidados. | 5 |
-| **44** | **TS27** | Endpoints de consulta de reportes | Como developer, quiero implementar los endpoints GET /api/v1/reports, /{reportId}, /weekly, /monthly y /semester, para que el dashboard muestre los reportes generados. | 2 |
-| **45** | **US04** | Visualización de Reportes Administrativos | Como personal administrativo, quiero que la página muestre reportes administrativos con la información recolectada para administrar y tener datos útiles de afluencia. | 5 |
-| **46** | **TS04** | Endpoint de perfil autenticado | Como developer, quiero implementar el endpoint GET /api/v1/auth/me, para que la aplicación web muestre los datos del administrador que inició sesión. | 1 |
+| **39** | **TS15** | Endpoint de corrección de asistencia | Como developer, quiero implementar PUT /api/v1/class-sessions/{sessionId}/attendance/{studentId}, para que el docente fije el estado de un estudiante. | 2 |
+| **40** | **TS16** | Endpoint de justificación de inasistencias | Como developer, quiero implementar POST /api/v1/class-sessions/{sessionId}/attendance/{studentId}/justify, para que el docente justifique una inasistencia. | 3 |
+| **41** | **US07** | Acceso a Recintos de Eventos | Como estudiante, quiero que mi tarjeta me permita ingresar a los recintos de eventos universitarios, para participar en actividades extracurriculares. | 3 |
+| **42** | **US08** | Identificación del Titular de una Tarjeta | Como personal administrativo, quiero consultar a quién pertenece una tarjeta, para verificar la identidad de la persona que la presenta. | 2 |
+| **43** | **TS26** | Endpoints de generación de reportes | Como developer, quiero implementar POST /api/v1/reports/{type} con weekly, monthly o semester, para solicitar reportes consolidados. | 5 |
+| **44** | **TS27** | Endpoints de consulta de reportes | Como developer, quiero implementar GET /api/v1/reports y /{reportId}, para mostrar los reportes generados. | 2 |
+| **45** | **US04** | Visualización de Reportes Administrativos | Como personal administrativo, quiero generar reportes con la información recogida por los lectores, para conocer la asistencia y la afluencia del campus. | 5 |
+| **46** | **TS04** | Endpoint de perfil autenticado | Como developer, quiero implementar GET /api/v1/auth/me, para que la aplicación web restaure la sesión del usuario. | 1 |
 | **47** | **US11** | Vinculación a Base de Datos | Como administrador, quiero que la tarjeta esté vinculada a la base de datos de estudiantes, para poder gestionar fácilmente su estado. | 3 |
-| **48** | **TS28** | Endpoint de cambio de política de acceso de un espacio | Como developer, quiero implementar el endpoint PATCH /api/v1/admin/spaces/{spaceId}/access-policy, para que la administración personalice qué roles pueden acceder a cada espacio. | 2 |
+| **48** | **TS28** | Endpoint de cambio de política de acceso de un espacio | Como developer, quiero implementar PATCH /api/v1/spaces/{spaceId}/access-policy, para definir qué roles acceden a cada espacio. | 2 |
 | **49** | **US14** | Personalización de Permisos de Acceso | Como administrador, quiero poder personalizar los permisos de acceso de cada tarjeta según el rol, para mantener un control adecuado de ambientes. | 3 |
 | **50** | **US12** | Control de Acceso en Áreas Restringidas | Como administrador, quiero que la tarjeta proporcione un mensaje en el lector cuando un estudiante accede a un área restringida, para garantizar que solo los autorizados ingresen. | 3 |
 | **51** | **US10** | Baja de Tarjeta para Estudiantes Retirados | Como administrador, quiero poder dar de baja una tarjeta de un estudiante que se ha retirado de la universidad, para asegurar que ya no tenga acceso a los servicios. | 2 |
 | **52** | **US13** | Reactivación de Tarjetas | Como administrador, quiero tener la opción de reactivar una tarjeta si un estudiante vuelve a inscribirse, para facilitar su regreso. | 2 |
-| **53** | **US15** | Desactivación Automática de Tarjetas | Como administrador, quiero que las tarjetas se desactiven automáticamente si un estudiante no completa su matrícula a tiempo, para mantener la seguridad. | 5 |
+| **53** | **US15** | Desactivación de Tarjetas por Matrícula Incompleta | Como administrador, quiero que se desactiven las tarjetas de los estudiantes que no completan su matrícula a tiempo, para mantener la seguridad. | 5 |
 | **54** | **TS06** | Endpoint de consulta de lector IoT | Como developer, quiero implementar el endpoint GET /api/v1/iot/readers/{readerId}, para que los administradores consulten el estado y la ubicación de un lector. | 1 |
-| **55** | **TS07** | Endpoint de configuración de lector IoT | Como developer, quiero implementar el endpoint PATCH /api/v1/iot/readers/{readerId}/configuration, para que los administradores actualicen los parámetros de funcionamiento de un lector. | 3 |
-| **56** | **TS08** | Endpoints de activación y desactivación de lectores | Como developer, quiero implementar los endpoints POST /api/v1/iot/readers/{readerId}/activate y /deactivate, para que los administradores habiliten o retiren lectores de operación. | 2 |
-| **57** | **TS09** | Endpoints de telemetría y salud de lectores | Como developer, quiero implementar los endpoints GET /api/v1/iot/readers/{readerId}/telemetry y /health, para que los administradores supervisen el funcionamiento de cada lector. | 3 |
+| **55** | **TS07** | Endpoint de configuración de lector IoT | Como developer, quiero implementar PUT /api/v1/iot/readers/{readerId}/configuration, para actualizar los parámetros de un lector. | 3 |
+| **56** | **TS08** | Endpoints de activación y desactivación de lectores | Como developer, quiero implementar /activate y /deactivate sobre un lector, para habilitarlo o retirarlo. | 2 |
+| **57** | **TS09** | Telemetría y mantenimiento de lectores | Como developer, quiero exponer la telemetría de un lector y su mantenimiento, para supervisar su funcionamiento. | 3 |
 | **58** | **TS11** | Procesamiento de heartbeats y detección de lectores desconectados | Como developer, quiero procesar los heartbeats y la telemetría de los lectores, para detectar automáticamente cuándo un lector deja de comunicarse. | 5 |
+| **59** | **US29** | Gestión de Reservas | Como administrador, quiero reservar un espacio de estudio para un estudiante y cancelar reservas, para ordenar su uso. | 5 |
+| **60** | **US30** | Panel del Día | Como administrador, quiero ver la actividad del día en un panel, para conocer el estado del campus. | 3 |
+| **61** | **US31** | Supervisión de Lectores e Incidencias | Como administrador, quiero enterarme cuando un lector deja de funcionar, para atenderlo. | 3 |
+| **62** | **US32** | Corrección y Justificación de Asistencia | Como profesor, quiero corregir o justificar la asistencia de mis estudiantes, para que el registro sea correcto. | 3 |
+| **63** | **US33** | Bloqueo y Pérdida de Tarjetas | Como administrador, quiero bloquear una tarjeta o reportarla como perdida, para impedir su uso y conservar su historial. | 2 |
+| **64** | **TS31** | Simulación de lecturas desde la API | Como developer, quiero implementar POST /api/v1/iot/readers/{readerId}/taps, para probar el flujo sin un lector físico. | 2 |
+| **65** | **TS32** | Bloqueo de inicio de sesión | Como developer, quiero limitar los intentos fallidos, para dificultar ataques de fuerza bruta. | 3 |
+| **66** | **TS33** | Documentación OpenAPI | Como developer, quiero publicar la API en Swagger con ejemplos, errores y autorización, para que el frontend la consuma. | 2 |
+| **67** | **TS34** | Reloj simulado del campus | Como developer, quiero mover el reloj del campus en el entorno de demostración, para reproducir clases y reservas. | 2 |
 
 <br>
 
@@ -1864,7 +1882,7 @@ El propósito del diseño arquitectónico de TarjePafi es construir una solució
 
 Esta elección arquitectónica responde a la necesidad de sostener un sistema donde múltiples puntos de lectura distribuidos por el campus como ingresos principales, aulas, cubículos de estudio y puntos de personal operativo generan eventos de manera simultánea, especialmente en momentos de alta concurrencia como el inicio de clases. La organización en bounded contexts independientes permite incorporar y evolucionar cada funcionalidad sin modificar la lógica de negocio de las demás, garantizando mantenibilidad y escalabilidad progresiva del sistema.
 
-Desde el lado del estudiante y el docente, la interacción con el sistema se limita al uso de la tarjeta física NFC sobre los lectores ESP32 con módulo MFRC522, sin requerir intervención manual adicional: cada lectura registra automáticamente la asistencia, activa una reserva o valida un acceso. Desde el lado del personal administrativo, la plataforma web en Angular centraliza la gestión de tarjetas, la configuración de permisos de acceso y la visualización de reportes con la información recolectada por los lectores. Ambos entornos consumen la misma API REST y base de datos PostgreSQL, asegurando coherencia de información entre todos los actores del sistema.
+Desde el lado del estudiante, la interacción con el sistema se limita al uso de la tarjeta física NFC sobre los lectores ESP32 con módulo MFRC522, sin requerir intervención manual adicional: cada lectura registra automáticamente la asistencia, activa una reserva o valida un acceso. El docente usa la misma tarjeta y, además, consulta y corrige la asistencia de sus clases en la plataforma web. Desde el lado del personal administrativo, la plataforma web en Angular centraliza la gestión de tarjetas, la configuración de permisos de acceso y la visualización de reportes con la información recolectada por los lectores. Ambos entornos consumen la misma API REST y base de datos PostgreSQL, asegurando coherencia de información entre todos los actores del sistema.
 
 El componente IoT introduce una arquitectura de comunicación basada en un message bus mediante RabbitMQ, permitiendo que los lectores NFC publiquen los eventos de lectura de manera desacoplada, tolerante a fallos y escalable hacia el backend. En lugar de depender de una comunicación directa y síncrona entre cada lector y la API, los dispositivos publican sus lecturas en una cola de mensajería, desde donde el backend las consume, valida y persiste. Esta decisión mejora la disponibilidad del sistema ante caídas temporales del backend, absorbe los picos de carga generados por la concurrencia de lecturas al inicio de clases, y permite escalar horizontalmente el procesamiento agregando nuevas instancias consumidoras sin modificar el firmware de los lectores.
 
@@ -1879,14 +1897,14 @@ Estas historias fueron seleccionadas porque representan los requisitos con mayor
 
 | Epic / Story ID | Título | Descripción | Criterios de Aceptación | Epic ID |
 |-----------------|--------|-------------|-------------------------|---------|
-| **US01** | Registro de Asistencia Estudiantil | Como estudiante, quiero poder pasar mi tarjeta por un lector al entrar al salón de clases, para que mi asistencia sea registrada automáticamente. | **Scenario:** Registro de asistencia en clase.<br>Dado que el estudiante pasa su tarjeta por el lector, y la clase ha comenzado, cuando la tarjeta es leída, entonces su asistencia se registra automáticamente. | **EP03** |
-| **US02** | Confirmación de Asistencia | Como estudiante, quiero que el lector muestre un mensaje de "Asistencia tomada" en la pantalla, para que sepa que mi asistencia ha sido registrada. | **Scenario:** Mensaje de confirmación.<br>Dado que el estudiante pasa su tarjeta, y la asistencia ha sido registrada, cuando el lector procesa la tarjeta, entonces se muestra el mensaje "Asistencia tomada". | **EP03** |
+| **US01** | Registro de Asistencia Estudiantil | Como estudiante, quiero pasar mi tarjeta por el lector del aula, para que mi asistencia quede registrada sin pasar lista. | **Scenario:** Marca antes de que llegue el docente.<br>Dado que hay una clase en curso y estoy matriculado, cuando paso mi tarjeta, entonces mi marca queda pendiente y el lector muestra "Asistencia tomada". | **EP03** |
+| **US02** | Confirmación de Asistencia | Como estudiante, quiero que el lector muestre "Asistencia tomada" junto con el curso y su horario, para confirmar que mi asistencia se registró en la clase correcta. | **Scenario:** Mensaje de confirmación.<br>Dado que paso mi tarjeta durante una clase en la que estoy matriculado, cuando se procesa la lectura, entonces el lector muestra "Asistencia tomada", el curso y la hora de inicio y fin. | **EP03** |
 | **US16** | Registro de Asistencia Docente | Como profesor, quiero que la tarjeta registre automáticamente la asistencia de los estudiantes al pasarla por el lector, para ahorrar tiempo en el proceso de toma de asistencia. | **Scenario:** Registro de asistencia docente.<br>Dado que el profesor pasa su tarjeta al inicio de clase, y los estudiantes están presentes, cuando la tarjeta es leída, entonces se registra automáticamente la asistencia. | **EP03** |
-| **US03** | Reserva de Espacios de Estudio | Como estudiante, quiero usar mi tarjeta para acceder a mis reservas para usarlas | **Scenario:** Activacion e una reserva.<br>Dado que el estudiante quiere activar la reserva de un espacio, y tiene su tarjeta, cuando pasa la tarjeta por el lector en el área de reserva, entonces se activara la reserva. | **EP04** |
-| **US08** | Identificación Estudiantil | Como estudiante, quiero que la tarjeta funcione como una forma de identificación, para ser reconocido fácilmente por el personal académico. | **Scenario:** Identificación al personal.<br>Dado que el estudiante presenta su tarjeta, y es abordado por el personal, cuando la tarjeta es leída, entonces su identidad es verificada. | **EP02** |
+| **US03** | Activación de Reservas de Espacios de Estudio | Como estudiante, quiero activar mi reserva pasando mi tarjeta por el lector del cubículo, para confirmar mi presencia y usar el espacio. | **Scenario:** Activación.<br>Dado que tengo una reserva confirmada, cuando paso mi tarjeta entre su inicio y los 10 minutos siguientes, entonces la reserva se activa, el espacio queda ocupado y el lector muestra hasta qué hora es mío. | **EP04** |
+| **US08** | Identificación del Titular de una Tarjeta | Como personal administrativo, quiero consultar a quién pertenece una tarjeta, para verificar la identidad de la persona que la presenta. | **Scenario:** Tarjeta registrada.<br>Dado que conozco el UID o la leí en un lector, cuando la busco, entonces veo nombre, código, rol, programa y estado de la tarjeta. | **EP02** |
 | **US10** | Baja de Tarjeta para Estudiantes Retirados | Como administrador, quiero poder dar de baja una tarjeta de un estudiante que se ha retirado de la universidad, para asegurar que ya no tenga acceso a los servicios. | **Scenario:** Baja de tarjeta.<br>Dado que un estudiante se ha retirado, y el administrador lo registra, cuando se da de baja la tarjeta, entonces el acceso a los servicios se cancela. | **EP05** |
 | **US12** | Control de Acceso en Áreas Restringidas | Como administrador, quiero que la tarjeta proporcione un mensaje en el lector cuando un estudiante accede a un área restringida, para garantizar que solo los autorizados ingresen. | **Scenario:** Control de acceso.<br>Dado que un estudiante intenta acceder a un área restringida, y su tarjeta es leída, cuando no tiene permiso, entonces se muestra un mensaje de "Acceso denegado". | **EP05** |
-| **US04** | Visualización de reportes | Como personal administrativo, quiero que la página muestre reportes administrativos con la información recolectada para administrar y tener datos útiles. | **Scenario:** Ver el reporte.<br>Dado que el administrador ingresa a la página, y está registrado, cuando ingrese a la sección de "Ver Reporte", entonces verá un reporte que use las horas recolectadas y de sugerencias. | **EP05** |
+| **US04** | Visualización de Reportes Administrativos | Como personal administrativo, quiero generar reportes con la información recogida por los lectores, para conocer la asistencia y la afluencia del campus. | **Scenario:** Generación.<br>Dado que elijo un reporte semanal, mensual o semestral, cuando lo solicito, entonces el sistema lo genera y muestra la tasa de asistencia, los accesos concedidos y denegados, la hora de mayor afluencia y los lectores con incidencias. | **EP05** |
 
 #### 4.1.2.2. Quality attribute Scenarios
 
@@ -1915,16 +1933,16 @@ Las restricciones del sistema representan directrices técnicas, organizacionale
 | **TS-CON01** | Restricción de Backend y Despliegue Cloud | Como desarrollador, debo implementar la arquitectura de servicios backend en Java con el framework Spring Boot y desplegarla en Microsoft Azure para cumplir con la infraestructura cloud establecida. | **Escenario:** Validación del servicio backend en Microsoft Azure.<br>**Dado que** los módulos de la aplicación están construidos en Java con Spring Boot,<br>**Cuando** se efectúa el despliegue hacia Azure App Services,<br>**Entonces** los endpoints de la API quedan operativos bajo HTTPS respondiendo con códigos de estado HTTP estándar. | **EP05** |
 | **TS-CON02** | Restricción de Frontend Web y Backend| Como desarrollador, debo desarrollar la aplicación web administrativa en Angular y Spring Boot, asegurando su correcto funcionamiento y comunicación. | **Escenario:** Correcto funcionamiento.<br>**Dado que** la plataforma web está construida sobre Angular y Spring Boot,<br>**Cuando** el usuario administrativo accede a la aplicación desde su navegador,<br>**Entonces** la interfaz se debe funcionar correctamente sin errores. | **EP05** |
 | **TS-CON03** | Restricción de Landing Page, Accesibilidad e i18n | Como desarrollador, debo implementar la Landing Page del producto utilizando HTML5, CSS3 y JavaScript, soportando internacionalización y pautas de accesibilidad. | **Escenario:** Soporte multiidioma y accesibilidad.<br>**Dado que** un visitante ingresa al Landing Page,<br>**Cuando** consulta el sitio web institucional,<br>**Entonces** el contenido se presenta en inglés (`en_US`) por defecto con alternancia a español latinoamericano (`es_419`)| **EP01** |
-| **TS-CON04** | Restricción de Persistencia en Base de Datos Relacional | Como desarrollador, debo utilizar PostgreSQL alojado en Microsoft Azure como motor de base de datos relacional para garantizar la integridad transaccional de los datos | **Escenario:** Consistencia en operaciones transaccionales.<br>**Dado que** se registran marcas de asistencia académica y validaciones de cubículos,<br>**Cuando** se ejecutan las transacciones de persistencia en la base de datos PostgreSQL,<br>**Entonces** la base de datos asegura la integridad de los registros. | **EP05** |
+| **TS-CON04** | Restricción de Persistencia en Base de Datos Relacional | Como desarrollador, debo utilizar PostgreSQL gestionado como motor relacional, con conexión cifrada desde el backend en Azure, para garantizar la integridad transaccional. | **Escenario:** Consistencia transaccional.<br>**Dado que** se registran marcas de asistencia y reservas,<br>**Cuando** se ejecutan las transacciones,<br>**Entonces** la base de datos asegura la integridad de los registros. | **EP05** |
 | **TS-CON05** | Restricción de Autenticación y Cifrado | Como desarrollador, debo implementar autenticación basada en tokens JWT para correos administrativos | **Escenario:** Autenticación administrativa con JWT.<br>**Dado que** un usuario administrativo envía sus credenciales institucionales válidas,<br>**Cuando** el servidor procesa la autenticación,<br>**Entonces** retorna un token JWT. | **EP02** |
 | **TS-CON06** | Restricción de Tolerancia a Fallos en Hardware IoT | Como desarrollador de hardware, debo implementar un buffer de almacenamiento local en los lectores ESP32 para retener lecturas NFC ante cortes de red. | **Escenario:** Lectura offline por pérdida de conectividad.<br>**Dado que** un lector ESP32 detecta una tarjeta NFC y no tiene conexión de red con el servidor,<br>**Cuando** se realiza la lectura física en el aula o cubículo,<br>**Entonces** el dispositivo almacena la lectura en su memoria local temporal y la envía automáticamente en cuanto la red se restablece. | **EP03** |
-| **TS-CON07** | Restricción de Notificación Externa por Cancelación | Como desarrollador, debo integrar un servicio externo de correo electrónico para notificar automáticamente la liberación de espacios de estudio no ocupados. | **Escenario:** Cancelación automática a los 10 minutos.<br>**Dado que** un estudiante reservó un cubículo y transcurren 10 minutos sin registrar su tarjeta en la mesa,<br>**Cuando** el job del sistema cancela la reserva y libera el espacio,<br>**Entonces** se despacha un correo electrónico de notificación al estudiante mediante la API del servicio de mensajería externo. | **EP04** |
+| **TS-CON07** | Restricción de Notificación por Liberación de Reserva | Como desarrollador, debo enviar por SMTP el aviso de liberación de un espacio no ocupado, mediante un servicio de correo configurable. | **Escenario:** Liberación a los 10 minutos.<br>**Dado que** pasan 10 minutos sin que el estudiante pase su tarjeta,<br>**Cuando** el proceso libera el espacio,<br>**Entonces** envía el correo si hay un servidor SMTP configurado y, si no, deja constancia en el registro de la aplicación. | **EP04** |
 | **TS-CON08** | Restricción de Cumplimiento Legal y Privacidad | Como desarrollador, debo asegurar que la recolección y tratamiento de marcas de identidad cumpla con la Ley N° 29733 (Ley de Protección de Datos Personales del Perú). | **Escenario:** Protección de datos personales de la comunidad universitaria.<br>**Dado que** el sistema procesa datos de asistencia, accesos e identidad de estudiantes y docentes,<br>**Cuando** la información es almacenada y consultada,<br>**Entonces** se restringe el acceso a personal no autorizado y se prohíbe la exposición de datos sensibles sin consentimiento explícito. | **EP02** |
 | **TS-CON09** | Restricción de Desacoplamiento con Broker de Mensajería | Como desarrollador, debo utilizar RabbitMQ como message broker para desacoplar el procesamiento de lecturas masivas entre los dispositivos IoT y el backend. | **Escenario:** Procesamiento asíncrono de lecturas concurrentes.<br>**Dado que** múltiples lectores NFC transmiten eventos de lectura de forma simultánea,<br>**Cuando** los mensajes llegan al broker RabbitMQ,<br>**Entonces** los eventos quedan encolados para su consumo controlado por los servicios backend sin saturar la base de datos. | **EP03** |
 
 ### 4.1.3. Architectural Drivers Backlog
 
-El Architectural Drivers Backlog de TarjePAFI es el resultado de un proceso iterativo de análisis arquitectónico fundamentado en la metodología del Quality Attribute Workshop (QAW). Durante esta reunión, el equipo de trabajo expuso las metas estratégicas de digitalización del campus universitario, la erradicación de cuellos de botella en la toma de asistencia y la eliminación del acaparamiento en las áreas de estudio. Paralelamente, se analizaron las implicancias técnicas asociadas a la absorción de picos de carga en el inicio de clases, la tolerancia a fallos ante caídas de conectividad y la persistencia confiable de datos sobre Microsoft Azure.
+El Architectural Drivers Backlog de TarjePAFI es el resultado de un proceso iterativo de análisis arquitectónico fundamentado en la metodología del Quality Attribute Workshop (QAW). Durante esta reunión, el equipo de trabajo expuso las metas estratégicas de digitalización del campus universitario, la erradicación de cuellos de botella en la toma de asistencia y la eliminación del acaparamiento en las áreas de estudio. Paralelamente, se analizaron las implicancias técnicas asociadas a la absorción de picos de carga en el inicio de clases, la tolerancia a fallos ante caídas de conectividad y la persistencia confiable de datos desde servicios desplegados en Microsoft Azure.
 
 A través de sesiones de lluvia de ideas y matrices de priorización participativa, el equipo consolidó los tres pilares del diseño arquitectónico: los Functional Drivers, los Quality Attribute Drivers y los Constraints técnicos y regulatorios impuestos por el entorno académico y legal. La priorización se estableció cruzando la importancia para los stakeholders institucionales con el nivel de impacto en la complejidad técnica de la solución, ubicando en la parte superior aquellos requerimientos de alta criticidad funcional y alto desafío de implementación.
 
@@ -1938,13 +1956,13 @@ A través de sesiones de lluvia de ideas y matrices de priorización participati
 | **AD06** | Alta disponibilidad operativa del ecosistema de campus | Los servicios centrales de control de acceso, asistencia y validación deben mantener una disponibilidad mínima mensual del 99%, asegurando operatividad continua durante toda la jornada académica universitaria. | High | High |
 | **AD07** | Escalabilidad horizontal de puntos de lectura | La infraestructura backend y el sistema de colas deben permitir el crecimiento progresivo de nuevos puntos de lectura (aulas, laboratorios, cubículos e ingresos) sin requerir rediseños estructurales ni impactar la latencia. | High | High |
 | **AD08** | Control de accesos físicos y bloqueo de credenciales no autorizadas | El sistema debe validar de manera instantánea la legitimidad de cada credencial física en torniquetes y puertas restringidas, denegando el acceso y registrando el evento en el 100% de los intentos con tarjetas dadas de baja. | High | Medium |
-| **AD09** | Seguridad, autenticación stateless y protección de endpoints | El acceso a los recursos y APIs de gestión debe estar regulado mediante tokens JWT firmados, asegurando que cada petición verifique permisos administrativos válidos y viaje bajo canales seguros cifrados con TLS. | High | Medium |
-| **AD10** | Integridad transaccional y persistencia relacional | El almacenamiento de asistencias, historial de accesos y estado de reservas debe garantizar propiedades ACID y consistencia referencial mediante PostgreSQL sobre Microsoft Azure. | High | Medium |
-| **AD11** | Notificación externa automática ante cancelaciones | La solución debe integrarse con un servicio externo de mensajería electrónica para despachar notificaciones inmediatas por correo al estudiante cuando su reserva es cancelada por inasistencia. | High | Medium |
+| **AD09** | Seguridad, autenticación stateless y protección de endpoints | El acceso a los recursos y APIs de gestión debe estar regulado mediante tokens JWT firmados, asegurando que cada petición a la API REST verifique los permisos del rol y viaje cifrada con TLS. Los lectores publican por MQTT con un usuario restringido. | High | Medium |
+| **AD10** | Integridad transaccional y persistencia relacional | El almacenamiento de asistencias, historial de accesos y estado de reservas debe garantizar propiedades ACID y consistencia referencial mediante PostgreSQL gestionado, con conexión cifrada desde el backend en Azure. | High | Medium |
+| **AD11** | Notificación externa automática ante cancelaciones | La solución debe integrarse con un servicio externo de mensajería electrónica para despachar notificaciones inmediatas por correo al estudiante cuando su reserva es cancelada por inasistencia. El correo se envía cuando hay un servidor SMTP configurado; si no, queda en el registro de la aplicación. | High | Medium |
 | **AD12** | Centralización analítica y métricas de afluencia del campus | La plataforma debe procesar los eventos de lectura para generar reportes y tableros con métricas históricas de afluencia, apoyando la toma de decisiones sobre asignación de infraestructura y personal operativo. | High | Medium |
 | **AD13** | Confiabilidad y prevención de registros duplicados | El backend debe implementar validaciones de idempotencia sobre los eventos de lectura consumidos de la cola, garantizando 0 registros duplicados de asistencia ante reintentos de red o múltiples pasadas de tarjeta. | High | Medium |
 | **AD14** | Cumplimiento legal de protección de datos personales | El almacenamiento y tratamiento de marcas de identidad, horarios y ubicación física debe regirse de forma obligatoria por la Ley N° 29733 (Ley de Protección de Datos Personales del Perú) y su reglamento. | High | Medium |
-| **AD15** | Despliegue sobre infraestructura Cloud en Microsoft Azure | El backend desarrollado en Spring Boot, el message broker y la base de datos relacional deben estar alojados y orquestados sobre servicios gestionados en Microsoft Azure. | High | Medium |
+| **AD15** | Despliegue sobre infraestructura Cloud en Microsoft Azure | El backend desarrollado en Spring Boot y el message broker deben estar alojados en Microsoft Azure; la base de datos relacional es PostgreSQL gestionado (Neon). | High | Medium |
 | **AD16** | Compatibilidad multiplataforma en navegadores modernos | La aplicación web debe ofrecer una visualización y rendimiento homogéneo en los navegadores web modernos de mayor difusión (Google Chrome, Microsoft Edge, Mozilla Firefox y Safari). | Medium | Low |
 | **AD17** | Landing Page accesible y con soporte de internacionalización | El portal informativo institucional debe desarrollarse en HTML5, CSS3 y JavaScript vanilla, incorporando soporte de internacionalización y accesibilidad web. | Medium | Low |
 
@@ -1969,10 +1987,10 @@ Antes de evaluar alternativas, el equipo separó los drivers que corresponden a 
 | TS-CON01 | AD15 | Backend en Java con Spring Boot desplegado en Microsoft Azure (Azure App Services). |
 | TS-CON02 | — | Aplicación web administrativa en Angular. |
 | TS-CON03 | AD17 | Landing Page en HTML5, CSS3 y JavaScript con internacionalización y accesibilidad. |
-| TS-CON04 | AD10 | Persistencia relacional en PostgreSQL alojado en Azure. |
+| TS-CON04 | AD10 | Persistencia relacional en PostgreSQL gestionado con conexión cifrada. |
 | TS-CON05 | AD09 | Autenticación administrativa con tokens JWT. |
 | TS-CON06 | AD02 | Buffer de almacenamiento local en los lectores ESP32 ante cortes de red. |
-| TS-CON07 | AD11 | Servicio externo de correo para notificar la liberación de espacios. |
+| TS-CON07 | AD11 | Aviso por correo (SMTP configurable) de la liberación de espacios. |
 | TS-CON08 | AD14 | Cumplimiento de la Ley N° 29733 de Protección de Datos Personales. |
 | TS-CON09 | AD05 | RabbitMQ como message broker entre los dispositivos IoT y el backend. |
 
@@ -1990,7 +2008,7 @@ En consecuencia, las decisiones de esta sección no eligen la base de datos, el 
   - Capacidad de escalar horizontalmente sin rediseño.
 - **Decisión:** monolito modular. Se despliega un único Backend API en Spring Boot con un módulo por bounded context (IAM, Academic Attendance, Space and Facility, IoT Monitoring y Data Management). Cada módulo tiene sus propias capas y sus propias tablas, y solo se comunica con los demás mediante eventos en RabbitMQ o mediante fachadas y puertos ACL; ningún módulo accede a las tablas de otro.
 
-  La instancia es stateless, porque la sesión viaja en el JWT, así que AD07 se cumple agregando instancias en Azure App Services y consumidores de RabbitMQ. Los microservicios se descartaron porque exigen una base de datos por servicio, pipelines y monitoreo distribuido que no se justifican en esta etapa. Como los límites entre módulos ya están definidos, cualquier bounded context puede extraerse más adelante como microservicio sin rediseñar su dominio.
+  La instancia es stateless, porque la sesión viaja en el JWT, así que AD07 se cumple agregando instancias en Azure App Services y consumidores de RabbitMQ. El límite de intentos de inicio de sesión y el reloj simulado viven hoy en memoria, por lo que el despliegue actual usa una sola instancia. Los microservicios se descartaron porque exigen una base de datos por servicio, pipelines y monitoreo distribuido que no se justifican en esta etapa. Como los límites entre módulos ya están definidos, cualquier bounded context puede extraerse más adelante como microservicio sin rediseñar su dominio.
 
 **Iteración 2 – Ingesta y distribución de lecturas NFC**
 
@@ -2023,7 +2041,7 @@ En consecuencia, las decisiones de esta sección no eligen la base de datos, el 
   - Impacto de un cambio de fabricante, firmware o protocolo sobre las reglas de negocio.
   - Acoplamiento entre contextos.
   - Esfuerzo para incorporar nuevos tipos de lectores.
-- **Decisión:** Anti-Corruption Layer. El DevicePayloadAdapter de IoT Monitoring traduce los mensajes de los lectores a CardTapEvent, de modo que Academic Attendance y Space and Facility no conocen el protocolo de los dispositivos. Con el mismo criterio, Space and Facility y Academic Attendance consultan los datos institucionales mediante puertos ACL (CardHolderDirectoryPort y AcademicDirectoryPort), que hoy se resuelven con datos semilla y mañana con un adaptador REST, sin modificar el dominio.
+- **Decisión:** Anti-Corruption Layer. El DevicePayloadAdapter de IoT Monitoring traduce los mensajes de los lectores a CardTapEvent, de modo que Academic Attendance y Space and Facility no conocen el protocolo de los dispositivos. Con el mismo criterio, Space and Facility consulta a los titulares mediante el puerto ACL CardHolderDirectoryPort; los datos institucionales y académicos se cargan hoy como datos semilla y mañana podrán resolverse con un adaptador REST, sin modificar el dominio.
 
 **Iteración 4 – Consolidación de información para reportes**
 
@@ -2037,7 +2055,7 @@ En consecuencia, las decisiones de esta sección no eligen la base de datos, el 
   - Respetar los límites de cada módulo definidos en la Iteración 1.
   - Tolerancia a la consistencia eventual, aceptable para reportes semanales, mensuales y semestrales.
   - Trazabilidad del dato.
-- **Decisión:** consistencia eventual dirigida por eventos. Data Management consume los eventos publicados por los demás contextos (AttendanceRecorded, CampusEntryGranted, ReservationForfeited, entre otros) y los persiste como DataRecord inmutables, con idempotencia por eventId. Los reportes se generan sobre ese modelo propio, sin consultar a los contextos operativos.
+- **Decisión:** consistencia eventual dirigida por eventos. Data Management consume los eventos `iot.#`, `attendance.#`, `space.#` y `credentials.#` y persiste como DataRecord inmutables las lecturas, asistencias, accesos, jornadas, incidencias y cambios de estado de tarjetas, con idempotencia por evento, tipo y sujeto. Los reportes se generan sobre ese modelo propio, sin consultar a los contextos operativos.
 
 **Iteración 5 – Liberación automática de espacios a los 10 minutos**
 
@@ -2053,7 +2071,7 @@ En consecuencia, las decisiones de esta sección no eligen la base de datos, el 
   - Simplicidad de operación.
 - **Decisión:** barrido programado. El ReservationToleranceScheduler recalcula en cada ejecución las reservas vencidas a partir del estado persistido, por lo que no pierde trabajo ante un reinicio ni necesita retirar mensajes cuando una reserva se cancela o se activa, como ocurriría con los mensajes diferidos. El correo al titular se envía de forma asíncrona (@Async) para que una falla del servicio externo no revierta la liberación.
 
-**Iteración 6 – Control de acceso físico y concurrencia sobre aforo y reservas**
+**Iteración 6 – Control de acceso físico y concurrencia sobre espacios y reservas**
 
 - **Drivers considerados:** AD08 (validación inmediata de credenciales y registro del 100 % de los intentos), AD13 y AD01.
 - **Patrones evaluados:**
@@ -2064,8 +2082,8 @@ En consecuencia, las decisiones de esta sección no eligen la base de datos, el 
   - Nivel de contención esperado: las lecturas simultáneas suelen ocurrir en espacios distintos.
   - Latencia de la validación.
   - No incorporar infraestructura no contemplada en los constraints.
-  - Consistencia del aforo y de las reservas.
-- **Decisión:** bloqueo optimista. Space y SpaceReservation usan @Version, y ante un conflicto la operación se reintenta. Las restricciones UNIQUE sobre event_id evitan procesar dos veces una misma lectura. Cada intento, concedido o denegado, se persiste como AccessRecord para auditoría.
+  - Consistencia del estado de los espacios y de las reservas.
+- **Decisión:** bloqueo optimista. Space y Reservation usan @Version; ante un conflicto, la lectura se vuelve a procesar con los reintentos del consumidor. Las restricciones UNIQUE sobre el identificador de la lectura evitan procesarla dos veces. Cada intento, concedido o denegado, se persiste como AccessRecord para auditoría.
 
 #### Candidate Pattern Evaluation Matrix
 
@@ -2076,7 +2094,7 @@ En consecuencia, las decisiones de esta sección no eligen la base de datos, el 
 | AD07, AD01 | Aislamiento del hardware IoT respecto del dominio | **Anti-Corruption Layer en IoT Monitoring**<br>**Pro:** Un cambio de fabricante, firmware o protocolo solo afecta al adaptador, y los contextos de negocio reciben un CardTapEvent estable.<br>**Con:** Agrega una capa de traducción que debe mantenerse con cada nuevo tipo de dispositivo. | **Conformist (formato del fabricante en el dominio)**<br>**Pro:** No requiere traducción, por lo que la implementación inicial es más rápida.<br>**Con:** Cualquier cambio en el hardware obliga a modificar las reglas de asistencia y de espacios, lo que contradice AD07. | **Shared Kernel con un modelo de lectura común**<br>**Pro:** Todos los contextos comparten las mismas clases de lectura.<br>**Con:** Acopla los modelos de todos los contextos y obliga a coordinar cada cambio entre equipos. |
 | AD12, AD13, AD06 | Consolidación de información para reportes | **Consistencia eventual dirigida por eventos**<br>**Pro:** Los reportes no cargan a los contextos operativos en horas punta, cada dato conserva su origen y la idempotencia por eventId evita duplicados.<br>**Con:** Los reportes reflejan los datos con un ligero retraso y la información se almacena dos veces. | **Lectura directa de las tablas de otros contextos**<br>**Pro:** No hay que duplicar datos y la información siempre está actualizada.<br>**Con:** Rompe los límites de los módulos definidos en la Iteración 1: un cambio de esquema en un contexto rompe los reportes, y las consultas pesadas compiten con la operación diaria. | **Consultas síncronas a la API de cada contexto**<br>**Pro:** Respeta los límites de cada contexto y no duplica datos.<br>**Con:** Generar un reporte depende de que todos los contextos estén disponibles, y la consolidación de grandes volúmenes por HTTP es lenta. |
 | AD03 | Liberación automática de espacios a los 10 minutos | **Barrido programado (@Scheduled cada 60 s)**<br>**Pro:** Recalcula desde el estado persistido, por lo que tolera reinicios, cancelaciones y activaciones sin lógica adicional, y mantiene la regla en el dominio.<br>**Con:** La liberación puede demorar hasta 1 minuto después de vencida la tolerancia, y el barrido consulta la base de datos aunque no haya reservas vencidas. | **Mensaje diferido por reserva (TTL + dead-letter exchange)**<br>**Pro:** Libera la reserva en el instante exacto, sin consultas periódicas.<br>**Con:** Si la reserva se cancela o se activa antes, el mensaje sigue en la cola y debe descartarse. Además, cambiar la tolerancia exige reprogramar los mensajes ya encolados. | **Tarea en la base de datos (pg_cron o triggers)**<br>**Pro:** Se ejecuta aun si la aplicación está detenida.<br>**Con:** Traslada la regla de negocio a SQL, fuera del dominio, y no puede publicar eventos ni enviar el correo de TS-CON07 sin una integración adicional. |
-| AD08, AD13, AD01 | Control de acceso físico y concurrencia sobre aforo y reservas | **Bloqueo optimista (@Version) con restricciones UNIQUE**<br>**Pro:** No bloquea filas durante la lectura, mantiene una latencia baja con poca contención y detecta los conflictos de aforo y de reservas.<br>**Con:** Ante conflictos, la operación debe reintentarse. | **Bloqueo pesimista (SELECT … FOR UPDATE)**<br>**Pro:** Garantiza el acceso exclusivo al registro durante la transacción.<br>**Con:** Serializa las lecturas sobre un mismo espacio, aumenta la latencia en el torniquete en horas punta y añade riesgo de bloqueos mutuos. | **Contador de aforo en caché distribuida**<br>**Pro:** Incrementa y decrementa el aforo de forma muy rápida.<br>**Con:** Agrega una infraestructura no contemplada en los constraints y obliga a sincronizar el contador con PostgreSQL, con riesgo de inconsistencias ante fallos. |
+| AD08, AD13, AD01 | Control de acceso físico y concurrencia sobre espacios y reservas | **Bloqueo optimista (@Version) con restricciones UNIQUE**<br>**Pro:** No bloquea filas durante la lectura, mantiene una latencia baja con poca contención y detecta los conflictos sobre espacios y reservas.<br>**Con:** Ante conflictos, la operación debe reintentarse. | **Bloqueo pesimista (SELECT … FOR UPDATE)**<br>**Pro:** Garantiza el acceso exclusivo al registro durante la transacción.<br>**Con:** Serializa las lecturas sobre un mismo espacio, aumenta la latencia en el torniquete en horas punta y añade riesgo de bloqueos mutuos. | **Contador de aforo en caché distribuida**<br>**Pro:** Incrementa y decrementa el aforo de forma muy rápida.<br>**Con:** Agrega una infraestructura no contemplada en los constraints y obliga a sincronizar el contador con PostgreSQL, con riesgo de inconsistencias ante fallos. |
 
 ### 4.1.5. Quality Attribute Scenario Refinements
 
@@ -2109,25 +2127,25 @@ A partir de los resultados obtenidos en el *Quality Attribute Workshop* (QAW) y 
 | **Stimulus** | Pérdida total del enlace de red WiFi o imposibilidad de conexión con el broker de mensajería. |
 | **Stimulus Source** | Caída de infraestructura de telecomunicaciones del campus o saturación del punto de acceso inalámbrico. |
 | **Environment** | Operación en modo degradado (offline) en entornos de campo dentro de las aulas o cubículos. |
-| **Artifact (if Known)** | Firmware del microcontrolador ESP32 (LittleFS/SPIFFS), Cola RabbitMQ y Servicio de Sincronización en Spring Boot. |
-| **Response** | El lector detecta la falla del socket de red, conmuta a su buffer local en memoria flash, registra el evento con su identificador y marca de tiempo, provee retroalimentación física inmediata (LED/buzzer) y, tras reconectarse, sincroniza los eventos retenidos hacia RabbitMQ. |
-| **Response Measure** | 0% de lecturas perdidas ante caídas de conectividad de hasta 30 minutos (buffer de al menos 500 registros) y sincronización completa en menos de 10 segundos tras la recuperación del enlace. |
-| **Questions** | ¿Qué política de mitigación debe adoptar el firmware si el buffer local en memoria flash se llena al 100% antes de recuperar la red inalámbrica? |
+| **Artifact (if Known)** | Firmware del microcontrolador ESP32 (buffer en memoria RAM), cola RabbitMQ y consumidores en Spring Boot. |
+| **Response** | El lector detecta la falla del socket de red, conmuta a su buffer local en memoria RAM, registra el evento con su identificador y marca de tiempo, provee retroalimentación física inmediata (LED/buzzer) y, tras reconectarse, sincroniza los eventos retenidos hacia RabbitMQ. |
+| **Response Measure** | 0% de lecturas perdidas mientras el buffer no se llene (hasta 500 lecturas retenidas, sin reinicio del lector); al llenarse se descarta la más antigua y se reporta en la telemetría. |
+| **Questions** | ¿Qué política debe seguir el firmware si el buffer se llena antes de recuperar la red? Respuesta adoptada: descartar la lectura más antigua y contarla en la telemetría. |
 | **Issues** | Las lecturas retenidas fuera de línea ingresarán al sistema con desfase; el backend debe utilizar obligatoriamente la marca de tiempo original del evento generada por el lector y no la hora de recepción para preservar la fidelidad histórica. |
 
 #### Scenario Refinement for Scenario 3: Gestión y liberación dinámica de cubículos por inasistencia
 
 | Elemento | Descripción |
 | :--- | :--- |
-| **Scenario(s)** | Un estudiante reserva un cubículo de estudio mediante la plataforma web, pero no valida su presencia física mediante su credencial NFC en la mesa asignada dentro de los primeros 10 minutos; el sistema cancela la reserva automáticamente, libera el espacio y notifica la cancelación vía correo electrónico. |
+| **Scenario(s)** | La administración registra en la plataforma web la reserva de un cubículo para un estudiante, pero este no valida su presencia con su credencial NFC en el lector del cubículo dentro de los primeros 10 minutos; el sistema da por perdida la reserva, libera el espacio y notifica por correo electrónico. |
 | **Business Goals** | Maximizar el aprovechamiento de los recursos físicos del campus, combatiendo el acaparamiento y garantizando un acceso equitativo a las salas de estudio para la comunidad universitaria. |
 | **Relevant Quality Attributes** | Disponibilidad (Availability), Mantenibilidad (Maintainability), Integración con Servicios Externos. |
-| **Stimulus** | Expiración del temporizador de tolerancia de 10 minutos sin registro de presencia física de la credencial en la mesa del cubículo. |
+| **Stimulus** | Expiración del temporizador de tolerancia de 10 minutos sin registro de presencia física de la credencial en el lector del cubículo. |
 | **Stimulus Source** | Tarea programada en segundo plano del sistema (*Spring Scheduled Task / Cron Job*). |
 | **Environment** | Operación normal continua durante el horario diurno de atención de biblioteca y cubículos. |
 | **Artifact (if Known)** | Bounded Context de Reservas de Espacios (Spring Boot), Base de Datos PostgreSQL y API de Correo Electrónico Transaccional. |
-| **Response** | El servicio programado identifica las reservas que superaron el tiempo límite sin validación, ejecuta la cancelación lógica en base de datos, actualiza el estado del cubículo a disponible en la interfaz web y envía un evento asíncrono para despachar el correo de aviso al estudiante. |
-| **Response Measure** | Actualización y liberación del estado del espacio en la plataforma en < 5 segundos tras cumplirse el límite de tiempo; despacho del correo de notificación con una tasa de éxito > 99%. |
+| **Response** | El servicio programado identifica las reservas que superaron el tiempo límite sin validación, marca la reserva como perdida (FORFEITED) en la base de datos, actualiza el estado del cubículo a disponible en la interfaz web y envía un evento asíncrono para despachar el correo de aviso al estudiante. |
+| **Response Measure** | Liberación del espacio en un máximo de 1 minuto tras cumplirse el límite de tiempo; el correo se despacha cuando hay un servidor SMTP configurado. |
 | **Questions** | ¿Con qué periodicidad debe ejecutarse el job programado (e.g., cada 60 segundos) para mantener precisión sin introducir sobrecarga innecesaria de lecturas a la base de datos? |
 | **Issues** | La indisponibilidad temporal o lentitud del servicio externo de correo no debe bloquear ni revertir la transacción de liberación física del cubículo en el sistema central. |
 
@@ -2143,10 +2161,10 @@ A partir de los resultados obtenidos en el *Quality Attribute Workshop* (QAW) y 
 | **Stimulus Source** | Cliente externo malicioso, usuario administrativo no autorizado o portador de tarjeta dada de baja. |
 | **Environment** | Operación continua en toda la superficie de exposición de la plataforma web y puntos de control físico. |
 | **Artifact (if Known)** | Filtro de Seguridad Spring Security, Validador de Tokens JWT, Servicio de Control de Accesos y Base de Datos PostgreSQL. |
-| **Response** | El filtro de seguridad intercepta la petición, verifica la firma criptográfica y claims del token en memoria sin tocar la base de datos, o consulta el estado de la credencial en el servicio de accesos, retornando inmediatamente un rechazo (HTTP 401/403 o señal de bloqueo en el lector) y registrando el intento en el log de auditoría. |
+| **Response** | El filtro de seguridad intercepta la petición, verifica la firma y los claims del token y que la cuenta siga activa, o consulta el estado de la credencial en el servicio de accesos, retornando de inmediato un rechazo (HTTP 401/403 o señal de bloqueo en el lector). Las lecturas denegadas quedan registradas como AccessRecord. |
 | **Response Measure** | 100% de accesos no autenticados bloqueados, 100% de tarjetas dadas de baja rechazadas en el primer intento y tiempo de respuesta en la validación < 500 ms. |
-| **Questions** | ¿Cómo implementar una revocación inmediata de privilegios administrativos antes de la expiración natural del token JWT sin comprometer la naturaleza *stateless* del servicio? |
-| **Issues** | Mantener listas de revocación en memoria distribuida (e.g., Redis) agregaría una pieza de infraestructura adicional, por lo que se opta por definir tiempos de expiración cortos para minimizar la ventana de vulnerabilidad. |
+| **Questions** | ¿Cómo revocar de inmediato el acceso de una cuenta antes de que expire su token? Respuesta adoptada: en cada petición se verifica que la cuenta siga activa. |
+| **Issues** | La verificación agrega una consulta por petición; a cambio se evita una lista de revocación en infraestructura adicional (e.g., Redis). El token expira a las 8 horas. |
 
 ## 4.2. Strategic-Level Domain-Driven Design
 
@@ -2164,19 +2182,19 @@ Enlace al miro: `https://miro.com/app/board/uXjVHlVuyVw=/?share_link_id=48315326
 
 <img src="assets/images/bounded contexts/IAM.png" alt="IAM Bounded Context"><br>
 
-- **Limite**: Se encarga completamente de las gestiones en la aplicacion web, la verificacion de identidad, roles y su autorizacion de acceso al sistema para los administradores, dependiendo de su rol. Gestion la verificacion de cuentas, el inicio de sesion, la autentificacion mediante token JWT y delimitar el acceso a funcionalidades de los otros bounded Contexts.
+- **Limite**: Se encarga completamente de las gestiones en la aplicacion web, la verificacion de identidad, roles y su autorizacion de acceso al sistema para los usuarios de la plataforma, dependiendo de su rol. Gestion la verificacion de cuentas, el inicio de sesion, la autentificacion mediante token JWT y delimitar el acceso a funcionalidades de los otros bounded Contexts.
 
-- **Eventos clave**: RegistrarUsuario, IniciarSesion, ActualizarCredenciales, EliminarCuenta.
+- **Eventos clave**: IniciarSesion, ConsultarPerfil, BloquearIntentosFallidos.
 
-- **Justificacion**: Se justifica su existencia como subdominio aislado del resto al solo funcionar para uno de los segmentos objetivos dentro de sus funcionalidades. Extrae la data entregada hacia la cuenta del administrados y la devuelve hacia la pagina web, permitiendo la creacion de reportes y uso de dicha informacion para su uso futuro.
+- **Justificacion**: Se justifica como subdominio aislado porque concentra la identidad de quienes usan la aplicacion web: entrega el token y el rol con los que los demas contextos autorizan sus operaciones.
 
 2. Context de Academic Attendance Context .
 
 <img src="assets/images/bounded contexts/Academic.png" alt="Academic Bounded Context"><br>
 
-- **Limite**: Se encarga de unicamente registrar la asistencia en las aulas para alumnos y profesores gracias a las tarjetas IoT. Gestiona y registra las aulas gracias a las funcionalidades de asistencia y scripts programados en los sensores.
+- **Limite**: Registra la asistencia de alumnos y docentes en las aulas, y la de los docentes en reuniones, a partir de las lecturas de las tarjetas.
 
-- **Eventos clave**: AbrirAsistencia, RegistrarAsistencia, CerrarAsistencia, GuardarAsistencia.
+- **Eventos clave**: RegistrarLlegadaDocente, RegistrarAsistencia, ConfirmarPendientes, CerrarSesion.
 
 - **Justificacion**: Su existencia como bounded context se debe a la funcionaliad especifica e indispensable dentro de nuestro producto, encargada de hacer que nuestra tarjeta tenga mayores funcionalidades gracias a la lectura de sus sensores y la programacion de registro de asistencia.
 
@@ -2184,9 +2202,9 @@ Enlace al miro: `https://miro.com/app/board/uXjVHlVuyVw=/?share_link_id=48315326
 
 <img src="assets/images/bounded contexts/Spaces.png" alt="Sapce Bounded Context"><br>
 
-- **Limite**: Verifica y se encarga de registrar el uso de espacios y la activacion de reservas, desde ingresar a la universiadad a usar espacios reservados como cubiculos, gimnasios o aulas siempre y cuando se reserven previamente.
+- **Limite**: Registra el uso de espacios, los accesos y la activacion de reservas, desde el ingreso a la universidad hasta el uso de espacios con reserva, como los cubiculos. Las reservas las registra el administrador.
 
-- **Eventos clave**: ActivarEntrada, ActivarSalida, ActivarReserva, RechazarReserva, AccesoDenegado, AccesoConcedido, BuscarDatos.
+- **Eventos clave**: ActivarEntrada, ActivarSalida, ActivarReserva, PerderReserva, AccesoConcedido, AccesoDenegado.
 
 - **Justificacion**: Como uno de los bounded contexts principales se debe gracias a que presenta el acceso a otros bounded context mas aisaldos por tener un aspecto sustancial de la tarjeta como el tener acceso a los espacios universitarios o a la misma universidad.
 
@@ -2194,9 +2212,9 @@ Enlace al miro: `https://miro.com/app/board/uXjVHlVuyVw=/?share_link_id=48315326
 
 <img src="assets/images/bounded contexts/IoT.png" alt="IoT Bounded Context"><br>
 
-- **Limite**: Encapsula todo lo relacionado a las tarjetas IoT, es decir la entrega de estas, vinculacion de identidad y sobre todo separar sus funcionalidades dependiendo el rol de los diferentes segmentos objetivos.
+- **Limite**: Registra y configura los lectores, recibe sus lecturas y detecta cuando dejan de comunicarse. Ademas, encapsula la gestion de las tarjetas: su entrega, la vinculacion de identidad y la separacion de funcionalidades segun el rol.
 
-- **Eventos clave**: AsignarInformacion, DesactivarTarjeta, ModificarInformacion, ActivarTarjeta.
+- **Eventos clave**: RegistrarLector, ActivarLector, RecibirLectura, DetectarDesconexion, ModificarInformacion, ActivarTarjeta, DesactivarTarjeta.
 
 - **Justificacion**: Como el bounded context de entrada al resto de bounded context, se refiere a otro bounded context principal embedido dentro de otros ya que se necesita la tarjeta IoT para la existencia del resto.
 
@@ -2284,11 +2302,11 @@ A partir de estas decisiones se identificaron los siguientes patrones de relaci�
 
 + Customer/Supplier entre IoT Monitoring Context y Space and Facility Context. IoT Monitoring proporciona los eventos generados por los lectores instalados en accesos, cubículos y otros ambientes, mientras que Space and Facility utiliza esta información para ejecutar sus reglas relacionadas con reservas, accesos y ocupación de espacios.
 
-+ Event-Driven Consistency entre Academic Attendance Context y Data Management Context. Cuando se generan eventos como AttendanceRecorded o AttendanceRejected, estos son consumidos de manera asíncrona por Data Management para actualizar información histórica, estadísticas y reportes de asistencia sin acoplar directamente ambos modelos de dominio.
++ Event-Driven Consistency entre Academic Attendance Context y Data Management Context. Cuando se generan eventos como attendance.recorded, attendance.confirmed o attendance.edited, estos son consumidos de manera asíncrona por Data Management para actualizar información histórica, estadísticas y reportes de asistencia sin acoplar directamente ambos modelos de dominio.
 
-+ Event-Driven Consistency entre Space and Facility Context y Data Management Context, mediante eventos como ReservationCreated, SpaceOccupied o SpaceReleased. Estos eventos permiten actualizar métricas de utilización, disponibilidad y ocupación de espacios sin que Space and Facility tenga conocimiento de la lógica interna utilizada para generar los reportes.
++ Event-Driven Consistency entre Space and Facility Context y Data Management Context, mediante eventos como space.access-granted, space.access-denied o space.work-shift-closed. Estos eventos permiten actualizar métricas de accesos y jornadas sin que Space and Facility tenga conocimiento de la lógica interna utilizada para generar los reportes.
 
-+ Event-Driven Consistency entre IoT Monitoring Context y Data Management Context. Eventos como TelemetryCaptured, DeviceHealthUpdated o DeviceOfflineDetected son utilizados para mantener información histórica sobre el funcionamiento de los lectores y generar indicadores relacionados con la disponibilidad y estado de la infraestructura IoT.
++ Event-Driven Consistency entre IoT Monitoring Context y Data Management Context. Eventos como iot.card-tap, iot.tap-rejected o iot.incident-opened son utilizados para mantener información histórica sobre las lecturas e incidencias de los lectores y generar indicadores sobre el estado de la infraestructura IoT.
 
 + Anti-Corruption Layer (ACL) en el límite entre los dispositivos físicos NFC/IoT y IoT Monitoring Context. Los lectores pueden utilizar protocolos, identificadores y formatos específicos del fabricante, por lo que una capa de adaptación transforma dichos datos antes de incorporarlos al modelo de dominio de TarjePAFI. De esta manera, cambios en los dispositivos o protocolos de comunicación no afectan directamente las reglas del negocio.
 
@@ -2315,12 +2333,12 @@ Expone el ecosistema completo donde nuestro sistema interactúa con múltiples s
 Este diagrama muestra que el sistema TarjePAFI interactúa directamente con dos tipos de usuarios y dos sistemas externos:
 
 - **Administrativos**, que utilizan la plataforma web para visualizar reportes de asistencia y gestionar la información relacionada con la asistencia, identificación y reserva de espacios universitarios.
-- **Usuarios (alumnos y personal)**, que interactúan con el sistema mediante tarjetas NFC para registrar su asistencia. Estos usuarios no interactúan directamente con TarjePAFI, sino que presentan sus tarjetas ante los lectores NFC/IoT.
+- **Usuarios (alumnos y personal)**, que interactúan con el sistema mediante tarjetas NFC para registrar su asistencia. Estos usuarios no interactúan directamente con TarjePAFI, sino que presentan sus tarjetas ante los lectores NFC/IoT; los docentes, además, consultan y corrigen la asistencia de sus clases en la plataforma web.
 
 El sistema también se comunica con dos sistemas externos:
 
 - **Lectores NFC/IoT**, que detectan las tarjetas NFC utilizadas por los usuarios y envían los eventos de lectura a TarjePAFI para el registro de asistencia.
-- **Sistema Académico UPC**, que proporciona información académica como datos de alumnos, profesores, personal universitario, horarios y cursos, permitiendo que TarjePAFI utilice esta información para gestionar sus funcionalidades.
+- **Sistema Académico UPC**, que proporciona información académica como datos de alumnos, profesores, personal universitario, horarios y cursos, permitiendo que TarjePAFI utilice esta información para gestionar sus funcionalidades. En la versión actual se simula con datos semilla.
 
 <p align="center">
   <img src="assets/deploydia.jpeg" alt="System-Landscape" width="750">
@@ -2331,12 +2349,12 @@ El sistema también se comunica con dos sistemas externos:
 Este diagrama muestra que el sistema TarjePAFI está compuesto por cinco contenedores principales:
 
 - Una Landing Page, encargada de presentar la plataforma y proporcionar el punto de acceso inicial al sistema.
-- Una Web App, desarrollada en Angular, que permite a los usuarios administrativos gestionar las funcionalidades del sistema, como la asistencia, las reservas y la visualización de reportes.
+- Una Web App, desarrollada en Angular, que permite a los administradores y docentes gestionar las funcionalidades del sistema, como la asistencia, las reservas y la visualización de reportes.
 - Un Backend API, desarrollado con Spring Boot, que concentra la lógica de negocio de TarjePAFI, procesa los eventos de asistencia y expone los servicios REST utilizados por la aplicación web.
 RabbitMQ, utilizado como message broker para recibir y gestionar de forma asíncrona los eventos generados por los lectores NFC/IoT, permitiendo desacoplar los dispositivos del procesamiento realizado por el backend.
 - Una Base de Datos PostgreSQL, encargada de almacenar la información de asistencias, reservas, usuarios y configuraciones del sistema.
 
-Además, el sistema se integra con los Lectores NFC/IoT, que envían los eventos generados por las tarjetas NFC hacia RabbitMQ, y con el Sistema Académico UPC, del cual el Backend API obtiene información académica mediante servicios REST/HTTPS.
+Además, el sistema se integra con los Lectores NFC/IoT, que envían los eventos generados por las tarjetas NFC hacia RabbitMQ, y con el Sistema Académico UPC, cuya integración mediante servicios REST/HTTPS está prevista; en la versión actual sus datos se cargan como datos semilla.
 
 <p align="center">
   <img src="assets/containerdia.jpeg" alt="System-Landscape" width="750">
@@ -2344,7 +2362,7 @@ Además, el sistema se integra con los Lectores NFC/IoT, que envían los eventos
 
 ### 4.3.4. Software Architecture Deployment Diagrams
 
-Este diagrama muestra cómo TarjePAFI se despliega mediante diferentes componentes de software y dispositivos físicos. La plataforma está compuesta por una Landing Page y una aplicación web desarrolladas en Angular, un Backend API desarrollado con Spring Boot, un servidor RabbitMQ encargado de gestionar los eventos de lectura NFC y una base de datos PostgreSQL para almacenar la información del sistema. Los usuarios administrativos acceden a la aplicación web mediante HTTPS, mientras que los lectores NFC/IoT envían los eventos de lectura hacia RabbitMQ mediante HTTPS/MQTT. El Backend procesa estos eventos y se comunica con la base de datos mediante JDBC. Asimismo, el Backend se integra con el Sistema Académico UPC mediante REST/HTTPS para obtener información académica.
+Este diagrama muestra cómo TarjePAFI se despliega mediante diferentes componentes de software y dispositivos físicos. La plataforma está compuesta por una Landing Page y una aplicación web desarrolladas en Angular, un Backend API desarrollado con Spring Boot, un servidor RabbitMQ encargado de gestionar los eventos de lectura NFC y una base de datos PostgreSQL para almacenar la información del sistema. Los administradores y docentes acceden a la aplicación web mediante HTTPS, mientras que los lectores NFC/IoT envían los eventos de lectura hacia RabbitMQ mediante MQTT. El Backend procesa estos eventos y se comunica con la base de datos mediante JDBC. La integración con el Sistema Académico UPC mediante REST/HTTPS está prevista; hoy se usan datos semilla. La base de datos es PostgreSQL gestionado (Neon) y el broker se ejecuta en Azure Container Instances.
 
 <p align="center">
   <img src="assets/contextdia.jpeg" alt="System-Landscape" width="750">
@@ -2356,50 +2374,46 @@ Este diagrama muestra cómo TarjePAFI se despliega mediante diferentes component
 ## 5.1. Bounded Context: IAM Context
 
 ### 5.1.1. Domain Layer
-La Domain Layer representa el núcleo del IAM (Identity and Access Management) Context y contiene las clases responsables de modelar la identidad, credenciales y control de acceso de los administradores del sistema. A diferencia de otros contextos, no contiene lógica de negocio operativa transversal, sino que se centra en la validación de identidad. Esta capa permanece independiente de tecnologías específicas como Entity Framework, JWT o algoritmos criptográficos, concentrándose únicamente en las reglas propias del dominio.
+La Domain Layer representa el núcleo del IAM (Identity and Access Management) Context y contiene las clases responsables de modelar la identidad, credenciales y control de acceso de las cuentas de usuario del sistema. A diferencia de otros contextos, no contiene lógica de negocio operativa transversal, sino que se centra en la validación de identidad. Esta capa permanece independiente de tecnologías específicas como JPA, JWT o algoritmos criptográficos, concentrándose únicamente en las reglas propias del dominio.
 Las principales clases identificadas para esta capa son las siguientes.
 
 | Clase / Interfaz | Tipo | Propósito / Responsabilidad | Atributos / Métodos Principales |
 | :--- | :--- | :--- | :--- |
-| **`User`** | Aggregate Root | Gestionar el ciclo de vida de la cuenta de un administrador, asegurando credenciales válidas, correo correcto y rol adecuado. | **Atributos:** `userId`, `email`, `password`, `status`, `createdAt`, `updatedAt`.<br>**Métodos:** `createAdmin()`, `updatePassword()`, `deactivate()`, `verifyPassword()`. |
-| **`EmailAddress`** | Value Object | Validar mediante expresiones regulares que la cadena tenga un formato de correo electrónico válido, evitando estados inválidos. | N/A |
-| **`EncryptedPassword`** | Value Object | Garantizar que el dominio no maneje contraseñas en texto plano, encapsulando el hash criptográfico. | N/A |
-| **`IUserRepository`** | Repository | Definir la abstracción utilizada por el dominio para recuperar y persistir cuentas de usuario. | **Métodos:** `save()`, `findById()`, `findByEmailAsync()`, `existsByEmail()`. |
-| **`ITokenGeneratorService`** | Outbound Interface | Abstraer la generación de credenciales de acceso (tokens). | N/A |
+| **`User`** | Aggregate Root | Representar la cuenta de un usuario de la plataforma web, con su correo institucional, rol y estado. | **Atributos:** `id`, `email`, `passwordHash`, `role` (`ADMIN`, `TEACHER`, `STUDENT`, `STAFF`), `status` (`ACTIVE`, `INACTIVE`, `SUSPENDED`), `cardHolderId`, `fullName`, `createdAt`, `updatedAt`.<br>**Métodos:** `isEnabled()`. |
+| **`EmailAddress`** | Value Object | Validar que el correo tenga formato válido y pertenezca al dominio institucional `@upc.edu.pe`. | N/A |
+| **`UserRepository`** | Repository | Recuperar y persistir cuentas de usuario. | **Métodos:** `save()`, `findById()`, `findByEmail()`, `existsByEmail()`. |
+| **`TokenIssuer`** | Outbound Interface | Abstraer la emisión del token de acceso. | **Métodos:** `issue()`. |
 
 ### 5.1.2. Interface Layer
 La Interface Layer proporciona los puntos de entrada mediante los cuales los clientes web o móviles interactúan con el IAM Context para autenticarse. Esta capa recibe las solicitudes externas HTTP, extrae los datos y los transforma en commands o queries que son enviados hacia Application Layer.
 
 | Componente | Tipo | Responsabilidades | Elementos Clave |
 | :--- | :--- | :--- | :--- |
-| **`AuthController`** | Controlador HTTP | Procesar inicio de sesión, validar tokens activos y consultar el perfil básico autenticado. | **Endpoints:**<br>- `POST /api/v1/auth/sign-in` (Público - `[AllowAnonymous]`)<br>- `GET /api/v1/auth/me` (Protegido - `[Authorize]`) |
-| **`SignInResource`** | DTO | Recibir los datos de inicio de sesión. | `correo` y `contraseña` (texto plano). |
-| **`TokenResource`** | DTO | Devolver la credencial generada. | Token generado de forma segura. |
+| **`AuthController`** | Controlador HTTP | Procesar inicio de sesión, validar tokens activos y consultar el perfil básico autenticado. | **Endpoints:**<br>- `POST /api/v1/auth/sign-in` (Público)<br>- `GET /api/v1/auth/me` (Requiere token) |
+| **`SignInResource`** | DTO | Recibir los datos de inicio de sesión. | `email` y `password`. |
+| **`AuthenticatedUserResource`** | DTO | Devolver la sesión iniciada. | `token` (JWT) y `user`. |
 | **`UserResource`** | DTO | Devolver información del usuario. | Información pública (omite contraseñas). |
-| **Assemblers** | Transform Layer | Desacoplar el modelo expuesto en la API REST de los objetos internos. | **Operaciones:**<br>- `toSignInCommandFromResource()`<br>- `toUserResourceFromEntity()` |
+| **`UserResource.from()`** | Transform | Desacoplar el modelo expuesto en la API REST de los objetos internos. | Convierte un `User` en un `UserResource`. |
 
 ### 5.1.3. Application Layer
-La Application Layer coordina los flujos de autenticación y aprovisionamiento bajo el patrón CQRS. Esta capa orquesta el modelo de dominio con los servicios externos de cifrado y generación de tokens.
+
+La Application Layer coordina los flujos de autenticación. Esta capa orquesta el modelo de dominio con los servicios de cifrado y de emisión de tokens.
 
 | Componente | Tipo | Responsabilidad | Datos / Operaciones Principales |
 | :--- | :--- | :--- | :--- |
-| **`CreateAdminCommand`** | Command | Solicitar el aprovisionamiento de una nueva cuenta administrativa (uso interno/seeders). | `email`, `rawPassword`, `name`, `status`, `CreatedAt`, `UpdatedAt`. |
-| **`SignInCommand`** | Command | Solicitar la validación de credenciales para iniciar una sesión en el sistema. | `email`, `rawPassword`. |
-| **`CreateAdminCommandHandler`**| Command Handler| Validar correo no registrado, orquestar cifrado, instanciar entidad y persistir el objeto. | Utiliza `IUserRepository`, `IHashingService` y `User.createAdmin()`. |
-| **`SignInCommandHandler`** | Command Handler| Recuperar usuario, verificar coincidencia de hash almacenado y solicitar emisión de credenciales. | Utiliza `ITokenGeneratorService`. |
-| **`GetUserProfileQuery`** | Query | Solicitar la información básica de un usuario autenticado. | `userId`. |
-| **`GetUserProfileQueryHandler`**| Query Handler | Recuperar el usuario de la base de datos para facilitar el mapeo sin exponer lógica. | N/A |
+| **`AuthenticationService`** | Application Service | Verificar correo y contraseña, rechazar las cuentas deshabilitadas, emitir el token y consultar el perfil autenticado. | `signIn()`, `findEnabledById()`. |
+| **`SignInThrottle`** | Application Service | Bloquear durante 5 minutos el inicio de sesión tras 5 intentos fallidos de un correo o 30 desde una dirección (TS32). | `check()`, `failed()`, `succeeded()`. |
 
 ### 5.1.4. Infrastructure Layer
 La Infrastructure Layer contiene las implementaciones concretas necesarias para persistir datos, aplicar criptografía real y manejar la seguridad del entorno HTTP. Implementa las abstracciones de Domain Layer.
 
 | Componente | Tipo / Categoría | Responsabilidad Detallada |
 | :--- | :--- | :--- |
-| **`JpaUserRepository`** | Repository Implementation | Traducir operaciones de dominio a la base de datos y poblar campos de auditoría (`CreatedAt`, `UpdatedAt`). |
-| **`BcryptHashingService`** | Security & Cryptography | Generar y verificar hashes seguros de contraseñas utilizando el algoritmo BCrypt. |
-| **`JwtTokenGeneratorService`** | Security & Cryptography | Crear JWT firmados algorítmicamente e inyectar *claims* esenciales (`sub`, `email`, `role=ADMIN`) para autorización stateless. |
-| **`AdminDataSeeder`** | System Initialization | Inyectar directamente en la base de datos las credenciales de los administradores primarios durante el despliegue. |
-| **`JwtAuthenticationMiddleware`**| Middleware | Interceptar peticiones HTTP, extraer el token JWT de la cabecera `Authorization: Bearer`, validarlo e inyectar el contexto de identidad (claims) en la solicitud. |
+| **`UserRepository`** | Repository Implementation | Persistir las cuentas con Spring Data JPA sobre PostgreSQL. |
+| **`PasswordEncoder` (BCrypt)** | Security & Cryptography | Generar y verificar los hashes de contraseñas con BCrypt (Spring Security). |
+| **`JwtTokenService`** | Security & Cryptography | Firmar con HS256 el JWT (`sub`, `role`, vigencia de 8 horas) y validar en cada petición que la cuenta siga activa. |
+| **`AdminDataSeeder`** | System Initialization | Crear el primer administrador a partir de la configuración del despliegue, sin duplicarlo. |
+| **`BearerTokenAuthenticationFilter`** | Security Filter | Extraer el token de la cabecera `Authorization: Bearer`, validarlo e incorporar la identidad y el rol a la solicitud. |
 
 ### 5.1.5. Bounded Context Software Architecture Component Level Diagrams
 
@@ -2418,322 +2432,162 @@ La Infrastructure Layer contiene las implementaciones concretas necesarias para 
 
 ## 5.2. Bounded Context: Academic Attendance Context
 
-El Academic Attendance Context es el bounded context núcleo (*core*) encargado de registrar y validar la asistencia académica de estudiantes y docentes a partir de las interacciones NFC, los horarios académicos, las ventanas de asistencia y las reglas de negocio de la universidad. Su responsabilidad es garantizar que cada asistencia quede registrada una sola vez, con la hora original de la lectura, y que las lecturas fuera de ventana o de usuarios no autorizados sean rechazadas o marcadas como tardías.
+El Academic Attendance Context es el bounded context núcleo (*core*) encargado de registrar y validar la asistencia académica de estudiantes y docentes a partir de las interacciones NFC, los horarios académicos y las reglas de negocio de la universidad. Su responsabilidad es garantizar que cada asistencia quede registrada una sola vez, con la hora original de la lectura, que las lecturas sin clase en curso o sin matrícula se rechacen y que las llegadas posteriores a la tolerancia queden como tardanza.
  
 **Reglas de negocio principales**
  
-- La asistencia solo es válida para sesiones programadas y, en el caso de estudiantes, con matrícula activa en el curso.
-- Una lectura fuera de la ventana de asistencia se rechaza o se marca como tardía.
+- La asistencia solo es válida para sesiones programadas y, en el caso de estudiantes, con matrícula activa en el curso. El estudiante puede marcar desde 15 minutos antes del inicio hasta el fin.
+- La marca de un estudiante queda `PENDING` hasta que llega el docente; entonces se confirma como `PRESENT` (hasta inicio más tolerancia) o `LATE`.
 - No se permiten registros de asistencia duplicados para el mismo usuario y la misma sesión.
-- Docentes y estudiantes siguen reglas distintas según su rol. El primer registro válido del docente abre la ventana de asistencia de la sesión.
+- La primera lectura del docente inicia la sesión y confirma las marcas pendientes; la segunda registra su salida y duración, y la cierra. Una sesión que nadie cerró se cierra 15 minutos después de su fin. Al cerrarse, los matriculados sin marca quedan `ABSENT`.
+- El docente puede corregir o justificar la asistencia de sus sesiones indicando un motivo.
 **Datos externos simulados**
  
-Los horarios, cursos y matrículas pertenecen al Sistema Académico UPC. En esta etapa se simulan mediante datos semilla en PostgreSQL, accedidos a través de un puerto de salida (`AcademicDirectoryPort`) con un adaptador simulado. Cuando exista la integración real, solo se reemplaza el adaptador por uno REST/HTTPS sin modificar el dominio.
+Los horarios, cursos y matrículas pertenecen al Sistema Académico UPC. En esta etapa se cargan como datos semilla en tablas propias del contexto. Cuando exista la integración real, se incorporará un adaptador REST/HTTPS.
  
 **Integración con IoT Monitoring Context**
  
-Las lecturas NFC no llegan directamente desde los lectores. El IoT Monitoring Context las recibe, las traduce mediante su Anti-Corruption Layer y publica el evento `CardTapEvent` (lector, UID de tarjeta y hora de la lectura). Academic Attendance consume ese evento, resuelve la identidad del titular consultando a Identification Context y evalúa la marcación. De esta forma el dominio de asistencia no conoce el protocolo ni el formato de mensajes de los dispositivos. El `spaceId` de la ubicación del lector (`DeviceLocation`) equivale al aula (`classroomId`) de la sesión de clase.
+Las lecturas NFC no llegan directamente desde los lectores. El IoT Monitoring Context las recibe, las traduce mediante su Anti-Corruption Layer, resuelve el titular y su rol con el directorio de titulares y publica el evento `iot.card-tap` (lector, espacio, UID, titular, rol y hora de la lectura). Academic Attendance consume ese evento y evalúa la marcación. De esta forma el dominio de asistencia no conoce el protocolo ni el formato de mensajes de los dispositivos. El `spaceId` del lector identifica el aula de la sesión.
 
 
 ### 5.2.1. Domain Layer
 
+En esta capa se encapsulan las reglas de negocio de la asistencia: el ciclo de vida de una sesión y la evaluación de cada marcación.
 
-En esta capa se encapsulan las reglas de negocio de la asistencia: el ciclo de vida de la ventana de asistencia de una sesión de clase y la evaluación de cada marcación (*check-in*) para decidir si queda como presente, tardía o rechazada.
- 
-**Aggregate: `ClassSession`**
- 
-Representa una sesión de clase programada y controla su ventana de asistencia. Se crea a partir de los datos académicos (simulados) cuando se recibe el evento `ClassSessionStarted`.
- 
+**Aggregate: `Session`**
+
+Representa una clase o reunión programada. Se carga a partir de los datos académicos (simulados).
+
 | Atributos | Tipo de dato | Visibilidad | Descripción |
 |---|---|---|---|
-| id | Long | Private | Identificador único de la sesión. |
-| externalSessionCode | String | Private | Código de la sesión en el sistema académico. Es único. |
-| courseId | CourseId | Private | Curso al que pertenece la sesión. |
-| teacherId | CardHolderId | Private | Docente asignado a la sesión. |
-| classroomId | ClassroomId | Private | Aula donde se dicta la sesión. Se usa para ubicar la sesión a partir del lector. |
-| scheduledStart | Instant | Private | Hora programada de inicio. |
-| scheduledEnd | Instant | Private | Hora programada de fin. |
-| toleranceWindow | ToleranceWindow | Private | Minutos de tolerancia, contados desde el inicio, para considerar la asistencia a tiempo. |
-| windowStatus | WindowStatus | Private | Estado de la ventana: `SCHEDULED`, `OPEN` o `CLOSED`. |
-| windowOpenedAt | Instant | Private | Instante de apertura de la ventana. Es nulo si aún no se abrió. |
-| windowClosedAt | Instant | Private | Instante de cierre de la ventana. Es nulo si aún no se cerró. |
- 
+| id | String | Private | Identificador único de la sesión. |
+| type | SessionType | Private | `CLASS` o `MEETING`. |
+| scheduleId | String | Private | Horario de clase del que proviene; nulo en las reuniones. |
+| title | String | Private | Nombre de la sesión. |
+| spaceId | String | Private | Aula o sala donde se realiza. Se usa para ubicar la sesión a partir del lector. |
+| date | LocalDate | Private | Día de la sesión. |
+| scheduledStart | LocalDateTime | Private | Hora programada de inicio (hora del campus). |
+| scheduledEnd | LocalDateTime | Private | Hora programada de fin. |
+| toleranceMinutes | int | Private | Minutos de tolerancia contados desde el inicio. |
+| status | SessionStatus | Private | `SCHEDULED`, `IN_PROGRESS` o `FINISHED`. |
+
 | Métodos | Tipo de retorno | Visibilidad | Descripción |
 |---|---|---|---|
-| getX() | — | Public | Getters de cada atributo (`getId()`, `getCourseId()`, `getTeacherId()`, `getClassroomId()`, `getWindowStatus()`, etc.). |
-| ClassSession(CreateClassSessionCommand) | Constructor | Public | Crea una sesión en estado `SCHEDULED`. |
-| openAttendanceWindow(Instant) | void | Public | Abre la ventana y registra `windowOpenedAt`. Lanza excepción si la ventana ya fue cerrada. Es idempotente si ya está abierta. |
-| closeAttendanceWindow(Instant) | void | Public | Cierra la ventana y registra `windowClosedAt`. Lanza excepción si nunca se abrió. |
-| coversInstant(Instant) | boolean | Public | Indica si un instante cae dentro de `[windowOpenedAt, windowClosedAt]`. Si la ventana sigue abierta, el límite superior es abierto. |
-| isWithinTolerance(Instant) | boolean | Public | Indica si un instante es menor o igual a `scheduledStart + tolerancia`. |
- 
+| opensAt() | LocalDateTime | Public | Inicio menos 15 minutos. |
+| closesAt() | LocalDateTime | Public | Fin más 15 minutos. |
+| punctualUntil() | LocalDateTime | Public | Inicio más la tolerancia. |
+| isInProgress(LocalDateTime) | boolean | Public | Indica si se puede marcar en ese instante. |
+| isWithinTeacherWindow(LocalDateTime) | boolean | Public | Indica si el docente puede marcar llegada o salida. |
+| shouldAutoClose(LocalDateTime) | boolean | Public | Indica si debe cerrarse automáticamente. |
+| start() | void | Public | Pasa de `SCHEDULED` a `IN_PROGRESS`. |
+| finish() | void | Public | Pasa a `FINISHED`. |
+
 **Aggregate: `AttendanceRecord`**
- 
-Representa la evidencia de que un usuario realizó (o intentó realizar) su marcación en una sesión. Los rechazos también se persisten para auditoría.
- 
+
+Representa la asistencia de un titular en una sesión.
+
 | Atributos | Tipo de dato | Visibilidad | Descripción |
 |---|---|---|---|
-| id | Long | Private | Identificador único del registro. |
-| eventId | ReaderEventId | Private | Identificador único del evento de lectura. Garantiza la idempotencia. |
-| classSessionId | ClassSessionId | Private | Sesión a la que corresponde el registro. |
-| cardHolderId | CardHolderId | Private | Titular de la tarjeta (estudiante o docente). |
-| participantRole | ParticipantRole | Private | Rol del participante: `STUDENT` o `TEACHER`. |
-| cardUid | CardUid | Private | UID de la tarjeta NFC utilizada. |
-| checkInTime | Instant | Private | Hora original de la lectura, generada por el lector (no la de recepción). |
-| receivedAt | Instant | Private | Hora en que el backend procesó el evento. |
-| status | AttendanceStatus | Private | `PRESENT`, `LATE`, `REJECTED` o `JUSTIFIED`. |
-| rejectionReason | RejectionReason | Private | Motivo del rechazo. Es nulo si el registro no fue rechazado. |
-| justification | Justification | Private | Justificación aprobada. Es nula si no aplica. |
- 
+| id | String | Private | Identificador único del registro. |
+| tapEventId | String | Private | Lectura que originó el registro. Garantiza la idempotencia. |
+| sessionId | String | Private | Sesión a la que corresponde. |
+| cardHolderId | String | Private | Titular de la tarjeta. |
+| role | AttendanceRole | Private | `STUDENT` o `TEACHER`. |
+| checkInAt | LocalDateTime | Private | Hora original de la lectura de entrada. |
+| checkOutAt | LocalDateTime | Private | Hora de salida del docente. |
+| durationMinutes | Integer | Private | Duración entre la entrada y la salida. |
+| status | AttendanceStatus | Private | `PENDING`, `PRESENT`, `LATE`, `ABSENT` o `JUSTIFIED`. |
+| confirmedAt | LocalDateTime | Private | Momento en que se confirmó el estado. |
+| source | AttendanceSource | Private | `NFC`, `TEACHER_EDIT` o `SYSTEM`. |
+| modifiedBy, modifiedAt, editReason | String, LocalDateTime, String | Private | Auditoría de las correcciones del docente. |
+
 | Métodos | Tipo de retorno | Visibilidad | Descripción |
 |---|---|---|---|
-| getX() | — | Public | Getters de cada atributo. |
-| AttendanceRecord(RegisterAttendanceCommand, AttendanceDecision) | Constructor | Public | Crea el registro con el estado y motivo resueltos por la política de asistencia. |
-| AttendanceRecord(JustifyAbsenceCommand) | Constructor | Public | Crea un registro `JUSTIFIED` para un usuario que no tiene registro en la sesión. |
-| justify(Justification) | void | Public | Convierte un registro `REJECTED` en `JUSTIFIED`. Lanza `InvalidJustificationException` si el registro ya es `PRESENT` o `LATE`. |
-| isAttended() | boolean | Public | Indica si el registro cuenta como asistencia (`PRESENT` o `LATE`). |
- 
-**Domain Service: `AttendancePolicy`**
- 
-Concentra la decisión de negocio sobre una marcación, que no pertenece a un único agregado porque combina sesión, rol y matrícula.
- 
-| Método | Descripción |
-|---|---|
-| evaluate(ClassSession, ParticipantRole, CardHolderId, Instant, boolean) | Devuelve un `AttendanceDecision` con el estado y el motivo de rechazo. El booleano indica si el usuario está autorizado (matrícula activa para estudiantes). |
- 
-Reglas que aplica, en orden:
- 
-1. **Estudiante sin matrícula activa:** `REJECTED` con `NOT_ENROLLED`.
-2. **Docente que no es el asignado a la sesión:** `REJECTED` con `NOT_ASSIGNED_TO_SESSION`.
-3. **Estudiante con la ventana aún sin abrir:** `REJECTED` con `WINDOW_NOT_OPEN`.
-4. **Marcación posterior al cierre de la ventana:** `REJECTED` con `WINDOW_CLOSED`.
-5. **Marcación dentro de la tolerancia:** `PRESENT`.
-6. **Marcación posterior a la tolerancia pero dentro de la ventana:** `LATE`.
-La evaluación usa la hora original de la lectura (`checkInTime`), por lo que las lecturas retenidas offline en el ESP32 se evalúan con la hora real en que ocurrieron.
- 
-**Value Objects**
- 
-| Value Object | Descripción |
-|---|---|
-| ClassSessionId | Registro que representa el identificador de una sesión. Valida que no sea nulo ni menor o igual a cero. |
-| CardHolderId | Registro que representa el identificador del titular de una tarjeta. Valida que no sea nulo ni menor o igual a cero. |
-| CourseId | Registro que representa el código de un curso. Valida que no sea nulo ni esté en blanco. |
-| ClassroomId | Registro que representa el código de un aula. Valida que no sea nulo ni esté en blanco. |
-| CardUid | Registro que representa el UID de una tarjeta NFC. Valida formato hexadecimal y longitud máxima de 32 caracteres. |
-| ReaderEventId | Registro que envuelve el `UUID` que identifica una lectura NFC (incluido en el `CardTapEvent` de IoT Monitoring). Sirve como llave de idempotencia. |
-| ToleranceWindow | Registro con los minutos de tolerancia. Valida que sea mayor o igual a 0 y menor o igual a 60. |
-| Justification | Registro con `reason`, `approvedBy` y `approvedAt`. Valida que el motivo no esté en blanco y no exceda 255 caracteres. |
-| AttendanceDecision | Registro con el `AttendanceStatus` resuelto y el `RejectionReason` opcional. |
-| ParticipantRole | Enumeración: `STUDENT`, `TEACHER`. |
-| WindowStatus | Enumeración: `SCHEDULED`, `OPEN`, `CLOSED`. |
-| AttendanceStatus | Enumeración: `PRESENT`, `LATE`, `REJECTED`, `JUSTIFIED`. |
-| RejectionReason | Enumeración: `NOT_ENROLLED`, `NOT_ASSIGNED_TO_SESSION`, `WINDOW_NOT_OPEN`, `WINDOW_CLOSED`, `NO_ACTIVE_SESSION`, `CARD_NOT_VALID`. Los dos últimos solo se publican en `AttendanceRejected`; no se persisten porque no hay sesión o titular al cual asociar el registro. |
- 
-**Domain Events (publicados)**
- 
-| Evento | Se publica cuando | Datos principales |
-|---|---|---|
-| AttendanceRecorded | Se registra una asistencia `PRESENT` o `JUSTIFIED`. | recordId, classSessionId, cardHolderId, role, checkInTime. |
-| LateAttendanceDetected | Se registra una asistencia `LATE`. | recordId, classSessionId, cardHolderId, checkInTime, minutosDeRetraso. |
-| AttendanceRejected | Una marcación es rechazada. | eventId, cardUid, cardHolderId (nulo si la tarjeta no es válida), classSessionId (puede ser nulo), rejectionReason. |
-| AttendanceWindowOpened | Se abre la ventana de una sesión. | classSessionId, windowOpenedAt. |
- 
-**Excepciones de Dominio**
- 
-| Excepción | Descripción |
-|---|---|
-| ClassSessionNotFoundException | Se lanza cuando no se encuentra una sesión por su ID o por aula. |
-| AttendanceRecordNotFoundException | Se lanza cuando no se encuentra un registro de asistencia. |
-| AttendanceWindowStateException | Se lanza ante una transición inválida de la ventana (abrir una ventana cerrada, cerrar una que nunca se abrió). |
-| DuplicateAttendanceException | Se lanza cuando ya existe un registro válido para el mismo usuario y sesión, o cuando el `eventId` ya fue procesado. |
-| InvalidJustificationException | Se lanza cuando se intenta justificar un registro que ya es asistencia, o con un motivo inválido. |
- 
-**Interfaz: `ClassSessionCommandService`**
- 
-| Método | Descripción |
-|---|---|
-| handle(CreateClassSessionCommand) | Crea una sesión en estado `SCHEDULED` y retorna su ID. |
-| handle(OpenAttendanceWindowCommand) | Abre la ventana de asistencia de la sesión. |
-| handle(CloseAttendanceWindowCommand) | Cierra la ventana de asistencia de la sesión. |
- 
-**Interfaz: `AttendanceRecordCommandService`**
- 
-| Método | Descripción |
-|---|---|
-| handle(RegisterAttendanceCommand) | Evalúa la marcación, persiste el registro (incluidos los rechazos) y publica el evento correspondiente. Retorna el registro o vacío si el evento ya fue procesado. |
-| handle(JustifyAbsenceCommand) | Registra o convierte un registro en `JUSTIFIED`. |
- 
-**Interfaz: `AttendanceRecordQueryService`**
- 
-| Método | Descripción |
-|---|---|
-| handle(GetAttendanceBySessionQuery) | Recupera todos los registros de una sesión. |
-| handle(GetAttendanceHistoryQuery) | Recupera el historial de un titular en un rango de fechas. |
-| handle(GetAttendanceStatusQuery) | Obtiene el estado de asistencia de un titular en una sesión. |
+| resolveStatus(LocalDateTime, LocalDateTime) | AttendanceStatus | Public | `PRESENT` si la hora no supera el límite de puntualidad; si no, `LATE`. |
+| confirm(LocalDateTime, LocalDateTime) | void | Public | Confirma una marca `PENDING` según su propia hora. |
+| checkOut(LocalDateTime) | void | Public | Registra la salida y calcula la duración. |
+| edit(AttendanceStatus, String, String, LocalDateTime) | void | Public | Aplica una corrección con motivo y autor. |
 
+Completan el modelo las entidades `ClassSchedule`, `Course`, `Enrollment` y `SessionParticipant` (convocados a una reunión).
+
+**Eventos de integración (publicados)**
+
+| Evento | Se publica cuando |
+|---|---|
+| attendance.recorded | Se crea un registro de asistencia. |
+| attendance.confirmed | Se confirma una marca pendiente. |
+| attendance.late-detected | Una asistencia queda como `LATE`. |
+| attendance.edited | El docente corrige o justifica un registro. |
+| attendance.rejected | Una marcación es rechazada (sin clase, sin matrícula, sin convocatoria). |
+| attendance.session-closed | Se cierra una sesión. |
+| attendance.tap-resolved | Se resolvió una lectura y el lector debe mostrar la respuesta. |
+
+Una marcación rechazada no crea registro. Los errores de las reglas se informan con un código estable (`SESSION_NOT_FOUND`, `NOT_YOUR_SESSION`, `SESSION_NOT_STARTED`, `NOTHING_TO_CONFIRM`, `REASON_REQUIRED`, `STUDENT_NOT_ENROLLED`).
 
 ### 5.2.2. Interface Layer
 
+La capa de interfaz expone controladores REST y consumidores de mensajería. La entrada de las marcaciones NFC es el consumidor de RabbitMQ. Los endpoints están protegidos con JWT.
 
-La capa de interfaz expone controladores REST y consumidores de mensajería. La entrada principal de las marcaciones NFC no es REST sino el consumidor de RabbitMQ, que convierte los eventos en comandos. Los endpoints están protegidos con JWT y los roles se validan contra IAM.
- 
-**Controlador: `ClassSessionCommandController`**
- 
-Gestiona el ciclo de vida de la ventana de asistencia.
- 
-| Método | Ruta | Acceso | Descripción |
-|---|---|---|---|
-| openAttendanceWindow | POST /api/v1/class-sessions/{sessionId}/attendance-window/open | TEACHER, ADMIN | Abre la ventana de asistencia de una sesión. |
-| closeAttendanceWindow | POST /api/v1/class-sessions/{sessionId}/attendance-window/close | TEACHER, ADMIN | Cierra la ventana de asistencia de una sesión. |
- 
-**Controlador: `AttendanceRecordCommandController`**
- 
-| Método | Ruta | Acceso | Descripción |
-|---|---|---|---|
-| registerAttendance | POST /api/v1/attendance-records | ADMIN | Registra una marcación de forma manual. Se usa para pruebas con Postman; el flujo real ingresa por RabbitMQ. |
-| justifyAbsence | POST /api/v1/class-sessions/{sessionId}/justifications | TEACHER, ADMIN | Registra una justificación de inasistencia para un titular. |
- 
-**Controlador: `AttendanceQueryController`**
- 
-| Método | Ruta | Acceso | Descripción |
-|---|---|---|---|
-| getAttendanceBySession | GET /api/v1/class-sessions/{sessionId}/attendance | TEACHER, ADMIN | Lista los registros de asistencia de una sesión. |
-| getAttendanceHistory | GET /api/v1/card-holders/{cardHolderId}/attendance-history?from=&to= | TEACHER, ADMIN | Devuelve el historial de asistencia de un titular. |
-| getAttendanceStatus | GET /api/v1/class-sessions/{sessionId}/card-holders/{cardHolderId}/attendance-status | TEACHER, ADMIN | Devuelve el estado de asistencia de un titular en una sesión. |
- 
+**Controlador: `ClassSessionController`** (rol `TEACHER`)
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | /api/v1/class-sessions/mine | Lista las clases del docente en un día. |
+| GET | /api/v1/class-sessions/{sessionId} | Devuelve una clase con su lista de estudiantes. |
+| GET | /api/v1/class-sessions/{sessionId}/attendance | Lista las marcas de la sesión (admite el cursor `after`). |
+| POST | /api/v1/class-sessions/{sessionId}/confirm-pending | Confirma las marcas pendientes. |
+| PUT | /api/v1/class-sessions/{sessionId}/attendance/{studentId} | Corrige el estado de un estudiante con un motivo. |
+| POST | /api/v1/class-sessions/{sessionId}/attendance/{studentId}/justify | Justifica una inasistencia. |
+| GET | /api/v1/class-sessions/attendance/mine | Historial de marcas del docente. |
+| GET | /api/v1/class-sessions/meetings/mine | Reuniones a las que está convocado. |
+
+**Controlador: `CatalogueController`** (cualquier usuario autenticado)
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | /api/v1/courses | Lista los cursos. |
+| GET | /api/v1/class-schedules | Lista los horarios de clase. |
+| GET | /api/v1/enrollments | Lista las matrículas. |
+
 **Consumidores de mensajería (inbound)**
- 
+
 | Consumidor | Cola / Routing key | Descripción |
 |---|---|---|
-| CardTapEventConsumer | `attendance.card-tap.queue` / `iot.card-tap` | Recibe `CardTapEvent` desde IoT Monitoring, lo traduce a `RegisterAttendanceCommand` y delega al servicio de comandos. |
-| ClassSessionLifecycleEventConsumer | `attendance.class-session.queue` / `academic.class-session-started`, `academic.class-session-ended` | `ClassSessionStarted` genera un `CreateClassSessionCommand`. `ClassSessionEnded` genera un `CloseAttendanceWindowCommand`. |
- 
-**Recursos (DTOs)**
- 
-| Recurso | Descripción |
-|---|---|
-| RegisterAttendanceResource | Datos de una marcación manual: eventId, cardUid, classroomId, checkInTime. El titular se resuelve igual que en el flujo por mensajería. |
-| JustifyAbsenceResource | Datos de una justificación: cardHolderId, reason. |
-| AttendanceRecordResource | Respuesta de un registro: id, classSessionId, cardHolderId, role, status, rejectionReason, checkInTime, justification. |
-| AttendanceStatusResource | Respuesta del estado de un titular: cardHolderId, classSessionId, status, checkInTime. |
-| ClassSessionResource | Respuesta de una sesión: id, courseId, classroomId, windowStatus, windowOpenedAt, windowClosedAt. |
-| CardTapEventResource | Mensaje entrante de IoT Monitoring: eventId, readerId, spaceId, cardUid, tappedAt. |
-| ClassSessionEventResource | Mensaje entrante del ciclo de vida de la sesión: externalSessionCode, courseId, teacherId, classroomId, scheduledStart, scheduledEnd. |
- 
-**Assemblers (Transformadores)**
- 
-| Assembler | Descripción |
-|---|---|
-| RegisterAttendanceCommandFromResourceAssembler | Convierte un `RegisterAttendanceResource` en un `RegisterAttendanceCommand`. |
-| RegisterAttendanceCommandFromEventAssembler | Convierte un `CardTapEventResource` en un `RegisterAttendanceCommand`. Traduce `spaceId` a `classroomId` y `tappedAt` a `checkInTime`. |
-| JustifyAbsenceCommandFromResourceAssembler | Convierte un `JustifyAbsenceResource` y el `sessionId` de la ruta en un `JustifyAbsenceCommand`. |
-| CreateClassSessionCommandFromEventAssembler | Convierte un `ClassSessionEventResource` en un `CreateClassSessionCommand`. |
-| AttendanceRecordResourceFromEntityAssembler | Convierte la entidad `AttendanceRecord` en un `AttendanceRecordResource`. |
-| AttendanceStatusResourceFromEntityAssembler | Convierte un `AttendanceRecord` en un `AttendanceStatusResource`. |
-| ClassSessionResourceFromEntityAssembler | Convierte la entidad `ClassSession` en un `ClassSessionResource`. |
+| CardTapEventConsumer | `attendance.card-tap.queue` / `iot.card-tap` | Resuelve las lecturas de estudiantes y docentes en aulas y de docentes en reuniones en curso. |
 
+**Recursos (DTOs)**
+
+`SessionResource`, `SessionSummaryResource`, `SessionDetailResource`, `RosterRowResource`, `AttendanceRecordResource`, `AttendanceRecordPage`, `ClassAttendanceResource`, `MeetingResource`, `CourseResource`, `EditAttendanceRequest`, `JustifyRequest` y `ConfirmedResource`.
 
 ### 5.2.3. Application Layer
 
+Los servicios orquestan la validación de la sesión y de la matrícula, garantizan la idempotencia, coordinan la persistencia y publican los eventos.
 
-Los servicios internos orquestan la validación de la sesión y de la matrícula, aplican la política de asistencia, garantizan la idempotencia, coordinan la persistencia y publican los eventos de dominio.
- 
-**Clase: `ClassSessionCommandServiceImpl`**
- 
-| Título | ClassSessionCommandServiceImpl |
+| Clase | Descripción |
 |---|---|
-| Descripción | Implementación del servicio de comandos para crear sesiones y abrir o cerrar la ventana de asistencia. Al abrir una ventana publica `AttendanceWindowOpened`. |
- 
-| Dependencia | Descripción |
-|---|---|
-| ClassSessionRepository | Persistencia de sesiones. |
-| AttendanceEventPublisher | Puerto de salida para publicar eventos de dominio. |
- 
-**Clase: `AttendanceRecordCommandServiceImpl`**
- 
-| Título | AttendanceRecordCommandServiceImpl |
-|---|---|
-| Descripción | Implementación del servicio de comandos de asistencia. Flujo de `RegisterAttendanceCommand`: (1) descarta el evento si su `eventId` ya fue procesado; (2) resuelve el titular y su rol con `IdentificationContextFacade.validateCardTap(cardUid)`; si la tarjeta no es válida, publica `AttendanceRejected` con `CARD_NOT_VALID` y termina sin persistir; (3) ubica la sesión por aula y hora de lectura; si no hay sesión, publica `AttendanceRejected` con `NO_ACTIVE_SESSION` y termina; (4) obtiene la autorización del titular (matrícula activa para estudiantes); (5) evalúa con `AttendancePolicy`; (6) si es un docente con registro válido y la ventana no está abierta, la abre; (7) persiste el registro; (8) publica el evento correspondiente. |
- 
-| Dependencia | Descripción |
-|---|---|
-| AttendanceRecordRepository | Persistencia de registros de asistencia. |
-| ClassSessionRepository | Consulta de sesiones. |
-| AttendancePolicy | Servicio de dominio con las reglas de asistencia. |
-| IdentificationContextFacade | Puerto ACL hacia Identification (`validateCardTap`, `getCardHolderProfile`). |
-| AcademicDirectoryPort | Puerto ACL hacia el sistema académico (`getEnrollmentData`, `getCourseSchedule`). |
-| AttendanceEventPublisher | Puerto de salida para publicar eventos de dominio. |
- 
-**Clase: `AttendanceRecordQueryServiceImpl`**
- 
-| Título | AttendanceRecordQueryServiceImpl |
-|---|---|
-| Descripción | Implementación del servicio de consultas de asistencia por sesión, historial y estado. |
- 
-| Dependencia | Descripción |
-|---|---|
-| AttendanceRecordRepository | Acceso de lectura a los registros. |
- 
-**Puertos de salida (Anti-Corruption Layer)**
- 
-| Puerto | Descripción |
-|---|---|
-| IdentificationContextFacade | Interfaz hacia Identification Context. Evita que el modelo de tarjetas se filtre al dominio de asistencia. |
-| AcademicDirectoryPort | Interfaz hacia el sistema académico UPC: `getCourseSchedule(courseId)`, `getEnrollmentData(studentId, courseId)`. |
-| AttendanceEventPublisher | Interfaz para publicar `AttendanceRecorded`, `AttendanceRejected`, `LateAttendanceDetected` y `AttendanceWindowOpened`. |
-
-
+| AttendanceTapService | Resuelve cada lectura: descarta las ya procesadas, ubica la sesión por aula y hora, verifica la matrícula o la convocatoria, registra la asistencia, inicia o cierra la sesión según las lecturas del docente y publica la respuesta para el lector. Implementa `AttendanceFacade`, que otros contextos usan para saber si hay una reunión en curso. |
+| TeacherWorkspaceService | Consultas del docente, corrección, justificación y confirmación de marcas pendientes. |
+| SessionClosingService | Cierra una sesión y registra las inasistencias. |
+| SessionAutoCloseJob | Cada 30 segundos cierra las sesiones vencidas. |
 
 ### 5.2.4. Infrastructure Layer
 
+Esta capa implementa la persistencia con Spring Data JPA y la mensajería con RabbitMQ.
 
-
-Esta capa implementa la persistencia con JPA y Spring Data JPA, la mensajería con RabbitMQ y los adaptadores hacia otros contextos y sistemas.
- 
-**Clase: `ClassSessionRepository`**
- 
-| Título | ClassSessionRepository |
-|---|---|
-| Descripción | Interfaz de persistencia para sesiones de clase. |
- 
-| Método | Descripción |
-|---|---|
-| findById(Long) | Recupera una sesión por su ID. |
-| findByExternalSessionCode(String) | Recupera una sesión por su código en el sistema académico. |
-| findByClassroomIdAndInstant(ClassroomId, Instant) | Recupera la sesión del aula cuyo rango programado contiene el instante indicado. |
-| existsByExternalSessionCode(String) | Verifica si la sesión ya fue creada. |
-| save(ClassSession) | Persiste o actualiza la sesión. |
- 
-**Clase: `AttendanceRecordRepository`**
- 
-| Título | AttendanceRecordRepository |
-|---|---|
-| Descripción | Interfaz de persistencia para registros de asistencia. |
- 
-| Método | Descripción |
-|---|---|
-| findById(Long) | Recupera un registro por su ID. |
-| existsByEventId(ReaderEventId) | Verifica si un evento de lectura ya fue procesado (idempotencia). |
-| findByClassSessionId(ClassSessionId) | Recupera los registros de una sesión. |
-| findByClassSessionIdAndCardHolderId(ClassSessionId, CardHolderId) | Recupera el registro de un titular en una sesión. |
-| findByCardHolderIdAndCheckInTimeBetween(CardHolderId, Instant, Instant) | Recupera el historial de un titular en un rango. |
-| save(AttendanceRecord) | Persiste o actualiza el registro. |
- 
-**Adaptadores y mensajería**
- 
 | Clase | Descripción |
 |---|---|
-| RabbitMqAttendanceConfig | Declara el exchange `tarjepafi.events` (topic), las colas de entrada con su *dead-letter queue* y los bindings. |
-| RabbitAttendanceEventPublisher | Implementa `AttendanceEventPublisher`; publica los eventos con las routing keys `attendance.recorded`, `attendance.rejected`, `attendance.late-detected` y `attendance.window-opened`. |
-| IdentificationContextFacadeImpl | Implementa `IdentificationContextFacade` hacia Identification Context. |
-| SimulatedAcademicDirectoryAdapter | Implementa `AcademicDirectoryPort` consultando las tablas `enrollments` y `course_schedule`, cargadas con datos semilla. Se reemplazará por un adaptador REST/HTTPS al Sistema Académico UPC. |
- 
-**Decisiones de infraestructura**
- 
-- La idempotencia se garantiza con una restricción `UNIQUE` sobre `event_id`, además de la consulta previa `existsByEventId`.
-- La unicidad de asistencia válida por usuario y sesión se garantiza con un índice único parcial que excluye los registros `REJECTED`.
-- Los mensajes malformados o que no se pueden procesar tras los reintentos se envían a la *dead-letter queue* sin afectar al resto. Una tarjeta no válida no es un error técnico: se resuelve con `AttendanceRejected` (`CARD_NOT_VALID`).
+| SessionRepository | Sesiones por aula, día y estado. |
+| AttendanceRecordRepository | Registros por sesión y por titular; verifica si una lectura ya fue procesada. |
+| SessionParticipantRepository | Convocados a las reuniones. |
+| ClassScheduleRepository, CourseRepository, EnrollmentRepository | Datos académicos. |
+| CardTapEventConsumer | Declara la cola `attendance.card-tap.queue` con su dead-letter queue y consume `iot.card-tap`. |
+| DemoCatalogueSeeder, DemoSessionSeeder | Cargan los datos académicos de demostración. |
 
+**Decisiones de infraestructura**
+
+- La idempotencia se garantiza con una restricción `UNIQUE` sobre `tap_event_id`, además de la consulta previa.
+- Hay un único registro por sesión y titular (`UNIQUE (session_id, card_holder_id)`).
+- Los mensajes que no se pueden procesar tras los reintentos se envían a la dead-letter queue sin afectar al resto.
 
 ### 5.2.6. Bounded Context Software Architecture Component Level Diagrams
 
@@ -2768,496 +2622,222 @@ A continuación se presenta el diseño de base de datos relacional para PostgreS
 
 ## 5.3. Bounded Context: Space and Facility Context
 
-El Space and Facility Context es el bounded context núcleo (core) encargado de administrar la infraestructura física del campus universitario (aulas, laboratorios, cubículos de estudio, oficinas, auditorios de eventos y torniquetes de acceso), regular la ocupación y el aforo en tiempo real, validar los permisos de paso físico y gestionar la activación presencial de reservas de ambientes mediante interacciones NFC y lectores IoT. Su propósito principal es garantizar la seguridad física del recinto, evitar el acaparamiento de espacios de estudio asegurando un uso equitativo y mantener una correspondencia estricta entre la presencia física real y el estado del campus.
+El Space and Facility Context es el bounded context núcleo (core) encargado de administrar la infraestructura física del campus universitario (aulas, laboratorios, cubículos de estudio, oficinas, auditorios de eventos y torniquetes de acceso), informar el aforo del campus, validar los permisos de paso físico y gestionar la activación presencial de reservas de ambientes mediante interacciones NFC y lectores IoT. Su propósito principal es garantizar la seguridad física del recinto, evitar el acaparamiento de espacios de estudio asegurando un uso equitativo y mantener una correspondencia estricta entre la presencia física real y el estado del campus.
 
-En la arquitectura de TarjePAFI, la interacción de los estudiantes, docentes y trabajadores es estrictamente física: aproximan su credencial NFC a los lectores ESP32 ubicados en torniquetes de ingreso y salida, puertas restringidas y mesas de cubículos. La única interfaz digital existente es la Web App responsive (Angular), reservada de forma exclusiva para el Personal Administrativo (ADMIN) para dar de alta espacios, programar reservas, configurar políticas de acceso y supervisar métricas de ocupación en vivo.
+En la arquitectura de TarjePAFI, la interacción de los estudiantes, docentes y trabajadores es estrictamente física: aproximan su credencial NFC a los lectores ESP32 ubicados en torniquetes de ingreso y salida, puertas restringidas y mesas de cubículos. En este contexto, la interfaz digital es la Web App responsive (Angular), reservada al Personal Administrativo (ADMIN) para dar de alta espacios, programar reservas, configurar políticas de acceso y supervisar los accesos y el aforo del campus.
 
 **Reglas de negocio principales**
 
-- **Flujo de ingreso y salida general del campus:** Toda persona que ingrese o salga del recinto universitario debe presentar su credencial física en los torniquetes. En los torniquetes de entrada (CAMPUS_ENTRANCE) el sistema valida la vigencia de la tarjeta contra el registro institucional; si es válida, emite ActivarEntrada (AccesoConcedido), franquea el paso e incrementa el conteo de personas presentes. Los intentos con credenciales dadas de baja, suspendidas o no registradas son rechazados con AccesoDenegado. En los torniquetes de salida (CAMPUS_EXIT) el lector registra ActivarSalida y reduce el conteo; la salida siempre se concede para no retener a ninguna persona dentro del campus.
+- **Flujo de ingreso y salida general del campus:** Toda persona que ingrese o salga del recinto debe presentar su credencial en los torniquetes. Tanto en la entrada (CAMPUS_ENTRANCE) como en la salida (CAMPUS_EXIT) se evalúan el mantenimiento, el permiso propio de la tarjeta y el rol del titular; las tarjetas no registradas o inactivas se rechazan. Cada intento deja un registro de acceso. Para el personal (STAFF), la entrada abre su jornada de trabajo y la salida la cierra.
 
-- **Flujo de control de zonas restringidas y exclusivas:** Las puertas de ambientes especializados (oficinas docentes, laboratorios de investigación, almacenes o salas de servidores) evalúan el rol institucional del titular (STUDENT, TEACHER, STAFF) y la política de acceso configurada para el ambiente. Si un estudiante intenta franquear una puerta exclusiva para trabajadores o docentes, se genera AccesoDenegado. Los titulares con rol autorizado reciben AccesoConcedido.
+- **Flujo de control de zonas restringidas y exclusivas:** Cada espacio tiene una política (`OPEN`, `RESTRICTED` o `RESERVATION_REQUIRED`) y los roles que admite (STUDENT, TEACHER, STAFF). Una tarjeta puede tener un permiso propio (`ALLOW` o `DENY`) para un espacio, que prevalece sobre los roles. Quien no está autorizado recibe AccesoDenegado; quien lo está, AccesoConcedido.
 
-- **Flujo de activación de reservas y regla de oro de los 10 minutos (anti-acaparamiento):** Las reservas de cubículos y laboratorios son programadas por la administración o provienen de la planificación institucional. Solo se pueden registrar en espacios con política RESERVATION_REQUIRED, en una franja horaria futura, para un titular con credencial vigente y sin cruzarse con otra reserva del mismo espacio. Para hacer uso del ambiente, el titular debe presentarse físicamente y aproximar su tarjeta al lector ESP32 de la mesa (ActivarReserva). Si la tarjeta coincide con la reserva vigente, se emite ReservaActivada y el espacio cambia su estado a ocupado. Si la tarjeta no coincide con la reserva, se emite ActivacionFallida (RechazarReserva). Si transcurren los primeros diez (10) minutos de la franja horaria sin que el titular valide su presencia física, el sistema cancela automáticamente la reserva, emite ReservaPerdida (ReservationForfeited), deja la franja disponible para su reaprovechamiento y despacha un correo de notificación al titular. Al finalizar la franja de una reserva activada, la reserva se da por completada y el espacio vuelve a quedar disponible.
+- **Flujo de activación de reservas y regla de oro de los 10 minutos (anti-acaparamiento):** Las reservas las registra la administración, solo en espacios con política RESERVATION_REQUIRED, en una franja futura, para un titular con credencial vigente y rol admitido, y sin cruzarse con otra reserva del mismo espacio. El titular aproxima su tarjeta al lector del espacio entre el inicio y los 10 minutos siguientes (ActivarReserva): la reserva pasa a CHECKED_IN y el espacio a OCCUPIED. Una lectura sin reserva válida se rechaza. Si pasan los 10 minutos sin lectura, la reserva se da por perdida (FORFEITED), la franja queda disponible y se avisa por correo al titular. Al finalizar la franja de una reserva activada, esta se completa y el espacio vuelve a estar disponible.
 
-- **Flujo de acceso a eventos universitarios:** Los auditorios y ambientes de eventos se registran como EVENT_VENUE y su entrada se valida con la misma política de acceso configurada para el ambiente (abierta o restringida por rol).
+- **Flujo de acceso a eventos universitarios:** Los auditorios y ambientes de eventos se registran como EVENT_VENUE y su entrada se valida con la misma política de acceso configurada para el ambiente (abierta o restringida por rol) y los permisos propios de cada tarjeta.
 
-- **Validación de aforo y capacidad máxima:** Ningún espacio físico puede admitir ingresos que excedan su capacidad declarada (capacity). El aforo en tiempo real se controla en los puntos que cuentan con torniquete de entrada y de salida.
+- **Información de aforo:** El aforo se informa para el campus, como el número de personas que ingresaron en el día y no han salido. El ingreso no se deniega por aforo.
 
-- **Control de permanencia en el campus:** Cada ingreso por torniquete abre una permanencia (CampusPresence) del titular y cada salida la cierra, calculando el tiempo transcurrido. Para el personal (STAFF) este tiempo corresponde a su jornada de trabajo. Si un titular registra una salida sin tener una permanencia abierta (salida duplicada o sin ingreso previo), el torniquete permite el paso por seguridad, pero no se calcula una duración y se emite ExitWithoutEntryDetected para su revisión.
+- **Control de permanencia en el campus:** Las permanencias de un titular se calculan entre un ingreso concedido y la siguiente salida. Para el personal (STAFF), la jornada de trabajo registra su duración; si pasa por la salida sin una jornada abierta, el lector lo informa.
 
 - **Auditoría inmutable de accesos:** Todo contacto físico de una tarjeta en un punto de control de este contexto genera un registro inmutable de auditoría (AccessRecord), que captura el instante original, el lector, el espacio, el titular, la decisión y el motivo de rechazo.
 
-- **Lecturas fuera del alcance del contexto:** Las lecturas realizadas en aulas (CLASSROOM) son procesadas por Academic Attendance Context y se ignoran en este contexto. Las lecturas de lectores sin espacio asociado se descartan y se envían a la dead-letter queue para su revisión.
+- **Lecturas fuera del alcance del contexto:** Las lecturas de estudiantes y docentes en aulas (CLASSROOM), y las de docentes en una reunión en curso, las procesa Academic Attendance Context y se ignoran en este contexto.
 
 **Datos externos simulados**
 
-Los espacios físicos, sus lectores asignados, las reservas programadas y el directorio de titulares (UID de la tarjeta, titular, rol institucional, correo y vigencia de la credencial) se inicializan mediante datos semilla en PostgreSQL. El directorio de titulares se consulta a través del puerto de salida CardHolderDirectoryPort con un adaptador simulado. Cuando exista la integración plena con el Sistema Académico UPC y su registro institucional de credenciales, solo se requerirá implementar el adaptador REST/HTTPS correspondiente, sin alterar el núcleo de dominio.
+Los espacios físicos, sus lectores asignados, las reservas y el directorio de titulares (UID de la tarjeta, titular, rol institucional, correo y vigencia de la credencial) se inicializan mediante datos semilla en PostgreSQL. El directorio de titulares se consulta a través del puerto CardHolderDirectoryPort. Cuando exista la integración con el Sistema Académico UPC, se implementará el adaptador REST/HTTPS correspondiente sin alterar el núcleo de dominio.
 
 **Integración con otros Bounded Contexts**
 
-- **IoT Monitoring Context:** Las lecturas físicas no se reciben de manera directa desde las antenas de los lectores ESP32. IoT Monitoring Context procesa las tramas de hardware, las normaliza mediante su Anti-Corruption Layer (ACL) y publica el evento desacoplado CardTapEvent a través de RabbitMQ. Space and Facility Context consume este evento, ubica el espacio a partir del spaceId del lector, resuelve la identidad del titular mediante CardHolderDirectoryPort y aplica la política de acceso o de activación.
-- **IAM Context:** Los endpoints REST administrativos se protegen con el token JWT emitido por IAM Context y solo admiten el rol ADMIN. IAM no participa en la validación de las tarjetas físicas, ya que gestiona exclusivamente las cuentas administrativas.
-- **Data Management Context:** Los eventos de acceso, reservas y ocupación se publican en el exchange tarjepafi.events y Data Management Context los consume para construir el historial y los reportes de uso de espacios.
+- **IoT Monitoring Context:** Las lecturas físicas no se reciben de manera directa desde las antenas de los lectores ESP32. IoT Monitoring Context procesa las tramas de hardware, las normaliza mediante su Anti-Corruption Layer (ACL) y publica el evento desacoplado CardTapEvent a través de RabbitMQ. Space and Facility Context consume este evento, que ya identifica al titular, ubica el espacio a partir del spaceId del lector, consulta los permisos mediante CardHolderDirectoryPort y aplica la política de acceso o de activación.
+- **IAM Context:** Los endpoints REST se protegen con el token JWT emitido por IAM Context: la gestión es del rol ADMIN y el catálogo de espacios lo consulta cualquier usuario autenticado. IAM no participa en la validación de las tarjetas físicas, ya que gestiona las cuentas de la aplicación web.
+- **Data Management Context:** Los eventos de acceso, reservas y ocupación se publican en el exchange tarjepafi.events y Data Management Context los consume para construir el historial y los reportes de accesos y jornadas.
 
 ### 5.3.1. Domain Layer
 
-En esta capa se encapsulan las reglas de negocio de la infraestructura: la gestión de espacios, el ciclo de vida de las reservas (activación, pérdida por inasistencia y cierre) y la evaluación del acceso físico según zonificación, rol y aforo.
+En esta capa se encapsulan las reglas de negocio de la infraestructura: la gestión de espacios, el ciclo de vida de las reservas, el registro de accesos y las jornadas del personal.
 
 **Aggregate: Space**
 
-Representa un ambiente o punto de control físico del campus (aula, cubículo, laboratorio, auditorio de eventos, torniquete de entrada o de salida) y controla su capacidad, su aforo en vivo, su estado operativo y su política de acceso.
+Representa un ambiente o punto de control físico del campus y su política de acceso.
 
 | Atributos | Tipo de dato | Visibilidad | Descripción |
 | :--- | :--- | :--- | :--- |
-| id | Long | Private | Identificador único del espacio. |
-| spaceCode | SpaceCode | Private | Código institucional del ambiente (ej. "SM-ENT-01", "SM-CUB-204"). Es único. |
-| name | String | Private | Nombre descriptivo del ambiente o punto de acceso. |
-| spaceType | SpaceType | Private | Tipo: CAMPUS_ENTRANCE, CAMPUS_EXIT, STUDY_CUBICLE, CLASSROOM, LABORATORY, RESTRICTED_OFFICE, EVENT_VENUE. |
-| location | SpaceLocation | Private | Ubicación física: campus, pabellón, piso y detalle de referencia. |
-| capacity | Capacity | Private | Capacidad máxima autorizada de personas. |
-| currentOccupancy | OccupancyCount | Private | Conteo de personas presentes en tiempo real. |
-| status | SpaceStatus | Private | Estado operativo del espacio: AVAILABLE, OCCUPIED, MAINTENANCE. |
-| accessPolicy | AccessPolicyType | Private | Política: OPEN_CAMPUS, RESERVATION_REQUIRED, RESTRICTED_STAFF_ONLY. |
+| id | String | Private | Identificador único del espacio. |
+| code | String | Private | Código institucional del ambiente (ej. "CUB-L01"). Es único. |
+| name | String | Private | Nombre del ambiente o punto de acceso. |
+| type | String | Private | CLASSROOM, LABORATORY, RESTRICTED_AREA, CAMPUS_ENTRANCE, CAMPUS_EXIT, MEETING_ROOM, LIBRARY, STUDY_CUBICLE, EVENT_VENUE. |
+| building, floor | String, int | Private | Ubicación física. |
+| capacity | int | Private | Capacidad declarada de personas. |
+| status | String | Private | AVAILABLE, OCCUPIED o MAINTENANCE. |
+| accessPolicy | String | Private | OPEN, RESTRICTED o RESERVATION_REQUIRED. |
+| allowedRoles | Set\<String> | Private | Roles admitidos: STUDENT, TEACHER, STAFF. |
+| version | long | Private | Control de concurrencia optimista. |
 
 | Métodos | Tipo de retorno | Visibilidad | Descripción |
 | :--- | :--- | :--- | :--- |
-| getX() | — | Public | Getters de cada atributo (getId(), getSpaceCode(), getStatus(), getCapacity(), etc.). |
-| Space(CreateSpaceCommand) | Constructor | Public | Inicializa un espacio en estado AVAILABLE con ocupación en 0. |
-| incrementOccupancy() | void | Public | Incrementa el conteo de personas presentes. Lanza CapacityExceededException si se excede la capacidad. |
-| decrementOccupancy() | void | Public | Reduce el conteo de personas presentes sin bajar de 0. |
-| occupy() | void | Public | Cambia el estado de AVAILABLE a OCCUPIED tras el check-in de una reserva. Lanza SpaceNotAvailableException si el espacio está en MAINTENANCE. |
-| release() | void | Public | Cambia el estado de OCCUPIED a AVAILABLE cuando termina el uso del espacio. |
-| setMaintenance(boolean) | void | Public | Establece o retira el estado de mantenimiento (MAINTENANCE). |
-| changeAccessPolicy(AccessPolicyType) | void | Public | Actualiza la política de acceso del espacio. |
-| canAccommodate(int) | boolean | Public | Valida si un nuevo ingreso no transgrede el límite de capacidad. |
+| isInMaintenance() | boolean | Public | Indica si el espacio está en mantenimiento. |
+| changeStatus(String) | void | Public | Cambia el estado operativo. |
+| changeAccessPolicy(String, Set\<String>) | void | Public | Actualiza la política y los roles admitidos. |
 
-**Aggregate: SpaceReservation**
+**Aggregate: Reservation**
 
-Controla el ciclo de vida de una reserva programada en un ambiente con política RESERVATION_REQUIRED y gobierna la regla de tolerancia presencial de 10 minutos.
+Controla el ciclo de vida de una reserva y la tolerancia presencial de 10 minutos.
 
 | Atributos | Tipo de dato | Visibilidad | Descripción |
 | :--- | :--- | :--- | :--- |
-| id | Long | Private | Identificador único de la reserva. |
-| reservationCode | ReservationCode | Private | Código único de la reserva asignada (ej. "RES-2026-10492"). |
-| spaceId | SpaceId | Private | Espacio físico reservado (ej. cubículo o laboratorio). |
-| cardHolderId | CardHolderId | Private | Titular al que fue asignado el espacio. |
-| timeSlot | TimeSlot | Private | Franja horaria que encapsula startTime y endTime. |
-| status | ReservationStatus | Private | Estado: CONFIRMED, CHECKED_IN, COMPLETED, CANCELLED, FORFEITED. |
-| checkInWindowEnd | Instant | Private | Límite máximo para la marcación presencial con tarjeta (startTime + 10 minutos). |
-| checkedInAt | Instant | Private | Instante de lectura física de la tarjeta en la mesa. Es nulo si no se marcó. |
-| createdAt | Instant | Private | Fecha y hora en que se registró la reserva. |
+| id | String | Private | Identificador único de la reserva. |
+| reservationCode | String | Private | Código único (ej. "RES-2026-04872"). |
+| spaceId | String | Private | Espacio reservado. |
+| cardHolderId | String | Private | Titular de la reserva. |
+| startTime, endTime | LocalDateTime | Private | Franja reservada. |
+| status | Status | Private | CONFIRMED, CHECKED_IN, COMPLETED, CANCELLED, FORFEITED. |
+| checkInWindowEnd | LocalDateTime | Private | startTime + 10 minutos. |
+| checkedInAt | LocalDateTime | Private | Hora de la lectura que la activó. |
+| createdAt | LocalDateTime | Private | Fecha de registro. |
+| version | long | Private | Control de concurrencia optimista. |
 
 | Métodos | Tipo de retorno | Visibilidad | Descripción |
 | :--- | :--- | :--- | :--- |
-| getX() | — | Public | Getters de cada atributo. |
-| SpaceReservation(CreateReservationCommand) | Constructor | Public | Crea la reserva en estado CONFIRMED y calcula checkInWindowEnd = startTime + 10 min. |
-| checkIn(Instant, CardHolderId) | void | Public | Activa presencialmente la reserva (ReservaActivada) y la pasa a CHECKED_IN. Lanza excepción si el titular no coincide, si la ventana expiró o si la reserva no está CONFIRMED. |
-| forfeit(Instant) | void | Public | Da por perdida la reserva (FORFEITED) por vencimiento de los 10 minutos sin lectura física. Solo aplica a reservas CONFIRMED. |
-| complete(Instant) | void | Public | Marca como COMPLETED una reserva CHECKED_IN cuya franja horaria ya terminó. |
-| cancel(Instant) | void | Public | Cancela administrativamente la reserva. Lanza InvalidReservationStateException si no está CONFIRMED. |
-| isCheckInExpired(Instant) | boolean | Public | Evalúa si el instante superó checkInWindowEnd sin que exista marcación física. |
-| coversInstant(Instant) | boolean | Public | Indica si un instante cae dentro de la franja programada [startTime, endTime]. |
-| overlaps(TimeSlot) | boolean | Public | Indica si la franja de la reserva se cruza con otra franja. |
+| checkIn(LocalDateTime) | CheckInResult | Public | Activa la reserva dentro de la ventana o indica por qué no es posible. |
+| forfeit() | void | Public | Da por perdida una reserva CONFIRMED vencida. |
+| complete() | void | Public | Completa una reserva CHECKED_IN cuya franja terminó. |
+| cancel() | void | Public | Cancela una reserva CONFIRMED. |
+| isCheckInExpired(LocalDateTime) | boolean | Public | Indica si venció la tolerancia. |
+| coversInstant(LocalDateTime) | boolean | Public | Indica si un instante cae en la franja. |
+| overlaps(LocalDateTime, LocalDateTime) | boolean | Public | Indica si se cruza con otra franja. |
 
 **Aggregate: AccessRecord**
 
-Representa la evidencia inmutable de que un titular aproximó su credencial a un lector de torniquete, puerta o mesa. Almacena tanto los accesos concedidos como los denegados para la auditoría de seguridad.
+Evidencia inmutable de cada intento de acceso, concedido o denegado.
 
 | Atributos | Tipo de dato | Visibilidad | Descripción |
 | :--- | :--- | :--- | :--- |
-| id | Long | Private | Identificador único del registro de acceso. |
-| eventId | ReaderEventId | Private | Identificador único del evento de lectura. Garantiza la idempotencia. |
-| spaceId | SpaceId | Private | Espacio físico o punto de control donde ocurrió la lectura. |
-| cardHolderId | CardHolderId | Private | Titular de la credencial, resuelto mediante CardHolderDirectoryPort. Es nulo si la tarjeta no está registrada. |
-| cardUid | CardUid | Private | UID hexadecimal de la tarjeta NFC utilizada. |
-| attemptedAt | Instant | Private | Hora física original generada por el lector ESP32 (no la de recepción). |
-| accessType | AccessType | Private | Tipo de interacción: CAMPUS_ENTRY, CAMPUS_EXIT, SPACE_ACCESS, RESERVATION_CHECK_IN. |
-| decision | AccessDecision | Private | Decisión tomada por el sistema: GRANTED o DENIED. |
-| denialReason | DenialReason | Private | Motivo del rechazo. Es NONE si el acceso fue concedido. |
+| id | String | Private | Identificador del registro. |
+| tapEventId | String | Private | Lectura que lo originó. Garantiza la idempotencia. |
+| cardUid, credentialId, cardHolderId | String | Private | Tarjeta y titular (nulos si no está registrada). |
+| spaceId, readerId | String | Private | Lugar y lector. |
+| accessType | String | Private | CAMPUS_ENTRY, CAMPUS_EXIT o SPACE_ACCESS. |
+| decision | String | Private | GRANTED o DENIED. |
+| denialReason | String | Private | NONE, CARD_NOT_REGISTERED, CARD_INACTIVE, UNAUTHORIZED_ROLE, SPACE_IN_MAINTENANCE, NO_RESERVATION, RESERVATION_NOT_STARTED, RESERVATION_EXPIRED. |
+| attemptedAt | LocalDateTime | Private | Hora original de la lectura. |
 
-| Métodos | Tipo de retorno | Visibilidad | Descripción |
-| :--- | :--- | :--- | :--- |
-| getX() | — | Public | Getters de cada atributo. |
-| AccessRecord(CreateAccessRecordCommand, AccessDecision, DenialReason) | Constructor | Public | Inicializa el registro persistente de auditoría con la decisión resuelta. |
+**Aggregate: WorkShift**
 
-**Aggregate: CampusPresence**
-
-Representa la permanencia de un titular dentro del campus, desde su ingreso hasta su salida. Permite calcular las horas de permanencia y, en el caso del personal, sus horas trabajadas.
+Jornada de un trabajador, desde su ingreso hasta su salida.
 
 | Atributos | Tipo de dato | Visibilidad | Descripción |
 | :--- | :--- | :--- | :--- |
-| id | Long | Private | Identificador único de la permanencia. |
-| cardHolderId | CardHolderId | Private | Titular de la tarjeta. |
-| holderRole | ParticipantRole | Private | Rol del titular: STUDENT, TEACHER o STAFF. |
-| entryEventId | ReaderEventId | Private | Lectura que abrió la permanencia. |
-| enteredAt | Instant | Private | Hora original del ingreso. |
-| exitedAt | Instant | Private | Hora original de la salida. Es nula mientras la permanencia está abierta. |
-| status | PresenceStatus | Private | Estado de la permanencia: OPEN o CLOSED. |
+| id | String | Private | Identificador de la jornada. |
+| cardHolderId | String | Private | Trabajador. |
+| date | LocalDate | Private | Día de la jornada. |
+| entryAt, exitAt | LocalDateTime | Private | Horas de entrada y salida. |
+| workedMinutes | Integer | Private | Minutos trabajados. |
+| status | String | Private | OPEN o CLOSED. |
 
 | Métodos | Tipo de retorno | Visibilidad | Descripción |
 | :--- | :--- | :--- | :--- |
-| getX() | — | Public | Getters de cada atributo. |
-| CampusPresence(OpenPresenceCommand) | Constructor | Public | Abre la permanencia en estado OPEN. |
-| close(Instant) | void | Public | Registra exitedAt y cambia a CLOSED. Lanza PresenceStateException si ya está CLOSED o si la salida es anterior al ingreso. |
-| getDuration() | Duration | Public | Devuelve exitedAt − enteredAt. Solo es válido si la permanencia está CLOSED. |
+| open(String, String, LocalDateTime) | WorkShift | Public | Abre una jornada. |
+| close(LocalDateTime) | void | Public | Registra la salida y calcula los minutos trabajados. |
+| isOpen() | boolean | Public | Indica si sigue abierta. |
 
-**Domain Service: SpaceAccessPolicy**
+**Eventos de integración (publicados)**
 
-Concentra las reglas de negocio de seguridad física y activación presencial, combinando la política del ambiente, el rol y la vigencia de la credencial del titular, el aforo y la existencia de reservas vigentes.
-
-| Método | Descripción |
+| Evento | Se publica cuando |
 | :--- | :--- |
-| evaluateAccess(Space, Optional\<CardHolderSnapshot\>, AccessType, Optional\<SpaceReservation\>, Instant) | Devuelve un AccessDecisionResult con la decisión (GRANTED o DENIED) y el motivo de rechazo en caso de denegación. |
+| space.access-granted | Se concede un acceso. |
+| space.access-denied | Se deniega un acceso. |
+| space.work-shift-opened | Se abre una jornada. |
+| space.work-shift-closed | Se cierra una jornada. |
+| space.reservation-created | La administración registra una reserva. |
+| space.reservation-cancelled | La administración cancela una reserva. |
+| space.reservation-activated | El titular activa su reserva. |
+| space.reservation-forfeited | Se pierde la reserva por inasistencia. |
+| space.space-occupied | Un espacio pasa a OCCUPIED. |
+| space.space-released | Un espacio vuelve a AVAILABLE. |
+| space.tap-resolved | Se resolvió una lectura y el lector debe mostrar la respuesta. |
 
-Reglas que aplica, en orden:
-
-1. **Salida del campus:** Si el tipo de acceso es CAMPUS_EXIT, GRANTED con NONE (la salida siempre se registra).
-2. **Espacio en mantenimiento:** Si el ambiente está en MAINTENANCE, DENIED con SPACE_IN_MAINTENANCE.
-3. **Tarjeta no válida o suspendida:** Si la tarjeta no está registrada en el directorio de titulares o la credencial no está vigente, DENIED con CARD_INACTIVE.
-4. **Paso por puerta restringida o exclusiva (SPACE_ACCESS):** Si la política es RESTRICTED_STAFF_ONLY y el rol es STUDENT, DENIED con UNAUTHORIZED_ROLE.
-5. **Activación de reserva (política RESERVATION_REQUIRED):**
-   - Si no existe reserva vigente para esa franja horaria: DENIED con NO_ACTIVE_RESERVATION.
-   - Si la reserva pertenece a otro titular: DENIED con WRONG_RESERVATION_HOLDER.
-   - Si el instante supera los 10 minutos de tolerancia: DENIED con CHECK_IN_WINDOW_EXPIRED.
-6. **Control de capacidad máxima:** Si el tipo de acceso es CAMPUS_ENTRY y el campus está al 100 % de aforo, DENIED con CAPACITY_FULL.
-7. **Validación exitosa:** Si cumple todas las condiciones, GRANTED con NONE.
-
-**Value Objects**
-
-| Value Object | Descripción |
-| :--- | :--- |
-| SpaceId | Registro que envuelve el identificador único del espacio. Valida que no sea nulo ni menor o igual a cero. |
-| ReservationId | Registro que representa el identificador único de una reserva. Valida que sea un identificador positivo. |
-| SpaceCode | Código institucional del espacio (ej. "SM-TOR-01", "SM-CUB-10"). Valida que no esté en blanco. |
-| ReservationCode | Código alfanumérico único de una reserva. Valida el formato estandarizado. |
-| CardHolderId | Registro que representa el identificador del titular de la credencial en el campus. |
-| CardUid | Registro con el UID hexadecimal de la tarjeta física. Valida el formato y una longitud máxima de 32 caracteres. |
-| ReaderEventId | Envoltorio del UUID generado por el lector IoT para garantizar la idempotencia en la ingesta. |
-| CardHolderSnapshot | Registro inmutable con cardHolderId, role (ParticipantRole), email y credentialActive, obtenido del directorio de titulares. |
-| TimeSlot | Encapsula el rango temporal startTime y endTime. Valida que el fin sea posterior al inicio. |
-| Capacity | Registro que define la capacidad máxima de personas autorizadas (entero mayor a cero). |
-| OccupancyCount | Registro con el conteo de personas presentes en un instante (entero mayor o igual a cero). |
-| SpaceLocation | Registro estructurado con campus, building, floorNumber y referenceDescription. |
-| ParticipantRole | Enumeración: STUDENT, TEACHER, STAFF. |
-| PresenceStatus | Enumeración: OPEN, CLOSED. |
-| SpaceType | Enumeración: CAMPUS_ENTRANCE, CAMPUS_EXIT, STUDY_CUBICLE, CLASSROOM, LABORATORY, RESTRICTED_OFFICE, EVENT_VENUE. |
-| SpaceStatus | Enumeración: AVAILABLE, OCCUPIED, MAINTENANCE. |
-| ReservationStatus | Enumeración: CONFIRMED, CHECKED_IN, COMPLETED, CANCELLED, FORFEITED. |
-| AccessPolicyType | Enumeración: OPEN_CAMPUS, RESERVATION_REQUIRED, RESTRICTED_STAFF_ONLY. |
-| AccessType | Enumeración: CAMPUS_ENTRY, CAMPUS_EXIT, SPACE_ACCESS, RESERVATION_CHECK_IN. |
-| AccessDecision | Enumeración: GRANTED, DENIED. |
-| DenialReason | Enumeración: NONE, UNAUTHORIZED_ROLE, NO_ACTIVE_RESERVATION, WRONG_RESERVATION_HOLDER, CHECK_IN_WINDOW_EXPIRED, CAPACITY_FULL, SPACE_IN_MAINTENANCE, CARD_INACTIVE. |
-
-**Domain Events (publicados)**
-
-| Evento | Se publica cuando | Datos principales |
-| :--- | :--- | :--- |
-| CampusEntryGranted | Se concede el ingreso en un torniquete de entrada y se abre la permanencia (ActivarEntrada). | eventId, spaceId, cardHolderId, holderRole, cardUid, currentOccupancy, timestamp. |
-| CampusExitRecorded | Se registra la salida física del campus y se cierra la permanencia (ActivarSalida). | eventId, spaceId, cardHolderId, holderRole, cardUid, enteredAt, exitedAt, durationMinutes, currentOccupancy. |
-| ExitWithoutEntryDetected | Se registra una salida sin permanencia abierta (salida duplicada o sin ingreso previo). | eventId, spaceId, cardHolderId, cardUid, timestamp. |
-| SpaceAccessGranted | Se concede el paso por la puerta de un ambiente o auditorio de eventos (AccesoConcedido). | eventId, spaceId, cardHolderId, timestamp. |
-| SpaceAccessDenied | Se bloquea el acceso en una puerta o torniquete (AccesoDenegado). | eventId, spaceId, cardHolderId, denialReason, timestamp. |
-| ReservationCreated | La administración registra una reserva. | reservationId, spaceId, cardHolderId, startTime, endTime. |
-| ReservationCancelled | La administración cancela una reserva. | reservationId, spaceId, cardHolderId, cancelledAt. |
-| ReservationActivated | El titular valida su tarjeta en la mesa reservada (ReservaActivada). | reservationId, spaceId, cardHolderId, checkedInAt. |
-| ReservationActivationFailed | Se pasa una tarjeta no autorizada en un espacio con reserva (ActivacionFallida). | eventId, spaceId, cardUid, denialReason, timestamp. |
-| ReservationForfeited | Se pierde la reserva a los 10 minutos por inasistencia (ReservaPerdida). | reservationId, spaceId, cardHolderId, forfeitedAt. |
-| SpaceOccupied | Un espacio con reserva pasa a OCCUPIED tras el check-in. | spaceId, reservationId, timestamp. |
-| SpaceReleased | Un espacio ocupado vuelve a AVAILABLE al terminar su reserva. | spaceId, reservationId, timestamp. |
-
-**Excepciones de Dominio**
-
-| Excepción | Descripción |
-| :--- | :--- |
-| SpaceNotFoundException | Se lanza cuando no se encuentra un ambiente por su ID o por su código. |
-| ReservationNotFoundException | Se lanza cuando no se encuentra la reserva solicitada. |
-| SpaceNotAvailableException | Se lanza al intentar reservar u ocupar un ambiente en mantenimiento o cuya política no admite reservas. |
-| ReservationConflictException | Se lanza cuando dos reservas del mismo espacio se cruzan en la misma franja horaria. |
-| InvalidReservationStateException | Se lanza ante una transición inválida de la reserva (cancelar una reserva perdida o completada, activar una reserva no confirmada). |
-| PresenceStateException | Se lanza ante una transición inválida de la permanencia (cerrar una permanencia ya cerrada o con salida anterior al ingreso). |
-| CapacityExceededException | Se lanza ante un intento de ingreso que sobrepase la capacidad máxima del ambiente. |
-| UnauthorizedSpaceAccessException | Se lanza ante intentos de ingreso a áreas prohibidas o sin credencial válida. |
-| DuplicateAccessEventException | Se lanza cuando el eventId de la lectura ya fue procesado previamente. |
-
-**Interfaz: SpaceCommandService**
-
-| Método | Descripción |
-| :--- | :--- |
-| handle(CreateSpaceCommand) | Crea un nuevo ambiente en el catálogo y retorna su identificador. |
-| handle(UpdateSpaceStatusCommand) | Modifica el estado operativo del espacio (disponible o mantenimiento). |
-| handle(UpdateSpaceAccessPolicyCommand) | Modifica la política de acceso del espacio. |
-
-**Interfaz: SpaceReservationCommandService**
-
-| Método | Descripción |
-| :--- | :--- |
-| handle(CreateReservationCommand) | Registra administrativamente una reserva programada en el sistema. |
-| handle(CancelReservationCommand) | Cancela administrativamente una reserva confirmada. |
-| handle(ForfeitExpiredReservationsCommand) | Ejecuta el barrido y la pérdida de las reservas que superaron los 10 minutos sin lectura presencial. |
-| handle(CompleteFinishedReservationsCommand) | Completa las reservas activadas cuya franja horaria terminó y libera sus espacios. |
-
-**Interfaz: AccessRecordCommandService**
-
-| Método | Descripción |
-| :--- | :--- |
-| handle(ProcessCardTapAccessCommand) | Procesa la lectura NFC física: evalúa la política, registra la entrada o salida (abriendo o cerrando la permanencia), el acceso a un ambiente o el check-in de la reserva, persiste el AccessRecord y publica el evento de dominio. |
-
-**Interfaz: SpaceQueryService**
-
-| Método | Descripción |
-| :--- | :--- |
-| handle(GetSpaceByIdQuery) | Obtiene los detalles de un espacio físico por su ID. |
-| handle(GetAllSpacesQuery) | Retorna el listado completo de espacios y su estado para la plataforma administrativa. |
-| handle(GetSpaceOccupancyQuery) | Consulta el aforo actual y el nivel de ocupación en tiempo real. |
-
-**Interfaz: CampusPresenceQueryService**
-
-| Método | Descripción |
-| :--- | :--- |
-| handle(GetCampusPresencesByCardHolderQuery) | Obtiene las permanencias de un titular en un rango de fechas, con la duración de cada una y el total acumulado. |
-
-**Interfaz: SpaceReservationQueryService**
-
-| Método | Descripción |
-| :--- | :--- |
-| handle(GetReservationByIdQuery) | Recupera los datos de una reserva por su identificador. |
-| handle(GetActiveReservationsQuery) | Obtiene las reservas en curso (CONFIRMED o CHECKED_IN dentro de su franja) en todo el campus. |
-| handle(GetReservationsBySpaceQuery) | Obtiene el historial de reservas de un espacio en un rango de fechas. |
+Los errores de las reglas se informan con un código estable (por ejemplo, SPACE_NOT_FOUND, SPACE_CODE_EXISTS, SPACE_NOT_RESERVABLE, RESERVATION_OVERLAP, INVALID_RESERVATION_STATE).
 
 ### 5.3.2. Interface Layer
 
-La capa de interfaz expone controladores RESTful destinados exclusivamente al personal administrativo (ADMIN) autenticado mediante tokens JWT emitidos por IAM Context, y un consumidor de RabbitMQ responsable de recibir todas las interacciones físicas de las tarjetas de los usuarios.
+La capa de interfaz expone controladores RESTful protegidos con JWT y un consumidor de RabbitMQ que recibe las interacciones físicas de las tarjetas.
 
-**Controlador: SpaceCommandController**
-
-Permite a la administración gestionar la infraestructura del campus y sus políticas de acceso.
+**Controladores: SpaceController y AccessController**
 
 | Método | Ruta | Acceso | Descripción |
 | :--- | :--- | :--- | :--- |
-| createSpace | POST /api/v1/admin/spaces | ADMIN | Registra una nueva instalación física o punto de control. |
-| updateSpaceStatus | PATCH /api/v1/admin/spaces/{spaceId}/status | ADMIN | Cambia el estado operativo de un espacio (ej. mantenimiento). |
-| updateSpaceAccessPolicy | PATCH /api/v1/admin/spaces/{spaceId}/access-policy | ADMIN | Cambia la política de acceso de un espacio. |
+| GET | /api/v1/spaces | Autenticado | Lista los espacios. |
+| GET | /api/v1/spaces/{spaceId} | Autenticado | Detalle de un espacio. |
+| POST | /api/v1/spaces | ADMIN | Registra un espacio. |
+| PATCH | /api/v1/spaces/{spaceId}/status | ADMIN | Cambia el estado operativo. |
+| PATCH | /api/v1/spaces/{spaceId}/access-policy | ADMIN | Cambia la política de acceso y los roles. |
+| GET | /api/v1/spaces/{spaceId}/occupancy | ADMIN | Aforo (solo se cuenta en el campus). |
+| GET | /api/v1/access-records | ADMIN | Registros de acceso. |
+| GET | /api/v1/work-shifts | ADMIN | Jornadas del personal. |
+| GET | /api/v1/card-holders/{cardHolderId}/campus-presences?from=&to= | ADMIN | Permanencias de un titular y total de minutos. |
 
-**Controlador: SpaceReservationCommandController**
-
-Permite a la administración cargar y programar reservas en el campus.
-
-| Método | Ruta | Acceso | Descripción |
-| :--- | :--- | :--- | :--- |
-| createReservation | POST /api/v1/admin/spaces/{spaceId}/reservations | ADMIN | Registra una reserva programada para un titular. |
-| cancelReservation | POST /api/v1/admin/reservations/{reservationId}/cancel | ADMIN | Cancela administrativamente una reserva confirmada. |
-
-**Controlador: SpaceQueryController**
-
-Expone consultas para los tableros administrativos de supervisión.
+**Controlador: ReservationController**
 
 | Método | Ruta | Acceso | Descripción |
 | :--- | :--- | :--- | :--- |
-| getAllSpaces | GET /api/v1/admin/spaces | ADMIN | Lista la totalidad de espacios físicos y puntos de control. |
-| getSpaceById | GET /api/v1/admin/spaces/{spaceId} | ADMIN | Devuelve el detalle y las especificaciones de un espacio. |
-| getSpaceOccupancy | GET /api/v1/admin/spaces/{spaceId}/occupancy | ADMIN | Retorna el aforo en tiempo real y el porcentaje de ocupación. |
-
-**Controlador: SpaceReservationQueryController**
-
-| Método | Ruta | Acceso | Descripción |
-| :--- | :--- | :--- | :--- |
-| getReservationById | GET /api/v1/admin/reservations/{reservationId} | ADMIN | Devuelve la información detallada de una reserva. |
-| getActiveReservations | GET /api/v1/admin/reservations/active | ADMIN | Lista las reservas actualmente en curso en el campus. |
-| getReservationsBySpace | GET /api/v1/admin/spaces/{spaceId}/reservations?from=&to= | ADMIN | Devuelve el historial de reservas de un espacio en un rango de fechas. |
-
-**Controlador: CampusPresenceQueryController**
-
-| Método | Ruta | Acceso | Descripción |
-| :--- | :--- | :--- | :--- |
-| getCampusPresences | GET /api/v1/admin/card-holders/{cardHolderId}/campus-presences?from=&to= | ADMIN | Devuelve las permanencias de un titular en un rango de fechas y el total de horas acumuladas. |
+| POST | /api/v1/spaces/{spaceId}/reservations | ADMIN | Registra una reserva. |
+| POST | /api/v1/reservations/{reservationId}/cancel | ADMIN | Cancela una reserva confirmada. |
+| GET | /api/v1/reservations/{reservationId} | ADMIN | Detalle de una reserva. |
+| GET | /api/v1/reservations/active | ADMIN | Reservas en curso. |
+| GET | /api/v1/spaces/{spaceId}/reservations?from=&to= | ADMIN | Reservas de un espacio en un rango. |
 
 **Consumidores de mensajería (inbound)**
 
-Es el canal de entrada por el cual los estudiantes, docentes y trabajadores interactúan con este contexto.
-
 | Consumidor | Cola / Routing key | Descripción |
 | :--- | :--- | :--- |
-| SpaceCardTapEventConsumer | space.card-tap.queue / iot.card-tap | Recibe CardTapEvent desde IoT Monitoring Context. Si el espacio del lector es un aula (CLASSROOM), descarta el mensaje porque lo procesa Academic Attendance Context. Si el lector no tiene un espacio asociado, envía el mensaje a la dead-letter queue. En los demás casos lo traduce en un ProcessCardTapAccessCommand para que la capa de aplicación evalúe la entrada, la salida, el acceso a una zona restringida o el check-in de la reserva. |
+| SpaceCardTapEventConsumer | space.card-tap.queue / iot.card-tap e iot.tap-rejected | Evalúa los accesos, las jornadas y la activación de reservas, y registra los intentos con tarjetas no válidas. |
 
 **Recursos (DTOs)**
 
-| Recurso | Descripción |
-| :--- | :--- |
-| CreateSpaceResource | Datos de alta del ambiente: spaceCode, name, spaceType, campus, building, floorNumber, capacity, accessPolicy. |
-| UpdateSpaceStatusResource | Datos del cambio de estado: status (AVAILABLE o MAINTENANCE). |
-| UpdateSpaceAccessPolicyResource | Datos del cambio de política: accessPolicy. |
-| CreateReservationResource | Datos de registro de la reserva: reservationCode, cardHolderId, startTime, endTime. |
-| SpaceResource | Respuesta del espacio: id, spaceCode, name, spaceType, location, capacity, currentOccupancy, status, accessPolicy. |
-| SpaceReservationResource | Respuesta de la reserva: id, reservationCode, spaceId, cardHolderId, startTime, endTime, status, checkInWindowEnd, checkedInAt. |
-| SpaceOccupancyResource | Respuesta del aforo: spaceId, spaceCode, capacity, currentOccupancy, status, isFull. |
-| CampusPresenceResource | Respuesta de permanencia: id, cardHolderId, holderRole, enteredAt, exitedAt, status, durationMinutes. |
-| CampusPresenceSummaryResource | Respuesta de la consulta por rango: cardHolderId, from, to, totalMinutes y la lista de CampusPresenceResource. |
-| CardTapEventResource | Mensaje entrante de hardware: eventId, readerId, spaceId, cardUid, tappedAt. |
-
-**Assemblers (Transformadores)**
-
-| Assembler | Descripción |
-| :--- | :--- |
-| CreateSpaceCommandFromResourceAssembler | Convierte un CreateSpaceResource en un CreateSpaceCommand. |
-| UpdateSpaceStatusCommandFromResourceAssembler | Convierte un UpdateSpaceStatusResource y el spaceId de la ruta en un UpdateSpaceStatusCommand. |
-| UpdateSpaceAccessPolicyCommandFromResourceAssembler | Convierte un UpdateSpaceAccessPolicyResource y el spaceId de la ruta en un UpdateSpaceAccessPolicyCommand. |
-| CreateReservationCommandFromResourceAssembler | Convierte un CreateReservationResource en un CreateReservationCommand. |
-| ProcessCardTapAccessCommandFromEventAssembler | Convierte un CardTapEventResource entrante de RabbitMQ en un ProcessCardTapAccessCommand. |
-| SpaceResourceFromEntityAssembler | Convierte la entidad del agregado Space en un SpaceResource. |
-| SpaceReservationResourceFromEntityAssembler | Convierte la entidad SpaceReservation en un SpaceReservationResource. |
-| SpaceOccupancyResourceFromEntityAssembler | Convierte el estado de un Space en un SpaceOccupancyResource. |
-| CampusPresenceResourceFromEntityAssembler | Convierte la entidad CampusPresence en un CampusPresenceResource. |
+SpaceResource, AccessRecordResource, AccessRecordPage, WorkShiftResource, OccupancyResource, PresencesResource, PresenceResource, CreateSpaceRequest, UpdateSpaceStatusRequest, UpdateAccessPolicyRequest, CreateReservationRequest y ReservationResource.
 
 ### 5.3.3. Application Layer
 
-Los servicios internos orquestan la resolución de identidades, aplican la política de accesos, garantizan la idempotencia de las lecturas físicas, coordinan la persistencia en PostgreSQL y publican los eventos de dominio hacia RabbitMQ.
-
-**Clase: AccessRecordCommandServiceImpl**
-
-| Título | AccessRecordCommandServiceImpl |
-| :--- | :--- |
-| Descripción | Implementación del servicio de comandos para procesar las lecturas físicas. Flujo de ProcessCardTapAccessCommand: (1) verifica la idempotencia con eventId en AccessRecordRepository y, si ya fue procesado, descarta la lectura; (2) recupera la entidad Space asociada al lector; (3) consulta CardHolderDirectoryPort.findByCardUid(cardUid) para resolver la titularidad, el rol institucional (STUDENT, TEACHER, STAFF) y la vigencia de la credencial; (4) si la política del espacio es RESERVATION_REQUIRED, recupera la reserva vigente de la franja; (5) evalúa la lectura mediante SpaceAccessPolicy; (6) si es denegada, persiste el AccessRecord con DENIED y su motivo, y publica SpaceAccessDenied o ReservationActivationFailed; (7) si es concedida: en un torniquete de entrada incrementa el aforo, abre una CampusPresence y publica CampusEntryGranted (ActivarEntrada); en un torniquete de salida reduce el aforo, busca la CampusPresence abierta del titular y, si existe, la cierra y publica CampusExitRecorded (ActivarSalida) con la duración, o si no existe publica ExitWithoutEntryDetected; en la puerta de un ambiente o auditorio publica SpaceAccessGranted (AccesoConcedido); en un espacio con reserva ejecuta reservation.checkIn() y space.occupy(), y publica ReservationActivated (ReservaActivada) y SpaceOccupied; (8) persiste el AccessRecord para la auditoría. |
-
-| Dependencia | Descripción |
-| :--- | :--- |
-| AccessRecordRepository | Persistencia de los registros de acceso y validación de la idempotencia. |
-| SpaceRepository | Persistencia y modificación del estado y el aforo de los espacios físicos. |
-| SpaceReservationRepository | Consulta y actualización del estado de las reservas. |
-| CampusPresenceRepository | Persistencia de las permanencias abiertas y cerradas. |
-| SpaceAccessPolicy | Servicio de dominio con las reglas de acceso y check-in. |
-| CardHolderDirectoryPort | Puerto de salida (ACL) hacia el directorio institucional de titulares. |
-| SpaceEventPublisher | Puerto de salida para publicar eventos de dominio hacia RabbitMQ. |
-
-**Clase: SpaceReservationCommandServiceImpl**
-
-| Título | SpaceReservationCommandServiceImpl |
-| :--- | :--- |
-| Descripción | Servicio que orquesta el alta y la cancelación administrativa de reservas, así como los barridos automáticos. Para CreateReservationCommand: valida que el espacio exista, que su política sea RESERVATION_REQUIRED y que no esté en MAINTENANCE; verifica mediante CardHolderDirectoryPort que el titular tenga una credencial vigente; verifica que la franja sea futura y que no se cruce con otra reserva del espacio (existsOverlapping); persiste la reserva y publica ReservationCreated. Para CancelReservationCommand: cancela la reserva CONFIRMED y publica ReservationCancelled. Para ForfeitExpiredReservationsCommand: recupera las reservas CONFIRMED cuyo checkInWindowEnd sea anterior a la hora actual sin marcación física, invoca reservation.forfeit(), persiste los cambios, publica ReservationForfeited (ReservaPerdida) y ordena el envío del correo de aviso vía NotificationServicePort. Para CompleteFinishedReservationsCommand: recupera las reservas CHECKED_IN cuya franja ya terminó, invoca reservation.complete() y space.release(), persiste los cambios y publica SpaceReleased. |
-
-| Dependencia | Descripción |
-| :--- | :--- |
-| SpaceReservationRepository | Persistencia transaccional de reservas. |
-| SpaceRepository | Consulta del espacio y actualización de su estado. |
-| CardHolderDirectoryPort | Validación del titular y obtención de su correo para la notificación. |
-| SpaceEventPublisher | Publicación de ReservationCreated, ReservationCancelled, ReservationForfeited y SpaceReleased hacia RabbitMQ. |
-| NotificationServicePort | Puerto de salida para el envío asíncrono de correos transaccionales. |
-
-**Clase: SpaceCommandServiceImpl**
-
-| Título | SpaceCommandServiceImpl |
-| :--- | :--- |
-| Descripción | Implementación del registro administrativo de instalaciones del campus, la actualización de su estado operativo y el cambio de su política de acceso. Valida que el spaceCode no esté registrado antes de crear un espacio. |
-
-| Dependencia | Descripción |
-| :--- | :--- |
-| SpaceRepository | Persistencia de espacios físicos. |
-
-**Clase: CampusPresenceQueryServiceImpl**
-
-| Título | CampusPresenceQueryServiceImpl |
-| :--- | :--- |
-| Descripción | Servicio que responde la consulta de permanencias de un titular en un rango de fechas y calcula el total de minutos de las permanencias cerradas. |
-
-| Dependencia | Descripción |
-| :--- | :--- |
-| CampusPresenceRepository | Acceso de lectura a las permanencias. |
-
-**Clase: SpaceQueryServiceImpl y SpaceReservationQueryServiceImpl**
-
-| Título | SpaceQueryServiceImpl / SpaceReservationQueryServiceImpl |
-| :--- | :--- |
-| Descripción | Servicios encargados de responder las consultas sobre aforos, disponibilidad, inventario de espacios y reservas para la plataforma web administrativa. |
-
-| Dependencia | Descripción |
-| :--- | :--- |
-| SpaceRepository | Acceso de lectura a espacios. |
-| SpaceReservationRepository | Acceso de lectura a reservas. |
-
-**Puertos de salida (Anti-Corruption Layer)**
-
-| Puerto | Descripción |
-| :--- | :--- |
-| CardHolderDirectoryPort | Interfaz hacia el directorio institucional de titulares (Sistema Académico UPC). Expone findByCardUid(CardUid) y findById(CardHolderId), que retornan un CardHolderSnapshot, sin acoplar el modelo de este contexto al modelo externo de usuarios. |
-| SpaceEventPublisher | Interfaz para publicar CampusEntryGranted, CampusExitRecorded, ExitWithoutEntryDetected, SpaceAccessGranted, SpaceAccessDenied, ReservationCreated, ReservationCancelled, ReservationActivated, ReservationActivationFailed, ReservationForfeited, SpaceOccupied y SpaceReleased. |
-| NotificationServicePort | Interfaz hacia el servicio de correo transaccional para notificar al titular la pérdida de su reserva por inasistencia. |
-
-### 5.3.4. Infrastructure Layer
-
-Esta capa implementa la persistencia mediante Spring Data JPA sobre PostgreSQL, la mensajería asíncrona con RabbitMQ, las tareas programadas de la regla de los 10 minutos y del cierre de reservas, y los adaptadores de salida.
-
-**Clase: SpaceRepository**
-
-| Título | SpaceRepository |
-| :--- | :--- |
-| Descripción | Interfaz de persistencia para espacios físicos e infraestructura. |
-
-| Método | Descripción |
-| :--- | :--- |
-| findById(Long) | Recupera un espacio por su ID. |
-| findBySpaceCode(SpaceCode) | Recupera un espacio por su código institucional. |
-| existsBySpaceCode(SpaceCode) | Verifica si un código institucional ya está registrado. |
-| findAll() | Retorna la totalidad de ambientes registrados. |
-| save(Space) | Persiste o actualiza el espacio en PostgreSQL. |
-
-**Clase: SpaceReservationRepository**
-
-| Título | SpaceReservationRepository |
-| :--- | :--- |
-| Descripción | Interfaz de persistencia para reservas de ambientes. |
-
-| Método | Descripción |
-| :--- | :--- |
-| findById(Long) | Recupera una reserva por su ID. |
-| findActiveBySpaceAndInstant(SpaceId, Instant) | Localiza la reserva vigente de un espacio en un instante dado. |
-| findActive(Instant) | Retorna las reservas CONFIRMED o CHECKED_IN cuya franja contiene el instante indicado. |
-| findBySpaceIdAndPeriod(SpaceId, Instant, Instant) | Retorna el historial de reservas de un espacio en un rango de fechas. |
-| existsOverlapping(SpaceId, TimeSlot) | Verifica si existe una reserva CONFIRMED o CHECKED_IN del espacio que se cruce con la franja indicada. |
-| findExpiredPendingReservations(Instant) | Retorna las reservas CONFIRMED cuyo checkInWindowEnd es menor al instante actual. |
-| findFinishedCheckedInReservations(Instant) | Retorna las reservas CHECKED_IN cuyo endTime es menor al instante actual. |
-| save(SpaceReservation) | Persiste o actualiza la reserva. |
-
-**Clase: AccessRecordRepository**
-
-| Título | AccessRecordRepository |
-| :--- | :--- |
-| Descripción | Interfaz de persistencia para el registro de auditoría de accesos. |
-
-| Método | Descripción |
-| :--- | :--- |
-| findById(Long) | Recupera un registro por su ID. |
-| existsByEventId(ReaderEventId) | Verifica si una lectura NFC ya fue procesada (idempotencia). |
-| save(AccessRecord) | Persiste el registro inmutable de acceso. |
-
-**Clase: CampusPresenceRepository**
-
-| Título | CampusPresenceRepository |
-| :--- | :--- |
-| Descripción | Interfaz de persistencia para las permanencias en el campus. |
-
-| Método | Descripción |
-| :--- | :--- |
-| findOpenByCardHolderId(CardHolderId) | Recupera la permanencia abierta de un titular, si existe. |
-| findByCardHolderIdAndEnteredAtBetween(CardHolderId, Instant, Instant) | Recupera las permanencias de un titular en un rango. |
-| save(CampusPresence) | Persiste o actualiza la permanencia. |
-
-**Adaptadores, infraestructura y tareas en segundo plano**
+Los servicios orquestan la evaluación de las lecturas, garantizan la idempotencia, coordinan la persistencia en PostgreSQL y publican los eventos hacia RabbitMQ.
 
 | Clase | Descripción |
 | :--- | :--- |
-| RabbitMqSpaceConfig | Declara el exchange tarjepafi.events (topic), la cola space.card-tap.queue, los bindings con la routing key iot.card-tap y la dead-letter queue para contingencias. |
-| RabbitSpaceEventPublisher | Implementa SpaceEventPublisher y publica los eventos hacia RabbitMQ con las routing keys space.campus-entry.granted, space.campus-exit.recorded, space.exit-without-entry, space.access.granted, space.access.denied, space.reservation.created, space.reservation.cancelled, space.reservation.activated, space.reservation.activation-failed, space.reservation.forfeited, space.occupied y space.released. |
-| SimulatedCardHolderDirectoryAdapter | Implementa CardHolderDirectoryPort consultando la tabla card_holders, cargada con datos semilla (card_uid, rol, correo y vigencia de la credencial). Se reemplazará por un adaptador REST/HTTPS hacia el Sistema Académico UPC. |
-| EmailNotificationAdapter | Implementa NotificationServicePort integrando Spring Mail / SendGrid para enviar el correo de aviso cuando una reserva se pierde por inasistencia. |
-| ReservationToleranceScheduler | Tarea programada en segundo plano (@Scheduled(fixedRate = 60000)) que se ejecuta cada minuto. Invoca ForfeitExpiredReservationsCommand, que da por perdidas las reservas sin presencia física pasados los 10 minutos y dispara la alerta, y CompleteFinishedReservationsCommand, que completa las reservas cuya franja terminó y libera sus espacios. |
+| AccessControlService | Resuelve cada lectura: según el tipo y la política del espacio concede o deniega el acceso, abre o cierra la jornada o activa la reserva, y guarda el registro de acceso. |
+| ReservationService | Registra, cancela y consulta reservas; activa la reserva con la tarjeta y ejecuta el barrido de reservas vencidas o finalizadas. |
+| ReservationToleranceScheduler | Ejecuta el barrido cada minuto. |
+| SpaceManagementService | Alta de espacios y cambios de estado y de política. |
+| SpaceCatalogService | Consulta del catálogo de espacios para este y otros contextos. |
+| AccessQueryService | Registros de acceso, jornadas, aforo y permanencias. |
+| ReservationNotificationListener | Envía de forma asíncrona el aviso de una reserva perdida, una vez confirmada la transacción. |
+
+**Puertos**
+
+| Puerto | Descripción |
+| :--- | :--- |
+| CardHolderDirectoryPort | Directorio de titulares: titular de una tarjeta, vigencia y permisos. |
+| ReservationNotificationPort | Envío del aviso de liberación de una reserva. |
+
+### 5.3.4. Infrastructure Layer
+
+Esta capa implementa la persistencia mediante Spring Data JPA sobre PostgreSQL, la mensajería con RabbitMQ y los adaptadores de salida.
+
+| Clase | Descripción |
+| :--- | :--- |
+| SpaceRepository | Persistencia de espacios. |
+| ReservationRepository | Reservas: cruces de franja, vigentes, por espacio, vencidas y finalizadas. |
+| AccessRecordRepository | Registros de acceso e idempotencia por lectura. |
+| WorkShiftRepository | Jornadas del personal. |
+| SpaceCardTapEventConsumer | Declara la cola space.card-tap.queue, sus bindings y la dead-letter queue. |
+| MailReservationNotifier | Implementa ReservationNotificationPort con Spring Mail. Sin servidor SMTP configurado, el aviso queda en el registro de la aplicación. |
 
 **Decisiones de infraestructura**
 
-- **Garantía absoluta de idempotencia:** Se establece una restricción UNIQUE sobre la columna event_id de la tabla access_records, respaldada por la verificación previa existsByEventId en el consumidor.
-- **Bloqueo optimista (@Version):** Se implementa control de concurrencia optimista en Space y SpaceReservation para proteger el aforo y evitar colisiones de asignación de espacios ante peticiones concurrentes.
-- **Una sola permanencia abierta por titular:** Se crea un índice único parcial sobre campus_presences(card_holder_id) WHERE status = 'OPEN', para que un titular no tenga dos permanencias abiertas a la vez.
-- **Prevención de cruces de reservas:** Se crea un índice sobre (space_id, start_time, end_time) en la tabla space_reservations para que la verificación existsOverlapping sea eficiente.
-- **Aislamiento en notificaciones:** El envío de correos ante reservas perdidas se ejecuta de forma asíncrona (@Async), de modo que una indisponibilidad temporal del servidor SMTP no interrumpa la transacción de liberación en PostgreSQL.
+- **Idempotencia:** restricción UNIQUE sobre tap_event_id en access_records, además de la verificación previa.
+- **Bloqueo optimista (@Version):** en Space y Reservation, para evitar colisiones ante cambios concurrentes.
+- **Cruce de reservas:** se verifica antes de registrar una reserva.
+- **Aislamiento en notificaciones:** el correo se envía de forma asíncrona (@Async), de modo que una falla del servidor SMTP no revierte la liberación.
 
 ### 5.3.6. Bounded Context Software Architecture Component Level Diagrams
 
@@ -3299,572 +2879,131 @@ Asimismo, funciona como la capa de integración entre los dispositivos físicos 
 
 Para mantener aislado el dominio de los detalles propios de los dispositivos, se aplica una **Anti-Corruption Layer (ACL)** encargada de adaptar los mensajes recibidos desde los lectores NFC/IoT antes de que sean procesados por la aplicación. De esta forma, cambios futuros en el fabricante, protocolo o estructura de mensajes de los dispositivos no afectan directamente las reglas de negocio del sistema.
 
-Este bounded context mantiene relaciones principalmente con **IAM Context**, para validar los permisos de los administradores que gestionan dispositivos; con **Academic Attendance Context** y **Space and Facility Context**, a los cuales proporciona eventos generados por las lecturas físicas; y con **Data Management Context**, al que publica información de telemetría y estado de los dispositivos para la generación de reportes e indicadores.
+Este bounded context mantiene relaciones principalmente con **IAM Context**, para validar los permisos de los administradores que gestionan dispositivos; con **Academic Attendance Context** y **Space and Facility Context**, a los cuales proporciona eventos generados por las lecturas físicas; y con **Data Management Context**, al que publica las lecturas y las incidencias de los dispositivos para la generación de reportes e indicadores.
 
 
 ### 5.4.1. Domain Layer
 
-La **Domain Layer** representa el núcleo del IoT Monitoring Context y contiene las clases responsables de modelar los lectores IoT, su configuración, estado operativo y reglas asociadas al monitoreo de dispositivos. Esta capa permanece independiente de tecnologías específicas como Spring Boot, PostgreSQL o RabbitMQ, concentrándose únicamente en las reglas propias del dominio.
-
-Las principales clases identificadas para esta capa son las siguientes.
+La **Domain Layer** representa el núcleo del IoT Monitoring Context y contiene las clases que modelan los lectores, su configuración, su estado y las reglas de monitoreo.
 
 #### Aggregate Root
 
-##### IoTReader
+##### Reader
 
-`IoTReader` constituye el **Aggregate Root** principal del bounded context. Representa un lector NFC o dispositivo IoT registrado en TarjePAFI y mantiene el estado consistente de toda la información relacionada con dicho dispositivo.
+Representa un lector NFC registrado en TarjePAFI.
 
-**Propósito:** gestionar el ciclo de vida de un lector IoT, su configuración, ubicación, estado operativo y las principales acciones permitidas sobre el dispositivo.
-
-**Atributos principales:**
-
-- `readerId`: identificador único del lector.
-- `name`: nombre asignado al dispositivo.
-- `deviceType`: tipo de dispositivo registrado.
-- `location`: ubicación dentro del campus.
-- `configurationProfile`: configuración actualmente aplicada.
-- `status`: estado operativo actual del lector.
-- `registeredAt`: fecha y hora de registro.
-- `lastSeenAt`: fecha y hora de la última comunicación recibida.
-- `health`: información sobre el estado de funcionamiento del dispositivo.
+**Atributos principales:** `id`, `name`, `deviceType`, `spaceId`, `status`, `configuration`, `registeredAt`, `lastSeenAt`.
 
 **Métodos principales:**
 
-- `register()`: registra el dispositivo dentro del sistema.
-- `activate()`: cambia el dispositivo a estado activo.
-- `deactivate()`: desactiva el lector.
-- `configure(ConfigurationProfile profile)`: aplica una nueva configuración.
-- `updateLastSeen()`: actualiza la fecha de la última comunicación recibida.
-- `updateHealth(DeviceHealth health)`: actualiza el estado de salud del dispositivo.
-- `markOffline()`: establece el dispositivo como desconectado.
-- `canProcessEvents()`: determina si el dispositivo se encuentra habilitado para generar eventos.
-
-`IoTReader` controla las reglas que garantizan que únicamente dispositivos registrados, correctamente configurados y en estado operativo puedan participar en los procesos del sistema.
-
+- `can(ReaderAction)` y `apply(ReaderAction)`: activar, desactivar e iniciar o terminar el mantenimiento.
+- `reconfigure(ReaderConfiguration)`: aplica una nueva configuración.
+- `heartbeat()` y `seenAt()`: actualizan la última comunicación.
+- `applySignal(weak)`: una señal débil (menor a -75 dBm) deja al lector `DEGRADED`.
+- `hasLostConnection()` y `markOffline()`: tras más de tres intervalos sin señales, el lector pasa a `OFFLINE`.
+- `canProcessTaps()`: solo los lectores `ACTIVE` o `DEGRADED` procesan lecturas.
 
 #### Entities
 
-##### DeviceTelemetry
+##### CardTapEvent
 
-`DeviceTelemetry` representa una observación generada por un dispositivo IoT durante su funcionamiento.
+Lectura de una tarjeta, con su resultado (`PENDING`, `ATTENDANCE`, `ACCESS`, `WORK_SHIFT`, `REJECTED`), el mensaje mostrado en el lector, su origen (`READER` o `SIMULATOR`) y la marca `buffered` de las lecturas retenidas sin conexión.
 
-**Propósito:** mantener la información operativa enviada periódicamente por los lectores para supervisar su conectividad y comportamiento.
+##### TelemetrySample
 
-**Atributos principales:**
+Observación enviada periódicamente por un lector: `capturedAt`, `signalStrength`, `uptime`, `firmwareVersion` y `status`.
 
-- `telemetryId`: identificador único de la lectura.
-- `readerId`: identificador del dispositivo que produjo la información.
-- `capturedAt`: fecha y hora de captura.
-- `signalStrength`: intensidad de la señal reportada.
-- `uptime`: tiempo de funcionamiento del dispositivo.
-- `firmwareVersion`: versión de firmware reportada.
-- `status`: estado comunicado por el dispositivo.
+##### Incident
 
-**Métodos principales:**
-
-- `isRecent()`: determina si la telemetría corresponde a un periodo reciente.
-- `indicatesFailure()`: identifica condiciones que pueden representar una falla.
-- `belongsTo(ReaderId readerId)`: valida la relación de la telemetría con un lector determinado.
-
-
-##### DeviceIncident
-
-`DeviceIncident` representa una anomalía detectada durante el funcionamiento de un lector.
-
-**Propósito:** registrar de forma trazable situaciones como pérdida de conectividad, errores de lectura o funcionamiento degradado.
-
-**Atributos principales:**
-
-- `incidentId`: identificador del incidente.
-- `readerId`: lector relacionado con la incidencia.
-- `incidentType`: tipo de anomalía detectada.
-- `detectedAt`: momento en que fue identificada.
-- `description`: descripción del problema.
-- `resolvedAt`: fecha de resolución, cuando corresponda.
-
-**Métodos principales:**
-
-- `resolve()`: marca el incidente como solucionado.
-- `isResolved()`: indica si la incidencia continúa activa.
-
+Anomalía detectada en un lector: `type`, `detectedAt`, `description` y `resolvedAt`. Se cierra con `resolve()` y un lector no tiene dos incidencias abiertas del mismo tipo.
 
 #### Value Objects
 
-##### ReaderId
+##### ReaderConfiguration
 
-`ReaderId` representa el identificador único e inmutable de un lector IoT dentro de TarjePAFI.
-
-Su responsabilidad es asegurar que todo dispositivo se encuentre correctamente identificado y evitar la utilización de identificadores vacíos o inválidos.
-
-
-##### DeviceLocation
-
-`DeviceLocation` representa la ubicación física donde se encuentra instalado un lector.
-
-Puede contener información como:
-
-- `campus`
-- `building`
-- `floor`
-- `spaceId`
-- `description`
-
-Este Value Object permite conocer el lugar desde el cual se genera una lectura y relacionarla posteriormente con procesos de asistencia, acceso o utilización de espacios.
-
-
-##### ConfigurationProfile
-
-`ConfigurationProfile` representa el conjunto de parámetros utilizados para configurar un dispositivo.
-
-Puede incluir atributos como:
-
-- `readerMode`
-- `communicationInterval`
-- `heartbeatInterval`
-- `firmwareVersion`
-
-Su propósito es garantizar que una configuración sea tratada como una unidad consistente antes de ser asignada a un lector.
-
-
-##### DeviceHealth
-
-`DeviceHealth` representa el estado de funcionamiento observado de un dispositivo.
-
-Contiene información necesaria para determinar si el lector se encuentra funcionando normalmente, presenta degradación o requiere mantenimiento.
-
+Parámetros del lector: `readerMode` (`ATTENDANCE` o `ACCESS_CONTROL`), `communicationInterval`, `heartbeatInterval` y `firmwareVersion`. Una configuración inválida no se aplica.
 
 #### Enumerations
 
-##### DeviceStatus
-
-Representa los posibles estados operativos de un lector:
-
-- `REGISTERED`
-- `ACTIVE`
-- `INACTIVE`
-- `OFFLINE`
-- `DEGRADED`
-- `MAINTENANCE`
-
-##### IncidentType
-
-Representa los principales tipos de incidencias detectadas:
-
-- `CONNECTIVITY_FAILURE`
-- `READ_ERROR`
-- `DEVICE_OFFLINE`
-- `CONFIGURATION_ERROR`
-- `HARDWARE_FAILURE`
-
+- `ReaderStatus`: `REGISTERED`, `ACTIVE`, `INACTIVE`, `OFFLINE`, `DEGRADED`, `MAINTENANCE`.
+- `DeviceType`: `CLASSROOM_READER`, `TURNSTILE`, `DOOR_READER`, `DESK_READER`.
+- `IncidentType`: `CONNECTIVITY_FAILURE`, `READ_ERROR`, `DEVICE_OFFLINE`, `CONFIGURATION_ERROR`, `HARDWARE_FAILURE`.
 
 #### Repository Interfaces
 
-##### IoTReaderRepository
-
-`IoTReaderRepository` define la abstracción utilizada por el dominio para recuperar y persistir los lectores registrados.
-
-**Métodos principales:**
-
-- `save(IoTReader reader)`
-- `findById(ReaderId readerId)`
-- `existsById(ReaderId readerId)`
-- `findByStatus(DeviceStatus status)`
-- `findByLocation(DeviceLocation location)`
-
-La interfaz se define en la Domain Layer, mientras que su implementación concreta se ubica en Infrastructure Layer.
-
-
-##### DeviceTelemetryRepository
-
-`DeviceTelemetryRepository` define las operaciones necesarias para consultar y almacenar información de telemetría.
-
-**Métodos principales:**
-
-- `save(DeviceTelemetry telemetry)`
-- `findLatestByReaderId(ReaderId readerId)`
-- `findByReaderId(ReaderId readerId)`
-- `findByReaderIdAndPeriod(ReaderId readerId, DateRange period)`
-
-
-##### DeviceIncidentRepository
-
-`DeviceIncidentRepository` abstrae la persistencia de las incidencias detectadas en los dispositivos.
-
-**Métodos principales:**
-
-- `save(DeviceIncident incident)`
-- `findActiveByReaderId(ReaderId readerId)`
-- `findByReaderId(ReaderId readerId)`
-
-
-#### Domain Services
-
-##### DeviceMonitoringDomainService
-
-`DeviceMonitoringDomainService` concentra reglas que involucran información de monitoreo y que no pertenecen de manera natural a una única Entity.
-
-Sus principales responsabilidades son:
-
-- `evaluateDeviceHealth()`: evaluar el estado operativo de un dispositivo a partir de su última comunicación y telemetría.
-- `determineConnectivity()`: determinar si un lector continúa conectado.
-- `detectAbnormalCondition()`: detectar condiciones anómalas.
-- `shouldGenerateIncident()`: determinar si una anomalía requiere generar una incidencia.
-
-Este servicio permite mantener las reglas de monitoreo independientes de los mecanismos técnicos utilizados para obtener la información.
-
+`ReaderRepository`, `CardTapEventRepository`, `TelemetryRepository` e `IncidentRepository`.
 
 ### 5.4.2. Interface Layer
 
-La **Interface Layer** proporciona los puntos de entrada mediante los cuales otros actores, sistemas y dispositivos pueden interactuar con IoT Monitoring Context. En esta capa se encuentran tanto los controladores REST utilizados por la aplicación administrativa como los consumidores responsables de recibir mensajes provenientes de la infraestructura IoT.
+La **Interface Layer** expone los controladores REST de la aplicación administrativa (rol `ADMIN`) y los consumidores que reciben los mensajes de la infraestructura IoT.
 
-Esta capa recibe las solicitudes externas y las transforma en commands o queries que son enviados hacia Application Layer, evitando exponer directamente los objetos internos del dominio.
+#### ReaderController
 
-
-#### IoTMonitoringController
-
-`IoTMonitoringController` expone las operaciones utilizadas por los administradores para consultar y gestionar los dispositivos registrados.
-
-**Responsabilidades principales:**
-
-- registrar nuevos lectores IoT;
-- consultar el estado de un lector;
-- activar o desactivar dispositivos;
-- modificar la configuración de un lector;
-- consultar telemetría reciente;
-- consultar el historial de funcionamiento.
-
-Entre los endpoints considerados se encuentran:
-
+- `GET /api/v1/iot/readers`
 - `POST /api/v1/iot/readers`
 - `GET /api/v1/iot/readers/{readerId}`
-- `PATCH /api/v1/iot/readers/{readerId}/configuration`
+- `PUT /api/v1/iot/readers/{readerId}/configuration`
 - `POST /api/v1/iot/readers/{readerId}/activate`
 - `POST /api/v1/iot/readers/{readerId}/deactivate`
+- `POST /api/v1/iot/readers/{readerId}/start-maintenance`
+- `POST /api/v1/iot/readers/{readerId}/end-maintenance`
 - `GET /api/v1/iot/readers/{readerId}/telemetry`
-- `GET /api/v1/iot/readers/{readerId}/health`
+- `GET /api/v1/iot/readers/{readerId}/incidents`
+- `GET /api/v1/iot/readers/{readerId}/tap-events`
+- `POST /api/v1/iot/readers/{readerId}/taps` (simula una lectura)
 
+#### IotController
+
+- `GET /api/v1/iot/tap-events` y `GET /api/v1/iot/tap-events/{id}`
+- `GET /api/v1/iot/incidents`
+- `POST /api/v1/iot/incidents/{id}/resolve`
 
 #### DeviceEventConsumer
 
-`DeviceEventConsumer` recibe los mensajes provenientes de los lectores NFC e IoT mediante el mecanismo de mensajería definido por la solución.
-
-Su responsabilidad consiste en recibir eventos como:
-
-- lecturas de tarjetas NFC;
-- heartbeats de los lectores;
-- información de telemetría;
-- notificaciones de error.
-
-Antes de que estos mensajes ingresen a la lógica de aplicación, son transformados a un formato interno mediante la Anti-Corruption Layer correspondiente.
-
+Consume de `iot.device-events.queue` las lecturas, heartbeats, telemetría y errores que los lectores publican por MQTT en `tarjepafi/readers/{readerId}/...`.
 
 #### DevicePayloadAdapter
 
-`DevicePayloadAdapter` funciona como parte de la **Anti-Corruption Layer (ACL)** entre los dispositivos físicos y el modelo interno de TarjePAFI.
+Forma parte de la **Anti-Corruption Layer (ACL)**: valida cada mensaje del dispositivo y lo convierte en un objeto interno. Un mensaje mal formado se reintenta y termina en la dead-letter queue.
 
-Su función consiste en convertir los mensajes específicos enviados por los dispositivos a commands y objetos que puedan ser entendidos por Application Layer.
+#### TapResolvedConsumer
 
-Entre sus operaciones principales se encuentran:
-
-- `toCardTapCommand()`
-- `toTelemetryCommand()`
-- `toHeartbeatCommand()`
-- `toDeviceErrorCommand()`
-
-De esta manera, la aplicación evita depender directamente del protocolo o estructura de mensajes implementada por los lectores.
-
+Recibe de `iot.tap-resolved.queue` la respuesta de Academic Attendance o de Space and Facility (`*.tap-resolved`) y completa el resultado de la lectura.
 
 ### 5.4.3. Application Layer
 
-La **Application Layer** coordina los casos de uso del IoT Monitoring Context. Esta capa no contiene las reglas centrales del dominio, sino que organiza la interacción entre los objetos de Domain Layer, repositorios y servicios de infraestructura necesarios para completar cada operación.
-
-Para ello se utilizan Commands, Command Handlers, Queries, Query Handlers y Event Handlers.
-
-
-#### Commands
-
-Los Commands representan solicitudes que producen un cambio en el estado del bounded context.
-
-##### RegisterReaderCommand
-
-Solicita registrar un nuevo dispositivo dentro del sistema.
-
-**Datos principales:**
-
-- `readerId`
-- `name`
-- `deviceType`
-- `location`
-- `configurationProfile`
-
-
-##### ConfigureReaderCommand
-
-Solicita modificar la configuración de un lector existente.
-
-**Datos principales:**
-
-- `readerId`
-- `configurationProfile`
-
-
-##### ActivateReaderCommand
-
-Solicita habilitar un dispositivo para comenzar a operar.
-
-**Datos principales:**
-
-- `readerId`
-
-
-##### DeactivateReaderCommand
-
-Solicita desactivar temporalmente un dispositivo.
-
-**Datos principales:**
-
-- `readerId`
-
-
-##### ProcessTelemetryCommand
-
-Representa la recepción de información de telemetría enviada por un dispositivo.
-
-**Datos principales:**
-
-- `readerId`
-- `capturedAt`
-- `signalStrength`
-- `uptime`
-- `firmwareVersion`
-- `status`
-
-
-##### ProcessCardTapCommand
-
-Representa una interacción producida cuando una credencial NFC es detectada por uno de los lectores.
-
-**Datos principales:**
-
-- `readerId`
-- `cardUid`
-- `timestamp`
-
-
-#### Command Handlers
-
-##### RegisterReaderCommandHandler
-
-Valida que el identificador del dispositivo no se encuentre registrado, crea el Aggregate `IoTReader`, aplica su configuración inicial y utiliza `IoTReaderRepository` para persistirlo.
-
-Una vez completado el proceso, puede generar el evento `ReaderRegistered`.
-
-
-##### ConfigureReaderCommandHandler
-
-Recupera el lector correspondiente, valida la nueva configuración mediante las reglas del dominio y actualiza el `ConfigurationProfile`.
-
-Como resultado puede producir el evento `DeviceConfigured`.
-
-
-##### ActivateReaderCommandHandler
-
-Recupera el dispositivo solicitado y ejecuta la operación `activate()` sobre el Aggregate.
-
-Al finalizar correctamente publica `DeviceActivated`.
-
-
-##### DeactivateReaderCommandHandler
-
-Coordina la desactivación controlada del lector y publica el evento `DeviceDeactivated`.
-
-
-##### ProcessTelemetryCommandHandler
-
-Procesa la información recibida desde un dispositivo, actualiza su última comunicación, almacena la telemetría y utiliza `DeviceMonitoringDomainService` para evaluar su estado.
-
-Cuando se detecta una condición anómala puede generar eventos como:
-
-- `DeviceHealthUpdated`
-- `DeviceOfflineDetected`
-
-
-##### ProcessCardTapCommandHandler
-
-Procesa una lectura física de una tarjeta NFC e identifica el dispositivo que originó la interacción.
-
-Después de validar que el lector se encuentra registrado y operativo, genera un evento `CardTapEvent`, que puede ser consumido posteriormente por **Academic Attendance Context** o **Space and Facility Context**, según el punto del campus donde se produjo la lectura.
-
-
-#### Queries
-
-Las Queries permiten recuperar información sin modificar el estado del dominio.
-
-Se consideran principalmente:
-
-- `GetReaderByIdQuery`
-- `GetDeviceStatusQuery`
-- `GetReaderTelemetryQuery`
-- `GetReaderConfigurationQuery`
-- `GetDeviceHealthQuery`
-- `GetActiveIncidentsQuery`
-
-
-#### Query Handlers
-
-##### GetDeviceStatusQueryHandler
-
-Recupera el lector solicitado y devuelve su estado operativo actual.
-
-
-##### GetReaderTelemetryQueryHandler
-
-Obtiene la información histórica de telemetría registrada para un dispositivo.
-
-
-##### GetReaderConfigurationQueryHandler
-
-Devuelve la configuración actualmente asignada al lector.
-
-
-##### GetDeviceHealthQueryHandler
-
-Obtiene la información necesaria para mostrar el estado de salud del dispositivo y su última comunicación registrada.
-
-
-##### GetActiveIncidentsQueryHandler
-
-Obtiene las incidencias que permanecen abiertas para un lector específico.
-
-
-#### Event Handlers
-
-##### DeviceOfflineDetectedEventHandler
-
-Procesa un evento de pérdida de conectividad y registra la incidencia correspondiente para el dispositivo.
-
-
-##### DeviceHealthUpdatedEventHandler
-
-Gestiona los cambios relevantes producidos en el estado de salud de un lector y coordina su publicación hacia otros bounded contexts interesados.
-
-
-##### CardTapEventHandler
-
-Coordina la publicación del evento originado por una lectura NFC para permitir que los bounded contexts consumidores utilicen dicha interacción sin conectarse directamente al dispositivo físico.
-
+La **Application Layer** coordina los casos de uso del IoT Monitoring Context mediante servicios de aplicación.
+
+| Servicio | Responsabilidad |
+| :--- | :--- |
+| ReaderService | Registrar, configurar, activar, desactivar y poner en mantenimiento los lectores; consultar su telemetría. |
+| DeviceEventHandler | Procesar cada mensaje una sola vez: valida el lector, resuelve la tarjeta, guarda la lectura y publica `iot.card-tap` o `iot.tap-rejected`; actualiza heartbeats y telemetría. |
+| TapResolutionService | Registrar el resultado de una lectura y ordenar la respuesta al lector. |
+| IncidentService | Abrir, consultar y resolver incidencias. |
+| TapEventQueryService | Consultar las lecturas con cursor. |
+| ConnectivityMonitor | Cada 30 segundos marca como desconectados los lectores sin señales y publica `iot.device-offline-detected`. |
 
 ### 5.4.4. Infrastructure Layer
 
-La **Infrastructure Layer** contiene las implementaciones concretas necesarias para persistir información, interactuar con el sistema de mensajería y comunicarse con componentes externos. De esta manera, implementa las abstracciones definidas en Domain Layer y permite mantener las reglas de negocio independientes de tecnologías específicas.
+La **Infrastructure Layer** contiene la persistencia en **PostgreSQL**, la mensajería con **RabbitMQ** y la integración con los lectores.
 
-Para TarjePAFI, esta capa utiliza principalmente **PostgreSQL** para persistencia, **RabbitMQ** para comunicación asíncrona y mecanismos de integración con los lectores NFC/IoT.
+#### Repositorios
 
-
-#### Repository Implementations
-
-##### JpaIoTReaderRepository
-
-`JpaIoTReaderRepository` implementa la interfaz `IoTReaderRepository` definida en Domain Layer.
-
-Su responsabilidad es traducir las operaciones del dominio a operaciones de persistencia sobre PostgreSQL utilizando Spring Data JPA.
-
-Permite:
-
-- registrar dispositivos;
-- recuperar lectores por identificador;
-- consultar dispositivos por estado;
-- consultar dispositivos instalados en una determinada ubicación;
-- actualizar la configuración y estado operativo.
-
-
-##### JpaDeviceTelemetryRepository
-
-Implementa `DeviceTelemetryRepository` y almacena la información histórica de telemetría recibida desde cada lector.
-
-Permite realizar consultas temporales utilizadas para monitoreo y diagnóstico del dispositivo.
-
-
-##### JpaDeviceIncidentRepository
-
-Implementa `DeviceIncidentRepository` y permite almacenar y recuperar las incidencias relacionadas con el funcionamiento de los dispositivos.
-
+`ReaderRepository`, `CardTapEventRepository`, `TelemetryRepository` e `IncidentRepository`, implementados con Spring Data JPA.
 
 #### Messaging Infrastructure
 
-##### RabbitMQDeviceEventConsumer
+| Componente | Responsabilidad |
+| :--- | :--- |
+| IotMessagingTopology | Declara las colas de dispositivos y de respuestas, con sus dead-letter queues. |
+| ReaderDisplayForwarder | Envía la respuesta al lector en `tarjepafi/readers/{readerId}/display`. |
+| TapSimulationService | Publica una lectura simulada como lo haría un lector. |
 
-`RabbitMQDeviceEventConsumer` es responsable de consumir desde RabbitMQ los mensajes generados por los lectores o por la capa de integración de dispositivos.
-
-Entre los mensajes que puede recibir se encuentran:
-
-- `CardTapped`
-- `ReaderHeartbeatReceived`
-- `TelemetryCaptured`
-- `DeviceErrorDetected`
-
-El contenido recibido es enviado posteriormente al `DevicePayloadAdapter` antes de ingresar a Application Layer.
-
-
-##### RabbitMQDomainEventPublisher
-
-`RabbitMQDomainEventPublisher` implementa el mecanismo utilizado por IoT Monitoring Context para publicar eventos hacia otros bounded contexts.
-
-Entre los principales eventos publicados se encuentran:
-
-- `ReaderRegistered`
-- `DeviceConfigured`
-- `DeviceActivated`
-- `DeviceDeactivated`
-- `DeviceOfflineDetected`
-- `DeviceHealthUpdated`
-- `CardTapEvent`
-
-Gracias a este mecanismo, Academic Attendance Context, Space and Facility Context y Data Management Context pueden reaccionar a los eventos producidos sin generar dependencias directas con las clases internas de IoT Monitoring Context.
-
-
-#### External Integration Services
-
-##### IAMAuthorizationClient
-
-`IAMAuthorizationClient` permite consultar a **IAM Context** cuando una operación administrativa requiere validar los permisos del usuario que intenta gestionar un dispositivo.
-
-Entre sus operaciones se consideran:
-
-- `getAdministratorRole()`
-- `validateDeviceManagementPermission()`
-
-La comunicación se realiza utilizando contratos definidos entre ambos bounded contexts.
-
-
-##### DeviceCommunicationGateway
-
-`DeviceCommunicationGateway` abstrae las operaciones que requieren comunicación hacia los dispositivos físicos.
-
-Puede utilizarse para ejecutar operaciones como:
-
-- `requestRestart()`
-- `sendConfiguration()`
-- `requestHealthCheck()`
-
-Esta abstracción evita que Application Layer dependa directamente del protocolo utilizado por los dispositivos.
-
+Los eventos publicados hacia otros contextos son `iot.card-tap`, `iot.tap-rejected`, `iot.reader-status-changed`, `iot.incident-opened` e `iot.device-offline-detected`.
 
 #### Anti-Corruption Layer
 
-##### DeviceProtocolAdapter
-
-`DeviceProtocolAdapter` implementa la transformación entre los mensajes propios de los lectores y los objetos utilizados internamente por TarjePAFI.
-
-Su responsabilidad es aislar al dominio frente a diferencias relacionadas con:
-
-- formato de payload;
-- protocolo utilizado;
-- estructura de identificadores;
-- versión del firmware;
-- fabricante del dispositivo.
-
-De esta manera, el bounded context mantiene un modelo consistente independientemente de los cambios que puedan producirse posteriormente en la infraestructura física.
+`DevicePayloadAdapter` aísla al dominio del formato del mensaje, la versión del firmware y la hora del dispositivo. La autorización de las operaciones administrativas la aplica el filtro de seguridad con el token de IAM Context.
 
 ### 5.4.6. Bounded Context Software Architecture Component Level Diagrams
 
@@ -3892,16 +3031,16 @@ De esta manera, el bounded context mantiene un modelo consistente independientem
 
 El Data Management Context es el bounded context encargado de centralizar, almacenar, organizar y transformar la información generada a partir de las interacciones con las tarjetas IoT y los lectores distribuidos en el campus universitario. Su propósito principal es convertir los datos operativos generados por los diferentes bounded contexts en información consolidada que pueda ser consultada y analizada por el personal autorizado de la universidad.
 
-Este contexto recibe información relacionada con las lecturas de las tarjetas, los registros de asistencia, los accesos al campus y el uso de los espacios universitarios. A partir de estos datos, mantiene un historial que permite generar reportes y visualizaciones sobre el comportamiento de las actividades realizadas dentro de la universidad.
+Este contexto recibe información relacionada con las lecturas de las tarjetas, los registros de asistencia, los accesos y las jornadas del personal. A partir de estos datos, mantiene un historial que permite generar reportes y visualizaciones sobre el comportamiento de las actividades realizadas dentro de la universidad.
 
-La información procesada por este contexto se encuentra orientada principalmente al personal administrativo y responsables de la gestión universitaria. Estos usuarios pueden acceder a un dashboard web para consultar información consolidada mediante reportes e indicadores relacionados con asistencia, accesos, ocupación y utilización de los espacios del campus. Los estudiantes, docentes y demás usuarios que utilizan la tarjeta IoT no interactúan directamente con este contexto, ya que su interacción con el sistema se realiza mediante la credencial física y los lectores IoT.
+La información procesada por este contexto se encuentra orientada principalmente al personal administrativo y responsables de la gestión universitaria. Estos usuarios pueden acceder a un dashboard web para consultar información consolidada mediante reportes e indicadores relacionados con asistencia y accesos del campus. Los estudiantes, docentes y demás usuarios que utilizan la tarjeta IoT no interactúan directamente con este contexto, ya que su interacción con el sistema se realiza mediante la credencial física y los lectores IoT.
 
 **Responsabilidades principales**
 
 - Almacenar los datos generados por las interacciones de las tarjetas IoT y los lectores distribuidos en el campus.
 - Consolidar información proveniente de los diferentes bounded contexts de la solución.
 - Ordenar y clasificar los registros almacenados para facilitar su procesamiento y consulta.
-- Mantener información histórica sobre asistencia, accesos y utilización de espacios universitarios.
+- Mantener información histórica sobre asistencia, accesos y jornadas.
 - Generar reportes periódicos sobre la información registrada.
 - Proporcionar información consolidada para la visualización mediante el dashboard administrativo.
 - Detectar y registrar errores producidos durante el almacenamiento o procesamiento de los datos.
@@ -3928,7 +3067,7 @@ La información consolidada es posteriormente utilizada para generar reportes qu
 
 **Acceso administrativo**
 
-El acceso al Data Management Context se realiza mediante la aplicación web administrativa. Este acceso está destinado exclusivamente al personal autorizado de la universidad, debido a que los reportes contienen información consolidada sobre asistencia, accesos, ocupación y utilización de espacios.
+El acceso al Data Management Context se realiza mediante la aplicación web administrativa. Este acceso está destinado exclusivamente al personal autorizado de la universidad, debido a que los reportes contienen información consolidada sobre asistencia y accesos.
 
 Los estudiantes, docentes y trabajadores que utilizan las tarjetas IoT no necesitan acceder directamente al dashboard ni a los mecanismos de gestión de información. Su participación se limita a generar los eventos y registros que posteriormente son procesados por el sistema.
 
@@ -3936,450 +3075,136 @@ Los estudiantes, docentes y trabajadores que utilizan las tarjetas IoT no necesi
 
 El contexto permite generar reportes a partir de la información histórica almacenada. Estos reportes pueden organizarse según diferentes periodos, principalmente semanal, mensual y semestral.
 
-Los reportes pueden presentar información relacionada con:
+Los reportes presentan, por periodo y por día:
 
-- Registros de asistencia.
-- Accesos al campus y a espacios restringidos.
-- Utilización de aulas, cubículos y otros ambientes.
-- Cantidad y frecuencia de interacciones mediante tarjetas IoT.
-- Tendencias de utilización de los espacios.
-- Información consolidada para apoyar la toma de decisiones administrativas.
-
-Como parte de la evolución del sistema, los datos consolidados también pueden ser utilizados para generar reportes asistidos mediante mecanismos de análisis, incluyendo el reporte generado por IA representado en el modelo conceptual del bounded context.
+- Tasa de asistencia de los estudiantes.
+- Accesos concedidos y denegados.
+- Hora de mayor cantidad de lecturas.
+- Cantidad de lecturas y de lectores con incidencias.
 
 ### 5.5.1. Domain Layer
 
-La Domain Layer encapsula las reglas de negocio relacionadas con el almacenamiento, auditoría, ordenamiento, consolidación y generación de reportes e indicadores a partir de los eventos procesados por los bounded contexts operativos de TarjePAFI.
+La Domain Layer encapsula las reglas de almacenamiento y consolidación de la información a partir de los eventos de los demás contextos.
 
-Este contexto no decide la validez de las asistencias, accesos o reservas, sino que transforma los eventos resultantes en registros históricos persistentes e inmutables y los consolida en reportes ejecutivos para el dashboard administrativo.
+Este contexto no decide la validez de las asistencias, accesos o reservas: transforma los eventos resultantes en registros históricos inmutables y los consolida en reportes para el dashboard administrativo.
 
 **Aggregate: `DataRecord`**
 
-Representa un registro de información inmutable incorporado al historial de TarjePAFI a partir de un evento originado en un lector IoT o en otro Bounded Context. Mantiene la trazabilidad e idempotencia del evento procesado.
-
 | Atributos | Tipo de dato | Visibilidad | Descripción |
 |---|---|---|---|
-| id | Long | Private | Identificador único del registro en la base de datos. |
-| eventId | EventId | Private | Identificador único del evento original. Garantiza la idempotencia. |
-| sourceContext | DataSourceContext | Private | Bounded Context de origen (`IOT_MONITORING`, `ACADEMIC_ATTENDANCE`, `SPACE_AND_FACILITY`). |
-| dataType | DataType | Private | Tipo de dato registrado (`CARD_READING`, `ATTENDANCE`, `ACCESS`, `SPACE_USAGE`, `DEVICE_TELEMETRY`). |
-| subjectId | SubjectId | Private | Identificador del usuario, ambiente o dispositivo asociado al evento. |
-| occurredAt | Instant | Private | Fecha y hora exacta en la que ocurrió el evento original en la fuente. |
-| recordedAt | Instant | Private | Fecha y hora en la que fue persistido dentro del Data Management Context. |
-| payload | RecordPayload | Private | Datos estructurados en formato JSON que representan el detalle del evento. |
-| status | DataRecordStatus | Private | Estado del registro (`REGISTERED`, `PROCESSED`, `ERROR`). |
+| id | String | Private | Identificador del registro. |
+| eventId | String | Private | Identificador del evento original. |
+| sourceContext | SourceContext | Private | `IOT_MONITORING`, `ACADEMIC_ATTENDANCE`, `SPACE_AND_FACILITY` o `CREDENTIALS` (cambios de estado de tarjetas). |
+| dataType | DataType | Private | `CARD_READING`, `DEVICE_TELEMETRY`, `ATTENDANCE`, `ACCESS`, `WORK_SHIFT`, `CREDENTIAL_CHANGE`. |
+| subjectId | String | Private | Lector, marca de asistencia, acceso, jornada o tarjeta a la que se refiere. |
+| occurredAt | LocalDateTime | Private | Momento en que ocurrió el hecho. |
+| recordedAt | LocalDateTime | Private | Momento en que se registró. |
+| payload | JSON | Private | Detalle del evento. |
 
-| Métodos | Tipo de retorno | Visibilidad | Descripción |
-|---|---|---|---|
-| getX() | — | Public | Getters de cada atributo (`getId()`, `getEventId()`, `getSourceContext()`, `getStatus()`, etc.). |
-| DataRecord(RegisterDataCommand) | Constructor | Public | Crea un nuevo registro en estado `REGISTERED` calculando `recordedAt` con el tiempo del servidor. |
-| markAsProcessed() | void | Public | Cambia el estado a `PROCESSED` tras ser clasificado e incorporado en las lecturas de reporte. |
-| markAsError(String) | void | Public | Transiciona el estado a `ERROR` si falla el procesamiento o parseo de la información. |
-| isValid() | boolean | Public | Devuelve `true` si el estado es `REGISTERED` o `PROCESSED`, apto para ser consolidado en reportes. |
-
----
+El registro solo se crea si el origen produce ese tipo de dato y están el evento, el sujeto y las fechas; de lo contrario se lanza `DataRegistrationException`.
 
 **Aggregate: `Report`**
 
-Representa un reporte administrativo generado a partir de la consolidación de los datos históricos en un intervalo temporal definido.
-
 | Atributos | Tipo de dato | Visibilidad | Descripción |
 |---|---|---|---|
-| id | Long | Private | Identificador único del reporte generado. |
-| reportType | ReportType | Private | Tipo/frecuencia del reporte (`WEEKLY`, `MONTHLY`, `SEMESTER`). |
-| period | ReportPeriod | Private | Rango de fechas (`startDate`, `endDate`) considerado en la consolidación. |
-| generatedAt | Instant | Private | Fecha y hora en la que se completó la generación del reporte. |
-| status | ReportStatus | Private | Estado de generación (`GENERATING`, `GENERATED`, `ERROR`). |
-| totalRecords | Integer | Private | Cantidad total de registros `DataRecord` procesados para el reporte. |
-| summary | ReportSummary | Private | Contenido estructurado consolidado y métricas resumidas del reporte. |
+| id | String | Private | Identificador del reporte. |
+| reportType | Type | Private | `WEEKLY`, `MONTHLY`, `SEMESTER`. |
+| periodStart, periodEnd | LocalDateTime | Private | Periodo consolidado. |
+| status | Status | Private | `GENERATING`, `GENERATED`, `ERROR`. |
+| generatedAt | LocalDateTime | Private | Momento en que se completó. |
+| totalRecords | int | Private | Registros considerados. |
+| summary | ReportSummary | Private | Resultado consolidado. |
+| requestedBy | String | Private | Usuario que lo solicitó. |
 
 | Métodos | Tipo de retorno | Visibilidad | Descripción |
 |---|---|---|---|
-| getX() | — | Public | Getters de cada atributo (`getId()`, `getReportType()`, `getPeriod()`, `getSummary()`, etc.). |
-| Report(GenerateReportCommand) | Constructor | Public | Inicializa la orden de reporte en estado `GENERATING`. |
-| completeGeneration(ReportSummary, Integer) | void | Public | Asigna el resumen consolidado, el total de registros e indica que el reporte está `GENERATED`. |
-| markAsError() | void | Public | Marca el reporte en estado `ERROR` ante fallas en la agregación de datos. |
-| isGenerated() | boolean | Public | Indica si el reporte se encuentra finalizado y disponible para consulta administrativa. |
+| isValidPeriod(LocalDateTime, LocalDateTime) | boolean | Public | Valida que el inicio no sea posterior al fin. |
+| complete(ReportSummary, int, LocalDateTime) | void | Public | Asigna el resultado y deja el reporte `GENERATED`. |
+| fail(LocalDateTime) | void | Public | Deja el reporte en `ERROR`. |
+| isGenerating() | boolean | Public | Indica si aún se está generando. |
 
----
+**Domain Service: `ReportCalculator`**
 
-**Domain Service: `DataOrganizationDomainService`**
-
-Concentra las reglas de validación, clasificación y control de duplicidad de los registros recibidos de otros contextos.
-
-| Método | Descripción |
-|---|---|
-| processIncomingRecord(EventId, DataSourceContext, DataType, SubjectId, Instant, String) | Valida que el registro contenga la información requerida, verifica la no existencia del `eventId` para evitar duplicados y clasifica el payload según el tipo de dato. |
-
-Reglas que aplica, en orden:
-
-1. **Verificación de duplicados (Idempotencia):** Si el `eventId` ya existe en el repositorio, detiene la operación para evitar registros duplicados.
-2. **Validación de integridad:** Comprueba que `occurredAt`, `sourceContext` y `subjectId` no sean nulos.
-3. **Consistencia de origen:** Verifica que la combinación de `sourceContext` y `dataType` sea coherente (ej. `ACADEMIC_ATTENDANCE` sólo puede emitir `ATTENDANCE`).
-4. **Asignación de estado inicial:** Asigna el estado `REGISTERED` y emite el evento `DataRegistered`.
-
----
-
-**Domain Service: `ReportGenerationDomainService`**
-
-Concentra la lógica de agregación, cálculo de métricas e indicadores estadísticos a partir del conjunto de registros históricos.
-
-| Método | Descripción |
-|---|---|
-| generateReport(ReportType, ReportPeriod, List<DataRecord>) | Procesa una lista de `DataRecord` válidos comprendidos dentro del `ReportPeriod` y construye el `ReportSummary` correspondiente. |
-
-Reglas que aplica, en orden:
-
-1. **Filtrado de datos válidos:** Excluye registros que se encuentren en estado `ERROR`.
-2. **Rango estricto:** Asegura que solo se agreguen registros cuya fecha `occurredAt` caiga exactamente dentro del intervalo de `ReportPeriod`.
-3. **Agregación estadística:** Calcula índices de asistencia, aforo por espacios y volumen de lectura de tarjetas IoT.
-4. **Consolidación del resumen:** Devuelve un `ReportSummary` inmutable listo para ser asociado al agregado `Report`.
-
----
+Calcula las cifras de un periodo: tasa de asistencia (último hecho de cada marca de estudiante, sin las pendientes), accesos concedidos y denegados, hora con más lecturas (la más temprana en caso de empate) y lectores con incidencias.
 
 **Value Objects**
 
 | Value Object | Descripción |
 |---|---|
-| DataRecordId | Registro que representa el identificador único de un `DataRecord`. Valida que sea positivo y no nulo. |
-| EventId | Registro que envuelve el identificador único del evento original. Valida formato UUID o alfanumérico no vacío. |
-| SubjectId | Registro que identifica al usuario, espacio o dispositivo origen del registro. |
-| ReportPeriod | Registro que contiene `startDate` y `endDate`. Valida que `startDate` sea anterior o igual a `endDate`. |
-| RecordPayload | Registro inmutable que almacena la estructura JSON de los datos del evento. Valida que no supere los límites de almacenamiento. |
-| ReportSummary | Registro con la información estadística consolidada (ej. porcentaje de asistencia, concurrencia promedio, horas pico). |
-| DataSourceContext | Enumeración: `IOT_MONITORING`, `ACADEMIC_ATTENDANCE`, `SPACE_AND_FACILITY`. |
-| DataType | Enumeración: `CARD_READING`, `ATTENDANCE`, `ACCESS`, `SPACE_USAGE`, `DEVICE_TELEMETRY`. |
-| DataRecordStatus | Enumeración: `REGISTERED`, `PROCESSED`, `ERROR`. |
-| ReportType | Enumeración: `WEEKLY`, `MONTHLY`, `SEMESTER`. |
-| ReportStatus | Enumeración: `GENERATING`, `GENERATED`, `ERROR`. |
+| ReportSummary | `attendanceRate`, `accessGranted`, `accessDenied`, `peakHour`, `readersWithIncidents`. |
 
----
-
-**Domain Events (publicados)**
-
-| Evento | Se publica cuando | Datos principales |
-|---|---|---|
-| DataRegistered | Se almacena correctamente un nuevo registro histórico. | dataRecordId, eventId, sourceContext, dataType, occurredAt. |
-| InformationOrganized | Un conjunto de datos ha sido clasificado y agrupado por periodo. | period, dataType, totalRecords, organizedAt. |
-| WeeklyReportGenerated | Se genera con éxito un reporte de periodicidad semanal. | reportId, period, totalRecords, generatedAt. |
-| MonthlyReportGenerated | Se genera con éxito un reporte de periodicidad mensual. | reportId, period, totalRecords, generatedAt. |
-| SemesterReportGenerated | Se genera con éxito un reporte de periodicidad semestral. | reportId, period, totalRecords, generatedAt. |
-| DataRegistrationError | Ocurre un error durante la recepción o parseo de un evento. | eventId, sourceContext, errorReason, occurredAt. |
-
----
-
-**Excepciones de Dominio**
-
-| Excepción | Descripción |
-|---|---|
-| DataRecordNotFoundException | Se lanza cuando no se encuentra un registro por su ID o por el evento origen. |
-| ReportNotFoundException | Se lanza cuando se intenta consultar un reporte inexistente. |
-| DuplicateDataRecordException | Se lanza cuando se intenta registrar un evento cuya clave idempotente `eventId` ya fue procesada. |
-| InvalidReportPeriodException | Se lanza cuando la fecha inicial del periodo es posterior a la fecha final. |
-| ReportGenerationException | Se lanza ante un fallo en el cálculo analítico o la consolidación de métricas. |
-
----
-
-**Interfaz: `DataRecordCommandService`**
-
-| Método | Descripción |
-|---|---|
-| handle(RegisterDataCommand) | Valida el evento entrante, garantiza la idempotencia, persiste el `DataRecord` y publica el evento `DataRegistered`. |
-| handle(OrganizeDataCommand) | Clasifica y agrupa los registros almacenados para un periodo determinado. |
-
----
-
-**Interfaz: `ReportCommandService`**
-
-| Método | Descripción |
-|---|---|
-| handle(GenerateWeeklyReportCommand) | Coordina la consolidación de datos y la creación de un reporte semanal. |
-| handle(GenerateMonthlyReportCommand) | Coordina la consolidación de datos y la creación de un reporte mensual. |
-| handle(GenerateSemesterReportCommand) | Coordina la consolidación de datos y la creación de un reporte semestral. |
-
----
-
-**Interfaz: `DataRecordQueryService`**
-
-| Método | Descripción |
-|---|---|
-| handle(GetDataRecordByIdQuery) | Obtiene el detalle de un registro específico por su ID. |
-| handle(GetDataRecordsByPeriodQuery) | Recupera los registros históricos comprendidos dentro de un rango de fechas. |
-| handle(GetDataRecordsByTypeQuery) | Recupera los registros filtrados por tipo de dato o contexto de origen. |
-
----
-
-**Interfaz: `ReportQueryService`**
-
-| Método | Descripción |
-|---|---|
-| handle(GetReportByIdQuery) | Obtiene el resumen y detalle de un reporte administrativo generado. |
-| handle(ListReportsByPeriodQuery) | Lista los reportes disponibles ordenados por su periodo de consulta. |
+Data Management no publica eventos.
 
 ### 5.5.2. Interface Layer
 
-La Interface Layer proporciona los puntos de entrada mediante los cuales el personal autorizado de la universidad puede consultar la información consolidada y los reportes generados por el sistema.
-
-Esta capa se encarga de recibir las solicitudes provenientes del dashboard web administrativo y transformarlas en Commands o Queries que serán procesados por la Application Layer. De esta manera, los detalles propios de HTTP, JSON y autenticación no se incorporan directamente en el modelo de dominio.
-
-Asimismo, esta capa contempla consumidores de mensajería para recibir los eventos generados por otros bounded contexts. Estos eventos permiten incorporar al Data Management Context la información relacionada con las lecturas IoT, asistencia académica y utilización de espacios.
-
-El acceso a las funcionalidades administrativas se encuentra restringido al personal autorizado de la universidad. Los estudiantes, docentes y demás usuarios que utilizan las tarjetas IoT no acceden directamente a esta capa, sino que generan información mediante sus interacciones con los lectores físicos.
+La Interface Layer permite al personal administrativo consultar la información consolidada y solicitar reportes, y recibe los eventos de los demás contextos.
 
 **DataManagementController**
 
-El `DataManagementController` expone las operaciones REST utilizadas por el dashboard administrativo para consultar los datos registrados y los reportes generados.
-
 | Método | Ruta | Acceso | Descripción |
 |---|---|---|---|
-| `GET` | `/api/v1/data-records` | `ADMIN` | Obtiene los registros almacenados en Data Management Context. |
-| `GET` | `/api/v1/data-records/{dataRecordId}` | `ADMIN` | Obtiene el detalle de un registro específico. |
-| `GET` | `/api/v1/data-records/period` | `ADMIN` | Consulta los registros correspondientes a un periodo determinado. |
-| `GET` | `/api/v1/data-records/type/{dataType}` | `ADMIN` | Consulta registros según el tipo de información almacenada. |
-| `GET` | `/api/v1/reports` | `ADMIN` | Lista los reportes disponibles. |
-| `GET` | `/api/v1/reports/{reportId}` | `ADMIN` | Obtiene el detalle de un reporte específico. |
-| `GET` | `/api/v1/reports/weekly` | `ADMIN` | Consulta reportes semanales disponibles. |
-| `GET` | `/api/v1/reports/monthly` | `ADMIN` | Consulta reportes mensuales disponibles. |
-| `GET` | `/api/v1/reports/semester` | `ADMIN` | Consulta reportes semestrales disponibles. |
+| `GET` | `/api/v1/data-records` | `ADMIN` | Registros con filtros `type`, `source`, `subjectId`, `from`, `to` y cursor `after`. |
+| `GET` | `/api/v1/dashboard` | `ADMIN` | Cifras de un día. |
+| `POST` | `/api/v1/reports/{type}` | `ADMIN` | Solicita un reporte `weekly`, `monthly` o `semester`; responde 202. |
+| `GET` | `/api/v1/reports` | `ADMIN` | Lista los reportes. |
+| `GET` | `/api/v1/reports/{reportId}` | `ADMIN` | Resumen y cifras por día de un reporte. |
 
-Las operaciones expuestas por este controlador son principalmente de consulta, ya que el objetivo principal del dashboard es permitir al personal autorizado visualizar la información consolidada y los reportes generados.
-
-**ReportCommandController**
-
-El `ReportCommandController` expone las operaciones necesarias para solicitar la generación de nuevos reportes desde el dashboard administrativo.
-
-| Método | Ruta | Acceso | Descripción |
-|---|---|---|---|
-| `POST` | `/api/v1/reports/weekly` | `ADMIN` | Solicita la generación de un reporte semanal. |
-| `POST` | `/api/v1/reports/monthly` | `ADMIN` | Solicita la generación de un reporte mensual. |
-| `POST` | `/api/v1/reports/semester` | `ADMIN` | Solicita la generación de un reporte semestral. |
-
-La solicitud recibida por este controlador no genera directamente el reporte. En su lugar, se transforma en un Command que será procesado posteriormente por la Application Layer.
+La solicitud de un reporte no lo genera en el momento: queda en `GENERATING` y se completa después.
 
 **Data Transfer Objects (DTOs)**
 
-Los DTOs representan las estructuras utilizadas para transportar información entre el dashboard administrativo y la API. Su objetivo es evitar que las entidades y objetos internos del dominio sean expuestos directamente.
-
-**DataRecordResource**
-
-| Campo | Tipo | Descripción |
-|---|---|---|
-| `id` | `Long` | Identificador del registro. |
-| `eventId` | `String` | Identificador del evento que originó el registro. |
-| `sourceContext` | `String` | Contexto que originó la información. |
-| `dataType` | `String` | Tipo de información registrada. |
-| `subjectId` | `String` | Identificador del usuario, espacio o dispositivo relacionado. |
-| `occurredAt` | `String` | Fecha y hora en que ocurrió el evento. |
-| `recordedAt` | `String` | Fecha y hora en que fue registrado en Data Management. |
-| `status` | `String` | Estado del registro. |
-
-**ReportResource**
-
-| Campo | Tipo | Descripción |
-|---|---|---|
-| `id` | `Long` | Identificador del reporte. |
-| `reportType` | `String` | Tipo de reporte generado. |
-| `periodStart` | `String` | Inicio del periodo analizado. |
-| `periodEnd` | `String` | Fin del periodo analizado. |
-| `generatedAt` | `String` | Fecha y hora de generación. |
-| `status` | `String` | Estado del reporte. |
-| `totalRecords` | `Integer` | Cantidad de registros utilizados. |
-| `summary` | `String` | Resumen de la información consolidada. |
-
-**GenerateReportResource**
-
-Este DTO representa la información recibida cuando un administrador solicita la generación de un reporte.
-
-| Campo | Tipo | Descripción |
-|---|---|---|
-| `reportType` | `String` | Tipo de reporte solicitado. |
-| `periodStart` | `String` | Fecha inicial del periodo. |
-| `periodEnd` | `String` | Fecha final del periodo. |
-
-**Transform Layer (Assemblers)**
-
-Los Assemblers permiten desacoplar los objetos utilizados por la API de los objetos internos del dominio y de la Application Layer.
-
-**DataRecordAssembler**
-
-| Método | Descripción |
+| Recurso | Campos principales |
 |---|---|
-| `toDataRecordResource(DataRecord)` | Convierte un registro del dominio en un recurso que puede ser enviado al dashboard. |
-| `toDataRecordResourceList(List<DataRecord>)` | Convierte una colección de registros en una colección de recursos. |
+| DataRecordResource | `id`, `cursor`, `eventId`, `sourceContext`, `dataType`, `subjectId`, `occurredAt`, `recordedAt`, `payload`. |
+| ReportResource | `id`, `reportType`, `periodStart`, `periodEnd`, `status`, `generatedAt`, `totalRecords`, `summary`, `requestedBy`. |
+| ReportDetailResource | El reporte y sus cifras por día. |
+| DashboardResource | Asistencia, accesos, lecturas por hora y lectores con incidencias del día. |
+| RequestReportRequest | `periodStart` y `periodEnd` (opcionales). |
 
-**ReportAssembler**
-
-| Método | Descripción |
-|---|---|
-| `toReportResource(Report)` | Convierte un reporte del dominio en un recurso de respuesta. |
-| `toReportResourceList(List<Report>)` | Convierte una colección de reportes en recursos para la API. |
-
-**ReportCommandAssembler**
-
-| Método | Descripción |
-|---|---|
-| `toGenerateWeeklyReportCommand(GenerateReportResource)` | Convierte la solicitud de reporte semanal en un Command. |
-| `toGenerateMonthlyReportCommand(GenerateReportResource)` | Convierte la solicitud de reporte mensual en un Command. |
-| `toGenerateSemesterReportCommand(GenerateReportResource)` | Convierte la solicitud de reporte semestral en un Command. |
-
-**Consumidores de mensajería**
-
-Además de los controladores REST, Data Management Context recibe información proveniente de otros bounded contexts mediante eventos de dominio publicados en el bus de mensajería.
-
-Esta comunicación permite mantener desacoplados los contextos y evita que Data Management tenga que consultar directamente las clases internas de los demás bounded contexts.
-
-**CardTapEventConsumer**
+**Consumidor de mensajería**
 
 | Elemento | Descripción |
 |---|---|
-| Evento | `CardTapEvent` |
-| Origen | `IoT Monitoring Context` |
-| Cola | `data-management.card-tap.queue` |
-| Routing key | `iot.card-tap` |
-| Responsabilidad | Recibir información de una lectura realizada por un lector IoT y transformarla en un Command para registrar el dato. |
-
-**AttendanceEventConsumer**
-
-| Elemento | Descripción |
-|---|---|
-| Evento | Evento de asistencia generado por `Academic Attendance Context` |
-| Origen | `Academic Attendance Context` |
-| Cola | `data-management.attendance.queue` |
-| Responsabilidad | Recibir información relacionada con los registros de asistencia y enviarla a la Application Layer para su almacenamiento. |
-
-**SpaceUsageEventConsumer**
-
-| Elemento | Descripción |
-|---|---|
-| Evento | Evento relacionado con acceso o utilización de espacios |
-| Origen | `Space and Facility Context` |
-| Cola | `data-management.space.queue` |
-| Responsabilidad | Recibir información sobre accesos y utilización de espacios para incorporarla al historial de datos. |
+| Consumidor | `DataEventConsumer` |
+| Cola | `data.events.queue` |
+| Routing keys | `iot.#`, `attendance.#`, `space.#`, `credentials.#` |
+| Responsabilidad | Registrar como `DataRecord` los eventos relevantes; los inconsistentes van a `data.events.queue.dlq`. |
 
 **Autorización de acceso**
 
-Las operaciones expuestas por la Interface Layer requieren autenticación y autorización previa. La identidad del usuario es validada mediante el `IAM Context`, mientras que la autorización determina si el usuario posee permisos administrativos para acceder a la información.
-
 | Usuario | Acceso al Data Management Context | Funcionalidad |
 |---|---|---|
-| Administrador | Sí | Consultar registros, visualizar reportes y solicitar generación de reportes. |
-| Personal autorizado | Sí, según permisos | Consultar la información administrativa correspondiente. |
-| Docente | No directamente | Genera información mediante sus interacciones con las tarjetas IoT. |
-| Estudiante | No directamente | Genera información mediante sus interacciones con las tarjetas IoT. |
-| Lector IoT | No | Envía eventos que posteriormente son procesados por el sistema. |
-
-De esta manera, la Interface Layer mantiene una separación entre los usuarios que generan información mediante las tarjetas IoT y los usuarios administrativos que consultan dicha información.
-
+| Administrador | Sí | Consultar registros y dashboard, y solicitar y consultar reportes. |
+| Docente, estudiante y personal | No | Generan información mediante sus tarjetas. |
+| Lector IoT | No | Envía eventos que luego se procesan. |
 
 ### 5.5.3. Application Layer
 
-Los servicios internos orquestan el registro y organización de la información generada
-por los demás bounded contexts, garantizan la idempotencia de los eventos recibidos,
-coordinan la persistencia de los datos históricos, gestionan la generación de reportes
-semanales, mensuales y semestrales y publican los eventos de dominio correspondientes
-hacia RabbitMQ.
-
-**\*\*Clase: `DataRecordCommandServiceImpl`\*\***
-
-| Título | DataRecordCommandServiceImpl |
-|---|---|
-| **Descripción** | Este servicio procesa comandos de otros bounded contexts: `RegisterDataCommand` valida la idempotencia por eventId, persiste y clasifica la información entrante, publicando `DataRegistered` o `DataRegistrationError` según corresponda, mientras que OrganizeDataCommand agrupa los registros del periodo solicitado mediante `DataOrganizationDomainService` y emite `InformationOrganized`. |
-
-| Dependencia | Descripción |
-|---|---|
-| `DataRecordRepository` | Persistencia de los registros históricos y validación de idempotencia mediante `eventId`. |
-| `DataOrganizationDomainService` | Servicio de dominio encargado de validar, clasificar y organizar la información registrada. |
-| `DataEventPublisher` | Puerto de salida para publicar los eventos `DataRegistered`, `InformationOrganized` y `DataRegistrationError` hacia RabbitMQ. |
-
-**\*\*Clase: `ReportCommandServiceImpl`\*\***
-
-| Título | ReportCommandServiceImpl |
-|---|---|
-| **Descripción** | Este servicio coordina la generación de reportes administrativos (`GenerateWeeklyReportCommand`, `GenerateMonthlyReportCommand` y `GenerateSemesterReportCommand`) obteniendo los registros del periodo vía `DataRecordRepository`, consolidándolos con `ReportGenerationDomainService`, y persistiendo el agregado `Report` para finalmente publicar el evento de éxito correspondiente. |
-
-| Dependencia | Descripción |
-|---|---|
-| `DataRecordRepository` | Consulta los registros históricos que sirven como fuente para la generación de reportes. |
-| `ReportRepository` | Persistencia y consulta de los reportes generados. |
-| `ReportGenerationDomainService` | Servicio de dominio encargado de consolidar, resumir y calcular la información utilizada por los reportes. |
-| `DataEventPublisher` | Puerto de salida para publicar los eventos asociados a la generación de reportes hacia RabbitMQ. |
-
-**\*\*Clase: `DataRecordQueryServiceImpl`\*\***
-
-| Título | DataRecordQueryServiceImpl |
-|---|---|
-| **Descripción** | Servicio encargado de responder las consultas relacionadas con la información histórica almacenada en Data Management Context. Permite recuperar registros individuales, consultar información por periodo y filtrar los datos según su tipo o contexto de origen para su posterior visualización en el dashboard administrativo. |
-
-| Dependencia | Descripción |
-|---|---|
-| `DataRecordRepository` | Acceso de lectura a los registros históricos almacenados. |
-
-**\*\*Clase: `ReportQueryServiceImpl`\*\***
-
-| Título | ReportQueryServiceImpl |
-|---|---|
-| **Descripción** | Servicio encargado de responder las consultas relacionadas con los reportes generados para el personal administrativo. Permite recuperar reportes individuales, listar reportes disponibles y consultar información según su periodicidad semanal, mensual o semestral. |
-
-| Dependencia | Descripción |
-|---|---|
-| `ReportRepository` | Acceso de lectura a los reportes generados. |
-
-**\*\*Puertos de salida (Anti-Corruption Layer)\*\***
-
-| Puerto | Descripción |
-|---|---|
-| `DataEventPublisher` | Interfaz utilizada para publicar los eventos de dominio generados por Data Management Context hacia RabbitMQ, incluyendo `DataRegistered`, `InformationOrganized`, `WeeklyReportGenerated`, `MonthlyReportGenerated`, `SemesterReportGenerated` y `DataRegistrationError`. |
-| `DataRecordRepository` | Interfaz de persistencia utilizada para almacenar y consultar la información histórica generada por los diferentes bounded contexts, manteniendo además la validación de idempotencia de los eventos recibidos. |
-| `ReportRepository` | Interfaz de persistencia utilizada para almacenar y consultar los reportes generados a partir de la información histórica. |
-
-### 5.5.4. Infrastructure Layer
-
-Esta capa implementa la persistencia de datos históricos y reportes administrativos mediante Spring Data JPA sobre PostgreSQL, la mensajería asíncrona mediante RabbitMQ para la ingesta de eventos originados en otros contexts, el motor de agregación de métricas y los adaptadores de salida para exportación y notificaciones.
-
-**Clase: `DataRecordRepository`**
-
-| Título | DataRecordRepository |
-|---|---|
-| Descripción | Interfaz de persistencia para el registro histórico inmutable de eventos procesados en el campus. |
-
-| Método | Descripción |
-|---|---|
-| findById(DataRecordId) | Recupera un registro histórico por su identificador único. |
-| findByEventId(EventId) | Localiza el registro asociado a un evento original específico. |
-| existsByEventId(EventId) | Verifica si un evento ya fue procesado e incorporado para garantizar la idempotencia. |
-| findByPeriodAndType(ReportPeriod, DataType) | Recupera la colección de registros válidos dentro de un rango de fechas y tipo de dato para fines analíticos. |
-| findBySourceContext(DataSourceContext) | Retorna los registros filtrados por su bounded context de origen. |
-| save(DataRecord) | Persiste un nuevo registro o actualiza su estado de procesamiento en PostgreSQL. |
-
-**Clase: `ReportRepository`**
-
-| Título | ReportRepository |
-|---|---|
-| Descripción | Interfaz de persistencia para las entidades de reporte consolidado e indicadores ejecutivos. |
-
-| Método | Descripción |
-|---|---|
-| findById(Long) | Recupera un reporte generado por su ID. |
-| findByTypeAndPeriod(ReportType, ReportPeriod) | Localiza un reporte existente para un tipo y periodo específico. |
-| findLatestByType(ReportType) | Retorna el reporte consolidado generado más reciente según su periodicidad. |
-| findAll() | Lista la totalidad de reportes almacenados para la consulta desde la interfaz administrativa. |
-| save(Report) | Persiste o actualiza un reporte y su resumen consolidado (`ReportSummary`). |
-
-**Adaptadores, infraestructura y tareas en segundo plano**
+Los servicios orquestan el registro de la información, garantizan la idempotencia y gestionan la generación de reportes.
 
 | Clase | Descripción |
 |---|---|
-| RabbitMqDataConfig | Declara las colas de ingesta `data-management.card-tap.queue`, `data-management.attendance.queue` y `data-management.space.queue`, vinculadas al exchange principal `tarjepafi.events` mediante routing keys (`iot.card-tap`, `attendance.*`, `space.*`). Configura además la *dead-letter queue* para eventos con errores de formato. |
-| RabbitDataEventPublisher | Implementa `DataEventPublisher`; publica eventos de dominio del contexto hacia RabbitMQ (`data.registered`, `data.organized`, `report.weekly.generated`, `report.monthly.generated`, `report.semester.generated`, `data.error`) para auditoría y consumo externo. |
-| PdfReportExporterAdapter | Adaptador de infraestructura que utiliza la librería iText/OpenPDF para transformar el agregado `Report` y su `ReportSummary` en un documento ejecutable en formato PDF listo para su descarga administrativa. |
-| ExcelReportExporterAdapter | Adaptador de infraestructura que utiliza Apache POI para exportar hojas de cálculo en formato Excel (`.xlsx`) con el desglose tabular de las métricas consolidadas. |
-| HistoricalDataArchiverScheduler | Tarea programada en segundo plano (`@Scheduled(cron = "0 0 2 * * *")`) ejecutada diariamente en horario nocturno. Invoca procesos de limpieza, consolidación de índices y verificación de integridad sobre registros antiguos. |
+| `DataIngestionService` | Convierte cada evento en registros (`DataFacts`) y los guarda una sola vez. |
+| `DataQueryService` | Consulta los registros y arma el dashboard del día. |
+| `ReportService` | Recibe las solicitudes de reportes, calcula el periodo por defecto y entrega la lista y el detalle. |
+| `ReportGenerationJob` | Completa los reportes pendientes con `ReportCalculator`. |
+
+### 5.5.4. Infrastructure Layer
+
+Esta capa implementa la persistencia con Spring Data JPA sobre PostgreSQL y la ingesta de eventos mediante RabbitMQ.
+
+| Clase | Descripción |
+|---|---|
+| `DataRecordRepository` | Guarda y consulta los registros; verifica si un evento ya fue registrado. |
+| `ReportRepository` | Guarda y consulta los reportes. |
+| `DataEventConsumer` | Declara `data.events.queue` con sus bindings y su dead-letter queue. |
+| `DemoDataSeeder` | Carga el historial de demostración. |
 
 **Decisiones de infraestructura**
 
-- **Garantía absoluta de idempotencia:** Se impone un índice único y restricción `UNIQUE` sobre la columna `event_id` en la tabla `data_records`. Cada evento recibido vía RabbitMQ es validado mediante `existsByEventId` en el consumidor antes de iniciar su procesamiento, evitando la duplicidad de métricas.
-- **Estrategia de indexación compuesta para rendimiento analítico:** Se crean índices compuestos sobre las columnas `(occurred_at, data_type)` y `(source_context, recorded_at)` en PostgreSQL. Esto permite acelerar sustancialmente las consultas agregadas requeridas por los procesos de generación de reportes periódicos sin degradar la base de datos.
-- **Resiliencia y desacoplamiento en exportaciones:** La compilación de reportes complejos en PDF/Excel y el envío de alertas de error de procesamiento se ejecutan de forma asíncrona mediante `@Async`, evitando bloquear el hilo de ejecución HTTP de la plataforma web administrativa durante la consulta de tableros.
+- **Idempotencia:** restricción `UNIQUE` sobre `(event_id, data_type, subject_id)` en `data_records`.
+- **Consultas:** índices por `occurred_at` y por tipo de dato.
+- **Generación asíncrona:** los reportes se completan en una tarea programada, sin bloquear la petición web.
 
 ### 5.5.6. Bounded Context Software Architecture Component Level Diagrams
 
@@ -5180,7 +4005,7 @@ Para que el código de TarjePAFI sea legible, consistente y fácil de mantener e
 Se toma como referencia la guía oficial [Angular Style Guide](https://angular.dev/style-guide) y la [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html).
 
 - **Nomenclatura:** camelCase para variables y funciones, PascalCase para clases, interfaces y tipos, y UPPER_SNAKE_CASE para constantes.
-- **Archivos:** kebab-case con el tipo de artefacto como sufijo, por ejemplo `attendance-history.component.ts`, `reservation.service.ts` y `card-holder.model.ts`.
+- **Archivos:** kebab-case con el tipo de artefacto como sufijo, por ejemplo `teacher-sessions.component.ts`, `reservation.service.ts` y `card-holder.model.ts`.
 - **Estructura:** el código se organiza por bounded context (`iam`, `attendance`, `space-facility`, `iot-monitoring`, `data-management`), y dentro de cada uno se separan los componentes de vista, los servicios que consumen el Backend API y los modelos.
 - **Tipado estricto:** se activa el modo `strict` de TypeScript. Se definen interfaces para las respuestas del Backend API y se evita el uso del tipo `any`.
 - **Responsabilidades:** los componentes solo manejan la presentación. Las llamadas HTTP y la lógica de negocio del cliente se ubican en servicios inyectables.
@@ -5192,29 +4017,29 @@ Se toma como referencia la [Google Java Style Guide](https://google.github.io/st
 
 - **Nomenclatura:** PascalCase para clases, records y enums, camelCase para métodos y atributos, y UPPER_SNAKE_CASE para constantes y valores de enums (por ejemplo, `DeviceStatus.OFFLINE`).
 - **Paquetes:** en minúsculas, con la base `com.pafisolutions.tarjepafi.<boundedcontext>` y un subpaquete por capa: `domain`, `application`, `interfaces` e `infrastructure`, siguiendo la estructura definida en el Capítulo V.
-- **Sufijos por tipo de clase:** `Command`, `Query`, `CommandHandler`, `QueryHandler`, `Repository`, `Controller`, `Resource` (DTO de respuesta), `Consumer` y `Event`. Los eventos de dominio se nombran en pasado (`AttendanceRecorded`, `SpaceReleased`).
-- **Value Objects:** se implementan como `record` de Java y validan sus invariantes en el constructor (por ejemplo, `SpaceId` y `ReaderEventId`).
+- **Sufijos por tipo de clase:** `Service`, `Controller`, `Resource` (DTO de respuesta), `Request` (DTO de entrada), `Repository`, `Consumer`, `Port`, `Job`, `Scheduler` y `Seeder`. Los eventos de integración se nombran en pasado (`attendance.recorded`, `space.space-released`).
+- **Value Objects:** se implementan como `record` de Java y validan sus invariantes en el constructor (por ejemplo, `EmailAddress` y `ReportSummary`).
 - **Inyección de dependencias:** por constructor, evitando `@Autowired` sobre atributos.
-- **Manejo de errores:** las excepciones de dominio se traducen a respuestas HTTP en un `@RestControllerAdvice` por bounded context, sin exponer detalles internos al cliente.
+- **Manejo de errores:** un `@RestControllerAdvice` común traduce las excepciones de negocio a respuestas *problem document* con un `code` estable, sin exponer detalles internos al cliente.
 
 **RESTful API**
 
 - Los endpoints se versionan bajo el prefijo `/api/v1/`.
-- Los recursos se nombran con sustantivos en plural y en kebab-case, por ejemplo `/api/v1/attendance-records` y `/api/v1/class-sessions/{sessionId}`.
+- Los recursos se nombran con sustantivos en plural y en kebab-case, por ejemplo `/api/v1/data-records` y `/api/v1/class-sessions/{sessionId}`.
 - Se usan los verbos HTTP según su semántica: `GET` para consultar, `POST` para crear, `PUT` o `PATCH` para actualizar y `DELETE` para eliminar.
 - Los atributos de los cuerpos JSON se escriben en camelCase.
-- Se responden los códigos HTTP estándar: `200`, `201`, `204`, `400`, `401`, `403`, `404` y `409`.
+- Se responden los códigos HTTP estándar: `200`, `201`, `202`, `204`, `400`, `401`, `403`, `404`, `409`, `422` y `429`.
 
 **Mensajería (RabbitMQ)**
 
 - Los eventos de integración se publican en el exchange de tipo topic `tarjepafi.events`.
-- Las routing keys siguen el formato `<contexto>.<evento>` en kebab-case y en pasado, salvo los eventos de lectura del lector, por ejemplo `iot.card-tap`, `attendance.recorded` y `academic.class-session-started`.
+- Las routing keys siguen el formato `<contexto>.<evento>` en kebab-case y en pasado, salvo los eventos de lectura del lector, por ejemplo `iot.card-tap`, `attendance.recorded` y `space.access-granted`.
 - Las colas siguen el formato `<contexto-consumidor>.<evento>.queue`, por ejemplo `attendance.card-tap.queue` y `space.card-tap.queue`. Cada cola tiene asociada su dead-letter queue con el sufijo `.dlq`.
-- Todo mensaje incluye un `eventId` (UUID) que se usa como llave de idempotencia y un `timestamp` en formato ISO 8601 (UTC).
+- Los eventos de integración usan el sobre `{ eventId, type, occurredAt, data }`, con `occurredAt` en la hora local del campus. Los mensajes de los lectores llevan la hora en formato ISO 8601 (UTC) y las lecturas un `eventId` (UUID) que se usa como llave de idempotencia.
 
 **Base de datos (PostgreSQL)**
 
-- Tablas y columnas en snake_case, con nombres de tablas en plural, por ejemplo `attendance_records` y `space_reservations`.
+- Tablas y columnas en snake_case, con nombres de tablas en plural, por ejemplo `attendance_records` y `reservations`.
 - Las claves primarias se llaman `id` y las claves foráneas `<entidad>_id`, por ejemplo `space_id`.
 - Las restricciones e índices usan prefijos que indiquen su tipo: `pk_`, `fk_`, `uk_` e `idx_`.
 - Cada bounded context es dueño de sus propias tablas y no accede directamente a las tablas de otro contexto.
@@ -5231,7 +4056,7 @@ Se toma como referencia la [Arduino Style Guide for Writing Libraries](https://d
 **Testing & Documentación (Gherkin)**
 
 - Los escenarios de aceptación siguen la estructura `Given - When - Then`, con un escenario por comportamiento.
-- Los archivos `.feature` se escriben en inglés y se nombran en kebab-case según la funcionalidad, por ejemplo `attendance-registration.feature`.
+- Los archivos `.feature` se escriben en español y se nombran en kebab-case según la funcionalidad, por ejemplo `attendance-registration.feature`.
 - Las pruebas unitarias en Java se nombran con el formato `methodName_condition_expectedResult`, por ejemplo `registerAttendance_whenCardIsDeactivated_rejectsTap`.
   
 ### 7.1.4. Software Deployment Configuration
@@ -5305,8 +4130,8 @@ Este sprint combinó tareas de diseño visual, estructura HTML, desarrollo en Ja
 | **US13** | Reactivación de Tarjetas | TK-US13-02 | Validar restitución inmediata de accesos | Confirmar que el estudiante reactivado pueda usar nuevamente todos los servicios autorizados. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
 | **US14** | Personalización de Permisos de Acceso | TK-US14-01 | Interfaz de asignación de permisos por rol y tarjeta | Diseñar la vista administrativa para asignar roles y permisos a credenciales. | 9 | 1.5 | Javier Sebastián Gonzales Alvarado | To-Do |
 | **US14** | Personalización de Permisos de Acceso | TK-US14-02 | Integración del guardado de permisos y validación de accesos | Aplicar inmediatamente las modificaciones de permisos en las puertas/lectores. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **US15** | Desactivación Automática de Tarjetas | TK-US15-01 | Crear proceso batch/event-driven de verificación de matrícula | Evaluar la fecha límite de matrícula frente al estado del estudiante. | 15 | 2.5 | Bruce Via Luna | To-Do |
-| **US15** | Desactivación Automática de Tarjetas | TK-US15-02 | Desactivar automáticamente tarjetas sin matrícula completa | Cambiar el estado de las credenciales a inactivo si no registraron matrícula a tiempo. | 15 | 2.5 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US15** | Desactivación de Tarjetas por Matrícula Incompleta | TK-US15-01 | Crear proceso batch/event-driven de verificación de matrícula | Evaluar la fecha límite de matrícula frente al estado del estudiante. | 15 | 2.5 | Bruce Via Luna | To-Do |
+| **US15** | Desactivación de Tarjetas por Matrícula Incompleta | TK-US15-02 | Desactivar automáticamente tarjetas sin matrícula completa | Cambiar el estado de las credenciales a inactivo si no registraron matrícula a tiempo. | 15 | 2.5 | Erick Leonardo Palomino Fiestas | To-Do |
 | **US16** | Registro de Asistencia Docente | TK-US16-01 | Desarrollar lógica de sesión docente al pasar tarjeta | Reconocer el tap del docente como disparador/consolidador de asistencia del aula. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
 | **US16** | Registro de Asistencia Docente | TK-US16-02 | Consolidar marcaciones previas de estudiantes | Asociar automáticamente los registros de los alumnos en cola a la sesión iniciada por el profesor. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
 | **US16** | Registro de Asistencia Docente | TK-US16-03 | Manejo de sesión sin estudiantes registrados | Generar notificación/informe cuando la sesión del docente no contenga marcaciones de alumnos. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
@@ -5323,49 +4148,49 @@ Este sprint combinó tareas de diseño visual, estructura HTML, desarrollo en Ja
 | **TS03** | Filtro de autenticación y autorización JWT | TK-TS03-01 | Implementar `JwtAuthenticationFilter` en la cadena de seguridad | Interceptación de solicitudes HTTP y extracción/validación de la cabecera `Authorization: Bearer`. | 9 | 1.5 | Bruce Via Luna | To-Do |
 | **TS03** | Filtro de autenticación y autorización JWT | TK-TS03-02 | Configurar autorización basada en roles (401 vs 403) | Proteger endpoints administrativos garantizando respuestas HTTP 401 y 403 según el rol. | 9 | 1.5 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS04** | Endpoint de perfil autenticado | TK-TS04-01 | Implementar `GET /api/v1/auth/me` con retorno de `UserResource` | Retornar los datos del usuario autenticado excluyendo el hash de la contraseña. | 3 | 0.5 | Piero Alberto Velarde Luyo | To-Do |
-| **TS04** | Endpoint de perfil autenticado | TK-TS04-02 | Validar estado de cuenta activo/inactivo (403 Forbidden) | Denegar acceso si la cuenta del token está suspendida o inactiva. | 3 | 0.5 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS04** | Endpoint de perfil autenticado | TK-TS04-02 | Validar estado de cuenta (401) | Rechazar el token de una cuenta suspendida o inactiva. | 3 | 0.5 | Javier Sebastián Gonzales Alvarado | To-Do |
 | **TS05** | Endpoint de registro de lectores IoT | TK-TS05-01 | Definir DTOs, contrato OpenAPI y validar payload | Crear las clases de Request/Response y reglas de validación para `POST /api/v1/iot/readers`. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
 | **TS05** | Endpoint de registro de lectores IoT | TK-TS05-02 | Implementar lógica de dominio de Readers y manejo de duplicados | Escribir servicios de validación de `readerId` existente y control de excepciones. | 12 | 2 | Bruce Via Luna | To-Do |
-| **TS05** | Endpoint de registro de lectores IoT | TK-TS05-03 | Publicación de evento `ReaderRegistered` y persistencia DB | Mapear entidades JPA/DB y publicar evento de integración tras el guardado exitoso. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS05** | Endpoint de registro de lectores IoT | TK-TS05-03 | Publicar el cambio de estado y persistir | Guardar el lector y publicar `iot.reader-status-changed`. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS05** | Endpoint de registro de lectores IoT | TK-TS05-04 | Pruebas unitarias e integración en `POST /api/v1/iot/readers` | Cobertura de tests para casos 201 Created, 409 Conflict y 400 Bad Request. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
 | **TS06** | Endpoint de consulta de lector IoT | TK-TS06-01 | Implementar DTO `ReaderResource` y mapeo de datos de lector | Crear la estructura de respuesta con estado, ubicación y `lastSeenAt`. | 3 | 0.5 | Javier Sebastián Gonzales Alvarado | To-Do |
 | **TS06** | Endpoint de consulta de lector IoT | TK-TS06-02 | Implementar `GET /api/v1/iot/readers/{readerId}` y manejar 404 Not Found | Desarrollar el controlador para buscar lectores y retornar 404 si no existen. | 3 | 0.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS07** | Endpoint de configuración de lector IoT | TK-TS07-01 | Implementar `PATCH /api/v1/iot/readers/{readerId}/configuration` | Crear endpoint para actualizar parámetros del `ConfigurationProfile`. | 9 | 1.5 | Bruce Via Luna | To-Do |
-| **TS07** | Endpoint de configuración de lector IoT | TK-TS07-02 | Validar reglas del dominio y emitir `DeviceConfigured` | Mantener configuración previa en caso de 400 Bad Request y publicar evento si es válido. | 9 | 1.5 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS08** | Endpoints de activación y desactivación de lectores | TK-TS08-01 | Implementar `POST /api/v1/iot/readers/{readerId}/activate` y evento `DeviceActivated` | Cambiar estado a activo y notificar evento de activación. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **TS08** | Endpoints de activación y desactivación de lectores | TK-TS08-02 | Implementar `POST /api/v1/iot/readers/{readerId}/deactivate` y omitir `CardTapEvent` | Pasar a inactivo, publicar `DeviceDeactivated` y filtrar sus lecturas posteriores. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS09** | Endpoints de telemetría y salud de lectores | TK-TS09-01 | Implementar `GET /api/v1/iot/readers/{readerId}/telemetry` | Retornar lista de telemetría ordenada cronológicamente por `capturedAt`. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS09** | Endpoints de telemetría y salud de lectores | TK-TS09-02 | Implementar `GET /api/v1/iot/readers/{readerId}/health` | Retornar estado de salud actual del lector y marca de última comunicación. | 9 | 1.5 | Bruce Via Luna | To-Do |
+| **TS07** | Endpoint de configuración de lector IoT | TK-TS07-01 | Implementar `PUT /api/v1/iot/readers/{readerId}/configuration` | Reemplazar la configuración del lector. | 9 | 1.5 | Bruce Via Luna | To-Do |
+| **TS07** | Endpoint de configuración de lector IoT | TK-TS07-02 | Validar reglas de configuración | Responder 400 con las reglas incumplidas y conservar la anterior. | 9 | 1.5 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS08** | Endpoints de activación y desactivación de lectores | TK-TS08-01 | Implementar `/activate` | Pasar a ACTIVE y publicar `iot.reader-status-changed`. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **TS08** | Endpoints de activación y desactivación de lectores | TK-TS08-02 | Implementar `/deactivate` | Pasar a INACTIVE, publicar el cambio y rechazar sus lecturas. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS09** | Telemetría y mantenimiento de lectores | TK-TS09-01 | Implementar `GET /api/v1/iot/readers/{readerId}/telemetry` | Retornar lista de telemetría ordenada cronológicamente por `capturedAt`. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS09** | Telemetría y mantenimiento de lectores | TK-TS09-02 | Detalle y mantenimiento del lector | Exponer estado y última comunicación, e inicio y fin de mantenimiento. | 9 | 1.5 | Bruce Via Luna | To-Do |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | TK-TS10-01 | Configurar colas, exchanges y binding de RabbitMQ | Definir arquitectura de mensajería para eventos de lecturas NFC. | 12 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | TK-TS10-02 | Implementar `DevicePayloadAdapter` | Traducir los payloads heterogéneos del hardware a la estructura estándar de dominio. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | TK-TS10-03 | Desarrollar `DeviceEventConsumer` | Escuchar mensajes de RabbitMQ, validar estado del lector y emitir `CardTapEvent`. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | TK-TS10-04 | Manejo de lecturas no autorizadas y Dead-Letter Queue | Descartar lecturas de lectores no registrados y enrutar payloads malformados a la DLQ. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
 | **TS11** | Procesamiento de heartbeats y detección de lectores desconectados | TK-TS11-01 | Implementar actualización de `lastSeenAt` con heartbeats | Procesar mensajes periódicos para actualizar la salud del lector. | 15 | 2.5 | Bruce Via Luna | To-Do |
 | **TS11** | Procesamiento de heartbeats y detección de lectores desconectados | TK-TS11-02 | Job de detección de desconexión y emisión de `DeviceOfflineDetected` | Evaluar lectores que superen el umbral sin comunicación, marcarlos como offline y registrar incidencia. | 15 | 2.5 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS12** | Creación y cierre de sesiones de clase desde eventos académicos | TK-TS12-01 | Configurar consumidores para `ClassSessionStarted` y `ClassSessionEnded` | Suscribir el bounded context de asistencia a los eventos de inicio y fin de clase. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **TS12** | Creación y cierre de sesiones de clase desde eventos académicos | TK-TS12-02 | Implementar idempotencia en creación de `ClassSession` | Garantizar que el procesamiento evite duplicados usando `externalSessionCode`. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS12** | Creación y cierre de sesiones de clase desde eventos académicos | TK-TS12-03 | Implementar lógica de cierre de ventana de asistencia | Manejar la actualización de estado a cerrado al recibir `ClassSessionEnded`. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS12** | Cierre automático de sesiones de clase | TK-TS12-01 | Cierre automático de sesiones | Cerrar las sesiones 15 minutos después de su fin. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **TS12** | Cierre automático de sesiones de clase | TK-TS12-02 | Registrar inasistencias | Crear registros ABSENT para quienes no marcaron. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS12** | Cierre automático de sesiones de clase | TK-TS12-03 | Publicar el cierre | Publicar `attendance.session-closed` sin repetir cierres. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
 | **TS13** | Registro de asistencia a partir de CardTapEvent | TK-TS13-01 | Implementar `CardTapEventConsumer` en Academic Attendance | Escuchar `CardTapEvent` y orquestar la conversión a `RegisterAttendanceCommand`. | 12 | 2 | Bruce Via Luna | To-Do |
 | **TS13** | Registro de asistencia a partir de CardTapEvent | TK-TS13-02 | Evaluar reglas de negocio de puntualidad (PRESENT vs LATE) | Verificar la tolerancia de tiempo de la sesión para asignar la marca correspondiente. | 12 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS13** | Registro de asistencia a partir de CardTapEvent | TK-TS13-03 | Manejo de rechazos de asistencia (`AttendanceRejected`) | Validar vigencia de tarjeta y existencia de sesión activa en el aula para emitir rechazos. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
 | **TS13** | Registro de asistencia a partir de CardTapEvent | TK-TS13-04 | Pruebas de idempotencia por `eventId` e integración | Garantizar el descarte de marcaciones duplicadas recibidas en ráfaga. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS17** | Endpoints de consulta de asistencia | TK-TS17-01 | Implementar `GET /api/v1/class-sessions/{sessionId}/attendance` | Crear endpoint para listar marcas de asistencia por sesión de clase. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS17** | Endpoints de consulta de asistencia | TK-TS17-02 | Implementar `GET /api/v1/card-holders/{cardHolderId}/attendance-history` con validación de rango | Retornar historial por titular validando que `from` sea menor o igual a `to`. | 9 | 1.5 | Bruce Via Luna | To-Do |
-| **TS22** | Control de acceso, permanencia y activación de reservas a partir de CardTapEvent | TK-TS22-01 | Desarrollar `SpaceCardTapEventConsumer` para ingresos y salidas de campus | Controlar ocupación, permanencia y publicación de `CampusEntryGranted` / `CampusExitRecorded`. | 12 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS22** | Control de acceso, permanencia y activación de reservas a partir de CardTapEvent | TK-TS22-02 | Lógica de control para zonas restringidas (`SpaceAccessDenied`) | Validar roles autorizados en áreas de acceso exclusivo del personal. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
-| **TS22** | Control de acceso, permanencia y activación de reservas a partir de CardTapEvent | TK-TS22-03 | Implementar Check-in de reservas en espacios | Cambiar estado de reserva a `CHECKED_IN` e ingresar eventos `ReservationActivated`. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS22** | Control de acceso, permanencia y activación de reservas a partir de CardTapEvent | TK-TS22-04 | Manejo de lecturas fuera de alcance, DLQ e idempotencia | Filtrar eventos de aulas o lectores sin espacio configurado y evitar reprocesamiento. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS17** | Endpoints de consulta de asistencia del docente | TK-TS17-01 | Implementar `GET /api/v1/class-sessions/{sessionId}/attendance` | Crear endpoint para listar marcas de asistencia por sesión de clase. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS17** | Endpoints de consulta de asistencia del docente | TK-TS17-02 | Historial propio del docente | Implementar `/attendance/mine` y `/meetings/mine`. | 9 | 1.5 | Bruce Via Luna | To-Do |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-01 | Consumidor de accesos y jornadas | Registrar accesos en torniquetes y abrir o cerrar jornadas. | 12 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-02 | Control de zonas restringidas | Validar permisos y roles, y publicar `space.access-denied`. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-03 | Check-in de reservas | Pasar a CHECKED_IN y publicar `space.reservation-activated`. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-04 | Reparto de lecturas e idempotencia | Dejar las aulas a asistencia y no reprocesar eventos. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
 | **TS24** | Ingesta de eventos al historial de datos | TK-TS24-01 | Diseñar modelo inmutable `DataRecord` y persistencia | Crear estructura de almacenamiento histórico centralizado para Data Management. | 10 | 1.5 | Bruce Via Luna | To-Do |
-| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-02 | Implementar consumidor multiorigen (IoT, Attendance, Space) | Consumir eventos de los 3 bounded contexts e ingerirlos como `DataRegistered`. | 10 | 1.5 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-03 | Validación de coherencia y manejo de incoherencias (`DataRegistrationError`) | Filtrar eventos con inconsistencias de context/dataType y asegurar descarte de duplicados. | 10 | 2 | Piero Alberto Velarde Luyo | To-Do |
-| **TS25** | Endpoints de consulta de registros históricos | TK-TS25-01 | Implementar `GET /api/v1/data-records` y `/{dataRecordId}` | Desarrollar controladores para lectura general de registros históricos. | 9 | 1.5 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS25** | Endpoints de consulta de registros históricos | TK-TS25-02 | Implementar filtros `/period` y `/type/{dataType}` con validaciones | Permitir filtrado por rango de fechas y validar la enumeración de `dataType`. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-02 | Consumidor multiorigen | Consumir eventos de IoT, asistencia, espacios y credenciales. | 10 | 1.5 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-03 | Validación y dead-letter queue | Enviar a la DLQ los eventos inconsistentes y descartar duplicados. | 10 | 2 | Piero Alberto Velarde Luyo | To-Do |
+| **TS25** | Endpoints de registros históricos y panel | TK-TS25-01 | Implementar `GET /api/v1/data-records` | Listar registros con cursor. | 9 | 1.5 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS25** | Endpoints de registros históricos y panel | TK-TS25-02 | Filtros y panel | Filtrar por tipo, origen, sujeto y fechas, e implementar `/dashboard`. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
 | **TS26** | Endpoints de generación de reportes | TK-TS26-01 | Implementar `POST /api/v1/reports/weekly`, `/monthly` y `/semester` | Crear endpoints de solicitud de consolidación de reportes. | 15 | 2.5 | Bruce Via Luna | To-Do |
-| **TS26** | Endpoints de generación de reportes | TK-TS26-02 | Proceso asíncrono de consolidación y publicación de eventos | Generar resúmenes en estado `GENERATING` -> `GENERATED` y publicar eventos. | 15 | 2.5 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS26** | Endpoints de generación de reportes | TK-TS26-02 | Consolidación asíncrona | Generar los resúmenes de `GENERATING` a `GENERATED`. | 15 | 2.5 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS27** | Endpoints de consulta de reportes | TK-TS27-01 | Implementar `GET /api/v1/reports` y `/{reportId}` | Crear endpoints para listar reportes ordenados y ver resumen detallado. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **TS27** | Endpoints de consulta de reportes | TK-TS27-02 | Implementar endpoints específicos `/weekly`, `/monthly`, `/semester` | Exponer vistas de lectura agrupadas por la periodicidad del reporte. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS29** | Adaptador del directorio de titulares | TK-TS29-01 | Definir puerto `CardHolderDirectoryPort` y modelo snapshot | Crear interfaz y DTOs de lectura del directorio de titulares. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS29** | Adaptador del directorio de titulares | TK-TS29-02 | Implementar adaptador sobre la tabla `card_holders` | Consultar estado, rol y vigencia de la credencial retornando política `CARD_INACTIVE`. | 9 | 1.5 | Bruce Via Luna | To-Do |
+| **TS27** | Endpoints de consulta de reportes | TK-TS27-02 | Detalle por día | Devolver las cifras diarias de cada reporte. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS29** | Puerto del directorio de titulares | TK-TS29-01 | Definir puerto `CardHolderDirectoryPort` y modelo snapshot | Crear interfaz y DTOs de lectura del directorio de titulares. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS29** | Puerto del directorio de titulares | TK-TS29-02 | Implementar adaptador sobre la tabla `card_holders` | Consultar estado, rol y vigencia de la credencial retornando política `CARD_INACTIVE`. | 9 | 1.5 | Bruce Via Luna | To-Do |
 
 #### 7.2.1.3. Development Evidence for Sprint Review
 
