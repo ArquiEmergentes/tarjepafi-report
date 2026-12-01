@@ -5191,11 +5191,96 @@ Durante este Sprint el equipo desarrolló el Backend API en Spring Boot con un m
 
 #### 7.2.2.4. Testing Suite Evidence for Sprint Review
 
+En esta sección se presenta la evidencia de las pruebas automatizadas del backend de TarjePAFI para el Sprint 2, organizadas en pruebas unitarias (dominio, aplicación e infraestructura) y pruebas de integración end-to-end (API REST con `MockMvc` y `springSecurity()`, RabbitMQ, PostgreSQL mediante Testcontainers, correo con Mailpit, documentación OpenAPI y carga/rendimiento). Las suites cubren reglas de negocio, control de acceso por roles, idempotencia, dead-letter queues y trazabilidad frente a historias técnicas y de usuario como TS02–TS04, TS05–TS09, TS11, TS18, TS20–TS23, TS24, TS28–TS29, TS34, US10–US11, US13–US15, US19, US28 y QAS01–QAS02 / QAS09.
 
+**1. Pruebas Unitarias (Domain, Application e Infrastructure)**
+
+* **IAM (`EmailAddressTest.java`, `SignInThrottleTest.java`)**
+  * `EmailAddressTest` (`com.pafisolutions.tarjepafi.iam.domain.model`): valida la normalización de correos institucionales `@upc.edu.pe` (minúsculas y recorte de espacios), el rechazo de entradas inválidas o dominios externos/subdominios falsos (`Optional.empty()`) y la excepción `IllegalArgumentException` en el constructor ante dominios no permitidos.
+  * `SignInThrottleTest` (`com.pafisolutions.tarjepafi.iam.application` — **QAS09**): verifica el bloqueo temporal por fallos repetidos de inicio de sesión usando un reloj controlable (`MovableClock`), límites por correo y por dirección IP/cliente, insensibilidad a mayúsculas/espacios, expiración del bloqueo, ventana de olvido de fallos y limpieza del contador tras un inicio exitoso.
+
+* **Academic Attendance (`AttendanceDomainTest.java`)**
+  * `AttendanceDomainTest` (`com.pafisolutions.tarjepafi.academicattendance.domain.model`): valida ventanas temporales de clase (`isInProgress`, `isWithinTeacherWindow`, `shouldAutoClose`, `punctualUntil`), resolución de puntualidad (`PRESENT` vs. `LATE`), confirmación de marcas `PENDING` conservando su hora original, cálculo de duración al hacer `checkOut` y edición docente con recorte de motivo a 255 caracteres.
+
+* **Credentials (`CredentialsDomainTest.java`)**
+  * `CredentialsDomainTest` (`com.pafisolutions.tarjepafi.credentials.domain.model` — **US14, US15**): comprueba transiciones de estado de credenciales (`ACTIVE`, `BLOCKED`, `LOST`, `DEACTIVATED`, `REACTIVATE`), precedencia de excepciones (`ALLOW`/`DENY`) sobre roles del espacio en `AccessResolution` y planificación de baja tras el vencimiento de matrícula (`EnrollmentVerificationPlan`) para estudiantes con matrícula pendiente.
+
+* **IoT Monitoring (`IotDomainTest.java`, `DeviceContactsTest.java`, `DisplayMessagesTest.java`, `DevicePayloadAdapterTest.java`)**
+  * `IotDomainTest` (`com.pafisolutions.tarjepafi.iotmonitoring.domain.model`): valida formato de identificador `RDR-X-NNN`, estados operativos (`canProcessTaps`, transiciones de `ReaderAction`), pérdida de conexión tras superar 3 heartbeats, recuperación por heartbeat, degradación/restauración por señal (`applySignal`), validación de configuraciones, normalización y validación de UIDs (4 a 7 bytes), resolución única de `CardTapEvent` y resolución idempotente de `Incident`.
+  * `DeviceContactsTest` (`com.pafisolutions.tarjepafi.iotmonitoring.application`): verifica la detección de silencio de dispositivos según la tolerancia configurada y un `Clock` inyectado.
+  * `DisplayMessagesTest` (`com.pafisolutions.tarjepafi.iotmonitoring.application`): comprueba el renderizado parametrizado de claves de mensaje, el retorno de clave ante códigos desconocidos y la división/normalización sin acentos en líneas para display.
+  * `DevicePayloadAdapterTest` (`com.pafisolutions.tarjepafi.iotmonitoring.infrastructure.messaging`): valida el contrato v1 de mensajes entrantes (`CardTapped` en vivo y buffered, origen `SIMULATOR`, `TelemetryCaptured`, `Heartbeat`, `ReaderError`) y el rechazo con `MalformedDevicePayloadException` ante JSON corrupto, versión distinta, UID inválido, tópico/tipo inesperado o telemetría fuera de rango.
+
+* **Space & Facility (`ReservationTest.java`, `ReservationNotificationListenerTest.java`)**
+  * `ReservationTest` (`com.pafisolutions.tarjepafi.spacefacility.domain.model` — **US28**): verifica la ventana inicial de 10 minutos para check-in, estados (`CONFIRMED`, `CHECKED_IN`, `FORFEITED`, `COMPLETED`, `CANCELLED`), solapamiento de franjas horarias (`overlaps`) y cobertura de instantes (`coversInstant`).
+  * `ReservationNotificationListenerTest` (`com.pafisolutions.tarjepafi.spacefacility.application` — **TS23**): asegura que el envío de avisos por reserva vencida (`ReservationForfeited`) delega al servicio de correo y absorbe fallos del servidor SMTP sin interrumpir la liberación de la reserva.
+
+* **Data Management & Shared Clock (`DataFactsTest.java`, `ReportCalculatorTest.java`, `SimulatedCampusClockTest.java`)**
+  * `DataFactsTest` (`com.pafisolutions.tarjepafi.datamanagement.application`): verifica qué eventos de integración se transforman en hechos (`CARD_READING`, `ATTENDANCE`, `ACCESS`, `WORK_SHIFT`, `CREDENTIAL_CHANGE`, `DEVICE_TELEMETRY`), cuáles se ignoran y el lanzamiento de `DataRegistrationException` ante fechas inválidas.
+  * `ReportCalculatorTest` (`com.pafisolutions.tarjepafi.datamanagement.domain.model`): valida el cálculo de métricas (`attendanceRate` considerando el último hecho resuelto y excluyendo docentes, `accessGranted`/`accessDenied`, `peakHour` con desempate por hora más temprana, `readersWithIncidents` únicos, desglose diario y validaciones de `DataRecord`).
+  * `SimulatedCampusClockTest` (`com.pafisolutions.tarjepafi.shared.infrastructure.clock` — **TS34**): comprueba el comportamiento del reloj simulado con avance pausado o activo (`ticking`), `moveTo`, lecturas en vivo vs buffered offline, protección contra reloj adelantado de dispositivo y conversión a `America/Lima` en `SystemCampusClock`.
+
+**2. Pruebas de Integración, API, Mensajería, OpenAPI y Rendimiento**
+
+* **Arranque y Backbone de Mensajería (`TarjepafiApplicationTests.java`, `MessagingBackboneTests.java`)**
+  * `TarjepafiApplicationTests`: levanta el contexto completo de Spring Boot contra PostgreSQL 17 y RabbitMQ 4 vía Testcontainers para validar configuración, migraciones Flyway, mapeos JPA y disponibilidad de `CampusClock`.
+  * `MessagingBackboneTests`: comprueba que los exchanges `tarjepafi.devices`, `tarjepafi.events` y `tarjepafi.dlx` estén declarados al iniciar y que los `IntegrationEvent` publicados lleguen a `tarjepafi.events` con su sobre JSON (`type`, `eventId`, `occurredAt`, `data`).
+
+* **Autenticación, Matriz de Roles y Documentación (`AuthApiTests.java`, `RoleMatrixApiTests.java`, `OpenApiDocumentationTests.java`)**
+  * `AuthApiTests` (**TS02–TS04**): verifica inicio de sesión, ocultamiento de campos de contraseña, normalización de correo, códigos de error (`INVALID_EMAIL`, `INVALID_CREDENTIALS`, `ACCOUNT_DISABLED`, `TOO_MANY_ATTEMPTS`, `VALIDATION_FAILED`), validación de JWT en `/api/v1/auth/me` y control de rol en `PUT /api/v1/simulation/clock` (`TEACHER` -> `403`, `ADMIN` -> `200`).
+  * `RoleMatrixApiTests` (**QAS09**): inspecciona las rutas `/api/v1/**` registradas y valida de forma sistemática respuestas `200`, `401` o `403` para llamadas anónimas y para los roles `ADMIN`, `TEACHER`, `STAFF` y `STUDENT`, además de rutas públicas (`/actuator/health`, `/v3/api-docs`).
+  * `OpenApiDocumentationTests`: audita `/v3/api-docs` para asegurar que cada campo de los esquemas OpenAPI incluya `example` del tipo correspondiente y que la documentación describa errores como `TOO_MANY_ATTEMPTS` y el esquema `Problem`.
+
+* **Flujos de Negocio End-to-End (`TapResolutionApiTests.java`, `CredentialsApiTests.java`, `IotApiTests.java`, `ReservationApiTests.java`, `DataManagementApiTests.java`)**
+  * `TapResolutionApiTests` (**TS18, TS28, US19** y escenarios de asistencia, accesos, reuniones y torniquetes): recorre el pipeline completo mediante simulated taps, confirmaciones pendientes, justificaciones, cierre automático de sesiones, excepciones `ALLOW`/`DENY`, mantenimiento, ocupación y turnos laborales.
+  * `CredentialsApiTests` (**US10, US11, US13–US15, TS29**): prueba filtros, bloqueo, reporte de pérdida, baja, reactivación, vinculación de titular, excepciones de permiso por espacio, consulta de credencial propia, previsualización/ejecución de verificación de matrícula y el puerto `CardHolderDirectoryPort`.
+  * `IotApiTests` (**TS05–TS09, TS11** y pipeline de dispositivos): verifica publicación de lecturas, telemetría, heartbeats y errores en RabbitMQ, idempotencia de eventos duplicados, envío de payloads malformados a `iot.device-events.queue.dlq`, gestión de lectores, incidentes y paginación por cursor.
+  * `ReservationApiTests` (**TS20–TS23, TS-CON07**): valida creación y cancelación de reservas de cubículos, conflictos por solapamiento, validaciones de espacio/rol/credencial, check-in mediante lectura NFC dentro de la ventana de 10 minutos, liberación automática tras expirar la ventana y envío de correo verificado con **Mailpit**.
+  * `DataManagementApiTests` (**TS24** y reportes/dashboard): comprueba generación asíncrona de reportes semanales y diarios (`202` -> `GENERATED`), consistencia con datos semilla, dashboard, filtros/cursor en `/api/v1/data-records`, restricción al rol `ADMIN`, ingesta idempotente desde RabbitMQ y envío de mensajes inválidos a `data.events.queue.dlq`.
+
+* **Pruebas de Carga (`TapLoadTests.java`)**
+  * `TapLoadTests` (**QAS01, QAS02**): prueba optativa (`-Dtest=TapLoadTests -Dtarjepafi.load=true`) que mide latencia hasta la respuesta en el tópico `display`, rendimiento sostenido (300 lecturas/min frente a un mínimo de 200/min), estabilidad entre tercios de la prueba y ráfaga de 200 lecturas sin pérdida, generando `target/load-test-results.md`.
+
+**3. Escenarios de Aceptación (Gherkin / BDD)**
+
+```gherkin
+# language: es
+Característica: Capacidades del Backend y Controles de Acceso del Sprint 2 (TarjePAFI)
+
+  Escenario: El inicio de sesión bloquea la cuenta tras intentos fallidos repetidos
+    Dado que existe una cuenta de usuario activa "trabajador@upc.edu.pe"
+    Cuando se envían 5 solicitudes de inicio de sesión con contraseñas inválidas
+    Entonces el estado de respuesta para los intentos posteriores es 429 con código "TOO_MANY_ATTEMPTS"
+
+  Escenario: Una reserva sin check-in se libera tras diez minutos y notifica al titular
+    Dado que existe una reserva confirmada con inicio a las "2026-10-07T12:00:00" sin check-in
+    Cuando el reloj simulado del campus avanza hasta "2026-10-07T12:10:01"
+    Entonces el estado de la reserva pasa a "FORFEITED"
+    Y se envía un correo electrónico de notificación al titular de la tarjeta
+
+  Escenario: Un evento de integración duplicado se ignora y un payload inválido va a la DLQ
+    Dado que un evento de integración válido ya fue ingerido en Data Management
+    Cuando el mismo evento se publica nuevamente en "tarjepafi.events"
+    Entonces no se crea un registro de datos duplicado
+    Y un evento malformado sin sujeto se enruta hacia "data.events.queue.dlq"
+```
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| ArquiEmergentes/tarjepafi-backend | develop | `e7fa2df` | `test(iam,shared): agregar pruebas unitarias para EmailAddress, SignInThrottle y CampusClock` | Cubre el análisis de correos institucionales, las reglas de bloqueo por límite de intentos y el comportamiento del reloj simulado frente al del sistema. | 24/11/2026 |
+| ArquiEmergentes/tarjepafi-backend | develop | `7cf3298` | `test(attendance,credentials,space): agregar pruebas unitarias de dominio y aplicación` | Valida las ventanas de asistencia, las transiciones y excepciones de credenciales, el ciclo de vida de reservas y el respaldo ante fallos de correo. | 23/11/2026 |
+| ArquiEmergentes/tarjepafi-backend | develop | `1b8014d` | `test(iot,datamanagement): agregar pruebas unitarias de adaptador, mapeo de hechos y cálculo de reportes` | Prueba el análisis y errores de payloads v1 de dispositivos, la extracción de hechos desde eventos de integración y las métricas resumidas de reportes. | 24/11/2026 |
+| ArquiEmergentes/tarjepafi-backend | develop | `a5e66b2` | `test(api,messaging,qa): agregar pruebas de integración con Testcontainers, matriz de roles, OpenAPI y carga` | Verifica flujos de extremo a extremo, RabbitMQ/DLQ, notificaciones con Mailpit, matriz de roles, ejemplos en OpenAPI y criterios QAS01-QAS02. | 23/11/2026 |
 
 #### 7.2.2.5. Execution Evidence for Sprint Review
 
+Al cierre del Sprint 2, se completó la implementación de los servicios backend de TarjePAFI y su validación integral mediante pruebas unitarias y de integración, verificando la estabilidad y consistencia de las reglas del sistema. Asimismo, se realizó la ejecución y conexión del backend desplegado en la nube con la aplicación frontend, comprobando la comunicación en tiempo real y el funcionamiento de los flujos principales durante la revisión del Sprint.
 
+A continuación se aprecia el backend funcional ya desplegado junto con sus endpoints correspondientes:
+
+<img src="assets/images/evidencesprint2/4r.png" alt="Backend desplegado" width="850">
+
+<img src="assets/images/evidencesprint2/ex1.png" alt="Backend desplegado" width="850">
 
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review
 
