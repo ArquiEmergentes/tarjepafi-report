@@ -5274,7 +5274,13 @@ Característica: Capacidades del Backend y Controles de Acceso del Sprint 2 (Tar
 
 #### 7.2.2.5. Execution Evidence for Sprint Review
 
+Al cierre del Sprint 2, se completó la implementación de los servicios backend de TarjePAFI y su validación integral mediante pruebas unitarias y de integración, verificando la estabilidad y consistencia de las reglas del sistema. Asimismo, se realizó la ejecución y conexión del backend desplegado en la nube con la aplicación frontend, comprobando la comunicación en tiempo real y el funcionamiento de los flujos principales durante la revisión del Sprint.
 
+A continuación se aprecia el backend funcional ya desplegado junto con sus endpoints correspondientes:
+
+<img src="assets/images/evidencesprint2/4r.png" alt="Backend desplegado" width="850">
+
+<img src="assets/images/evidencesprint2/ex1.png" alt="Backend desplegado" width="850">
 
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review
 
