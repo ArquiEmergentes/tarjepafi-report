@@ -305,6 +305,15 @@ Repositorio del reporte: 'https://github.com/ArquiEmergentes/tarjepafi-report'
       - [7.2.1.6. Services Documentation Evidence for Sprint Review](#7216-services-documentation-evidence-for-sprint-review)
       - [7.2.1.7. Software Deployment Evidence for Sprint Review](#7217-software-deployment-evidence-for-sprint-review)
       - [7.2.1.8. Team Collaboration Insights during Sprint](#7218-team-collaboration-insights-during-sprint)
+    - [7.2.2. Sprint 2](#722-sprint-2)
+      - [7.2.2.1. Sprint Planning 2](#7221-sprint-planning-2)
+      - [7.2.2.2. Sprint Backlog 2](#7222-sprint-backlog-2)
+      - [7.2.2.3. Development Evidence for Sprint Review](#7223-development-evidence-for-sprint-review)
+      - [7.2.2.4. Testing Suite Evidence for Sprint Review](#7224-testing-suite-evidence-for-sprint-review)
+      - [7.2.2.5. Execution Evidence for Sprint Review](#7225-execution-evidence-for-sprint-review)
+      - [7.2.2.6. Services Documentation Evidence for Sprint Review](#7226-services-documentation-evidence-for-sprint-review)
+      - [7.2.2.7. Software Deployment Evidence for Sprint Review](#7227-software-deployment-evidence-for-sprint-review)
+      - [7.2.2.8. Team Collaboration Insights during Sprint](#7228-team-collaboration-insights-during-sprint)
   - [7.3. Validation Interviews](#73-validation-interviews)
     - [7.3.1. Diseño de Entrevistas](#731-diseño-de-entrevistas)
     - [7.3.2. Registro de Entrevistas](#732-registro-de-entrevistas)
@@ -4124,14 +4133,14 @@ Este sprint combinó tareas de diseño visual, estructura HTML, desarrollo en Ja
 | **US09** | Sección de Preguntas Frecuentes (FAQ) | TK-US09-02 | Poblar contenido e integrar búsqueda | Cargar las preguntas frecuentes sobre TarjePAFI y añadir opción de filtrado/búsqueda rápida. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
 | **US10** | Baja de Tarjeta para Estudiantes Retirados | TK-US10-01 | Implementar lógica de desactivación/baja de tarjeta | Cambiar el estado de la credencial a "Desactivada" en el directorio de titulares. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
 | **US10** | Baja de Tarjeta para Estudiantes Retirados | TK-US10-02 | Probar rechazo de acceso para tarjetas dadas de baja | Verificar que cualquier intento de uso de una tarjeta desactivada sea denegado. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **US11** | Vinculación a Base de Datos | TK-US11-01 | Diseñar tabla y modelo de sincronización `card_holders` | Modelar la vinculación entre los UIDs de las tarjetas y el Padrón de Estudiantes. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **US11** | Vinculación a Base de Datos | TK-US11-02 | Manejo de excepciones y errores de "Estudiante no encontrado" | Emitir mensajes de error adecuados cuando una tarjeta no se encuentre en la BD. | 9 | 1.5 | Bruce Via Luna | To-Do |
+| **US11** | Vinculación a Base de Datos | TK-US11-01 | Diseñar tabla y modelo de sincronización `card_holders` | Modelar la vinculación entre los UIDs de las tarjetas y el Padrón de Estudiantes. | 9 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US11** | Vinculación a Base de Datos | TK-US11-02 | Manejo de excepciones y errores de "Estudiante no encontrado" | Emitir mensajes de error adecuados cuando una tarjeta no se encuentre en la BD. | 9 | 1 | Bruce Via Luna | To-Do |
 | **US13** | Reactivación de Tarjetas | TK-US13-01 | Desarrollar función de reactivación de credenciales | Cambiar el estado de la tarjeta de "Desactivada" a "Activa" tras la reincorporación. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
 | **US13** | Reactivación de Tarjetas | TK-US13-02 | Validar restitución inmediata de accesos | Confirmar que el estudiante reactivado pueda usar nuevamente todos los servicios autorizados. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **US14** | Personalización de Permisos de Acceso | TK-US14-01 | Interfaz de asignación de permisos por rol y tarjeta | Diseñar la vista administrativa para asignar roles y permisos a credenciales. | 9 | 1.5 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **US14** | Personalización de Permisos de Acceso | TK-US14-02 | Integración del guardado de permisos y validación de accesos | Aplicar inmediatamente las modificaciones de permisos en las puertas/lectores. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **US15** | Desactivación de Tarjetas por Matrícula Incompleta | TK-US15-01 | Crear proceso batch/event-driven de verificación de matrícula | Evaluar la fecha límite de matrícula frente al estado del estudiante. | 15 | 2.5 | Bruce Via Luna | To-Do |
-| **US15** | Desactivación de Tarjetas por Matrícula Incompleta | TK-US15-02 | Desactivar automáticamente tarjetas sin matrícula completa | Cambiar el estado de las credenciales a inactivo si no registraron matrícula a tiempo. | 15 | 2.5 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US14** | Personalización de Permisos de Acceso | TK-US14-01 | Interfaz de asignación de permisos por rol y tarjeta | Diseñar la vista administrativa para asignar roles y permisos a credenciales. | 9 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US14** | Personalización de Permisos de Acceso | TK-US14-02 | Integración del guardado de permisos y validación de accesos | Aplicar inmediatamente las modificaciones de permisos en las puertas/lectores. | 9 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US15** | Desactivación de Tarjetas por Matrícula Incompleta | TK-US15-01 | Crear proceso batch/event-driven de verificación de matrícula | Evaluar la fecha límite de matrícula frente al estado del estudiante. | 15 | 3 | Bruce Via Luna | To-Do |
+| **US15** | Desactivación de Tarjetas por Matrícula Incompleta | TK-US15-02 | Desactivar automáticamente tarjetas sin matrícula completa | Cambiar el estado de las credenciales a inactivo si no registraron matrícula a tiempo. | 15 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
 | **US16** | Registro de Asistencia Docente | TK-US16-01 | Desarrollar lógica de sesión docente al pasar tarjeta | Reconocer el tap del docente como disparador/consolidador de asistencia del aula. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
 | **US16** | Registro de Asistencia Docente | TK-US16-02 | Consolidar marcaciones previas de estudiantes | Asociar automáticamente los registros de los alumnos en cola a la sesión iniciada por el profesor. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
 | **US16** | Registro de Asistencia Docente | TK-US16-03 | Manejo de sesión sin estudiantes registrados | Generar notificación/informe cuando la sesión del docente no contenga marcaciones de alumnos. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
@@ -4145,52 +4154,50 @@ Este sprint combinó tareas de diseño visual, estructura HTML, desarrollo en Ja
 | **TS01** | Aprovisionamiento de cuentas administrativas | TK-TS01-02 | Cifrado BCrypt y prevención de duplicados | Aplicar BCrypt para contraseñas iniciales y verificar no re-crear cuentas existentes. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
 | **TS02** | Endpoint de inicio de sesión | TK-TS02-01 | Implementar DTOs y endpoint `POST /api/v1/auth/sign-in` | Crear la estructura de petición/respuesta y controller de autenticación. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
 | **TS02** | Endpoint de inicio de sesión | TK-TS02-02 | Generar Token JWT (`TokenResource`) y manejo de credenciales inválidas | Integrar generador de JWT y responder 401 Unauthorized / 400 Bad Request según corresponda. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS03** | Filtro de autenticación y autorización JWT | TK-TS03-01 | Implementar `JwtAuthenticationFilter` en la cadena de seguridad | Interceptación de solicitudes HTTP y extracción/validación de la cabecera `Authorization: Bearer`. | 9 | 1.5 | Bruce Via Luna | To-Do |
-| **TS03** | Filtro de autenticación y autorización JWT | TK-TS03-02 | Configurar autorización basada en roles (401 vs 403) | Proteger endpoints administrativos garantizando respuestas HTTP 401 y 403 según el rol. | 9 | 1.5 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS04** | Endpoint de perfil autenticado | TK-TS04-01 | Implementar `GET /api/v1/auth/me` con retorno de `UserResource` | Retornar los datos del usuario autenticado excluyendo el hash de la contraseña. | 3 | 0.5 | Piero Alberto Velarde Luyo | To-Do |
-| **TS04** | Endpoint de perfil autenticado | TK-TS04-02 | Validar estado de cuenta (401) | Rechazar el token de una cuenta suspendida o inactiva. | 3 | 0.5 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS03** | Filtro de autenticación y autorización JWT | TK-TS03-01 | Implementar `JwtAuthenticationFilter` en la cadena de seguridad | Interceptación de solicitudes HTTP y extracción/validación de la cabecera `Authorization: Bearer`. | 9 | 1 | Bruce Via Luna | To-Do |
+| **TS03** | Filtro de autenticación y autorización JWT | TK-TS03-02 | Configurar autorización basada en roles (401 vs 403) | Proteger endpoints administrativos garantizando respuestas HTTP 401 y 403 según el rol. | 9 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS04** | Endpoint de perfil autenticado | TK-TS04-01 | Implementar `GET /api/v1/auth/me` con retorno de `UserResource` | Retornar los datos del usuario autenticado excluyendo el hash de la contraseña. | 3 | 1 | Piero Alberto Velarde Luyo | To-Do |
 | **TS05** | Endpoint de registro de lectores IoT | TK-TS05-01 | Definir DTOs, contrato OpenAPI y validar payload | Crear las clases de Request/Response y reglas de validación para `POST /api/v1/iot/readers`. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
 | **TS05** | Endpoint de registro de lectores IoT | TK-TS05-02 | Implementar lógica de dominio de Readers y manejo de duplicados | Escribir servicios de validación de `readerId` existente y control de excepciones. | 12 | 2 | Bruce Via Luna | To-Do |
-| **TS05** | Endpoint de registro de lectores IoT | TK-TS05-03 | Publicar el cambio de estado y persistir | Guardar el lector y publicar `iot.reader-status-changed`. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS05** | Endpoint de registro de lectores IoT | TK-TS05-03 | Publicación de evento `ReaderRegistered` y persistencia DB | Mapear entidades JPA/DB y publicar evento de integración tras el guardado exitoso. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS05** | Endpoint de registro de lectores IoT | TK-TS05-04 | Pruebas unitarias e integración en `POST /api/v1/iot/readers` | Cobertura de tests para casos 201 Created, 409 Conflict y 400 Bad Request. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **TS06** | Endpoint de consulta de lector IoT | TK-TS06-01 | Implementar DTO `ReaderResource` y mapeo de datos de lector | Crear la estructura de respuesta con estado, ubicación y `lastSeenAt`. | 3 | 0.5 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS06** | Endpoint de consulta de lector IoT | TK-TS06-02 | Implementar `GET /api/v1/iot/readers/{readerId}` y manejar 404 Not Found | Desarrollar el controlador para buscar lectores y retornar 404 si no existen. | 3 | 0.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS07** | Endpoint de configuración de lector IoT | TK-TS07-01 | Implementar `PUT /api/v1/iot/readers/{readerId}/configuration` | Reemplazar la configuración del lector. | 9 | 1.5 | Bruce Via Luna | To-Do |
-| **TS07** | Endpoint de configuración de lector IoT | TK-TS07-02 | Validar reglas de configuración | Responder 400 con las reglas incumplidas y conservar la anterior. | 9 | 1.5 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS08** | Endpoints de activación y desactivación de lectores | TK-TS08-01 | Implementar `/activate` | Pasar a ACTIVE y publicar `iot.reader-status-changed`. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **TS08** | Endpoints de activación y desactivación de lectores | TK-TS08-02 | Implementar `/deactivate` | Pasar a INACTIVE, publicar el cambio y rechazar sus lecturas. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS09** | Telemetría y mantenimiento de lectores | TK-TS09-01 | Implementar `GET /api/v1/iot/readers/{readerId}/telemetry` | Retornar lista de telemetría ordenada cronológicamente por `capturedAt`. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS09** | Telemetría y mantenimiento de lectores | TK-TS09-02 | Detalle y mantenimiento del lector | Exponer estado y última comunicación, e inicio y fin de mantenimiento. | 9 | 1.5 | Bruce Via Luna | To-Do |
+| **TS06** | Endpoint de consulta de lector IoT | TK-TS06-02 | Implementar `GET /api/v1/iot/readers/{readerId}` y manejar 404 Not Found | Desarrollar el controlador para buscar lectores y retornar 404 si no existen. | 3 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS07** | Endpoint de configuración de lector IoT | TK-TS07-01 | Implementar `PATCH /api/v1/iot/readers/{readerId}/configuration` | Crear endpoint para actualizar parámetros del `ConfigurationProfile`. | 9 | 2 | Bruce Via Luna | To-Do |
+| **TS07** | Endpoint de configuración de lector IoT | TK-TS07-02 | Validar reglas del dominio y emitir `DeviceConfigured` | Mantener configuración previa en caso de 400 Bad Request y publicar evento si es válido. | 9 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS08** | Endpoints de activación y desactivación de lectores | TK-TS08-01 | Implementar `POST /api/v1/iot/readers/{readerId}/activate` y evento `DeviceActivated` | Cambiar estado a activo y notificar evento de activación. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **TS08** | Endpoints de activación y desactivación de lectores | TK-TS08-02 | Implementar `POST /api/v1/iot/readers/{readerId}/deactivate` y omitir `CardTapEvent` | Pasar a inactivo, publicar `DeviceDeactivated` y filtrar sus lecturas posteriores. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS09** | Endpoints de telemetría y salud de lectores | TK-TS09-01 | Implementar `GET /api/v1/iot/readers/{readerId}/telemetry` | Retornar lista de telemetría ordenada cronológicamente por `capturedAt`. | 9 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS09** | Endpoints de telemetría y salud de lectores | TK-TS09-02 | Implementar `GET /api/v1/iot/readers/{readerId}/health` | Retornar estado de salud actual del lector y marca de última comunicación. | 9 | 1 | Bruce Via Luna | To-Do |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | TK-TS10-01 | Configurar colas, exchanges y binding de RabbitMQ | Definir arquitectura de mensajería para eventos de lecturas NFC. | 12 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | TK-TS10-02 | Implementar `DevicePayloadAdapter` | Traducir los payloads heterogéneos del hardware a la estructura estándar de dominio. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | TK-TS10-03 | Desarrollar `DeviceEventConsumer` | Escuchar mensajes de RabbitMQ, validar estado del lector y emitir `CardTapEvent`. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | TK-TS10-04 | Manejo de lecturas no autorizadas y Dead-Letter Queue | Descartar lecturas de lectores no registrados y enrutar payloads malformados a la DLQ. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS11** | Procesamiento de heartbeats y detección de lectores desconectados | TK-TS11-01 | Implementar actualización de `lastSeenAt` con heartbeats | Procesar mensajes periódicos para actualizar la salud del lector. | 15 | 2.5 | Bruce Via Luna | To-Do |
-| **TS11** | Procesamiento de heartbeats y detección de lectores desconectados | TK-TS11-02 | Job de detección de desconexión y emisión de `DeviceOfflineDetected` | Evaluar lectores que superen el umbral sin comunicación, marcarlos como offline y registrar incidencia. | 15 | 2.5 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS12** | Cierre automático de sesiones de clase | TK-TS12-01 | Cierre automático de sesiones | Cerrar las sesiones 15 minutos después de su fin. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **TS12** | Cierre automático de sesiones de clase | TK-TS12-02 | Registrar inasistencias | Crear registros ABSENT para quienes no marcaron. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS12** | Cierre automático de sesiones de clase | TK-TS12-03 | Publicar el cierre | Publicar `attendance.session-closed` sin repetir cierres. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS11** | Procesamiento de heartbeats y detección de lectores desconectados | TK-TS11-01 | Implementar actualización de `lastSeenAt` con heartbeats | Procesar mensajes periódicos para actualizar la salud del lector. | 15 | 3 | Bruce Via Luna | To-Do |
+| **TS11** | Procesamiento de heartbeats y detección de lectores desconectados | TK-TS11-02 | Job de detección de desconexión y emisión de `DeviceOfflineDetected` | Evaluar lectores que superen el umbral sin comunicación, marcarlos como offline y registrar incidencia. | 15 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS12** | Cierre automático de sesiones de clase | TK-TS12-01 | Configurar consumidores para `ClassSessionStarted` y `ClassSessionEnded` | Suscribir el bounded context de asistencia a los eventos de inicio y fin de clase. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **TS12** | Cierre automático de sesiones de clase | TK-TS12-02 | Implementar idempotencia en creación de `ClassSession` | Garantizar que el procesamiento evite duplicados usando `externalSessionCode`. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS12** | Cierre automático de sesiones de clase | TK-TS12-03 | Implementar lógica de cierre de ventana de asistencia | Manejar la actualización de estado a cerrado al recibir `ClassSessionEnded`. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
 | **TS13** | Registro de asistencia a partir de CardTapEvent | TK-TS13-01 | Implementar `CardTapEventConsumer` en Academic Attendance | Escuchar `CardTapEvent` y orquestar la conversión a `RegisterAttendanceCommand`. | 12 | 2 | Bruce Via Luna | To-Do |
 | **TS13** | Registro de asistencia a partir de CardTapEvent | TK-TS13-02 | Evaluar reglas de negocio de puntualidad (PRESENT vs LATE) | Verificar la tolerancia de tiempo de la sesión para asignar la marca correspondiente. | 12 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS13** | Registro de asistencia a partir de CardTapEvent | TK-TS13-03 | Manejo de rechazos de asistencia (`AttendanceRejected`) | Validar vigencia de tarjeta y existencia de sesión activa en el aula para emitir rechazos. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
 | **TS13** | Registro de asistencia a partir de CardTapEvent | TK-TS13-04 | Pruebas de idempotencia por `eventId` e integración | Garantizar el descarte de marcaciones duplicadas recibidas en ráfaga. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS17** | Endpoints de consulta de asistencia del docente | TK-TS17-01 | Implementar `GET /api/v1/class-sessions/{sessionId}/attendance` | Crear endpoint para listar marcas de asistencia por sesión de clase. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS17** | Endpoints de consulta de asistencia del docente | TK-TS17-02 | Historial propio del docente | Implementar `/attendance/mine` y `/meetings/mine`. | 9 | 1.5 | Bruce Via Luna | To-Do |
-| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-01 | Consumidor de accesos y jornadas | Registrar accesos en torniquetes y abrir o cerrar jornadas. | 12 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-02 | Control de zonas restringidas | Validar permisos y roles, y publicar `space.access-denied`. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
-| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-03 | Check-in de reservas | Pasar a CHECKED_IN y publicar `space.reservation-activated`. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-04 | Reparto de lecturas e idempotencia | Dejar las aulas a asistencia y no reprocesar eventos. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-01 | Diseñar modelo inmutable `DataRecord` y persistencia | Crear estructura de almacenamiento histórico centralizado para Data Management. | 10 | 1.5 | Bruce Via Luna | To-Do |
-| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-02 | Consumidor multiorigen | Consumir eventos de IoT, asistencia, espacios y credenciales. | 10 | 1.5 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-03 | Validación y dead-letter queue | Enviar a la DLQ los eventos inconsistentes y descartar duplicados. | 10 | 2 | Piero Alberto Velarde Luyo | To-Do |
-| **TS25** | Endpoints de registros históricos y panel | TK-TS25-01 | Implementar `GET /api/v1/data-records` | Listar registros con cursor. | 9 | 1.5 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS25** | Endpoints de registros históricos y panel | TK-TS25-02 | Filtros y panel | Filtrar por tipo, origen, sujeto y fechas, e implementar `/dashboard`. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS26** | Endpoints de generación de reportes | TK-TS26-01 | Implementar `POST /api/v1/reports/weekly`, `/monthly` y `/semester` | Crear endpoints de solicitud de consolidación de reportes. | 15 | 2.5 | Bruce Via Luna | To-Do |
-| **TS26** | Endpoints de generación de reportes | TK-TS26-02 | Consolidación asíncrona | Generar los resúmenes de `GENERATING` a `GENERATED`. | 15 | 2.5 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS17** | Endpoints de consulta de asistencia del docente | TK-TS17-01 | Implementar `GET /api/v1/class-sessions/{sessionId}/attendance` | Crear endpoint para listar marcas de asistencia por sesión de clase. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS17** | Endpoints de consulta de asistencia del docente | TK-TS17-02 | Implementar `GET /api/v1/card-holders/{cardHolderId}/attendance-history` con validación de rango | Retornar historial por titular validando que `from` sea menor o igual a `to`. | 9 | 2 | Bruce Via Luna | To-Do |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-01 | Desarrollar `SpaceCardTapEventConsumer` para ingresos y salidas de campus | Controlar ocupación, permanencia y publicación de `CampusEntryGranted` / `CampusExitRecorded`. | 12 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-02 | Lógica de control para zonas restringidas (`SpaceAccessDenied`) | Validar roles autorizados en áreas de acceso exclusivo del personal. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-03 | Implementar Check-in de reservas en espacios | Cambiar estado de reserva a `CHECKED_IN` e ingresar eventos `ReservationActivated`. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-04 | Manejo de lecturas fuera de alcance, DLQ e idempotencia | Filtrar eventos de aulas o lectores sin espacio configurado y evitar reprocesamiento. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-01 | Diseñar modelo inmutable `DataRecord` y persistencia | Crear estructura de almacenamiento histórico centralizado para Data Management. | 10 | 1 | Bruce Via Luna | To-Do |
+| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-02 | Implementar consumidor multiorigen (IoT, Attendance, Space) | Consumir eventos de los 3 bounded contexts e ingerirlos como `DataRegistered`. | 10 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-03 | Validación de coherencia y manejo de incoherencias (`DataRegistrationError`) | Filtrar eventos con inconsistencias de context/dataType y asegurar descarte de duplicados. | 10 | 2 | Piero Alberto Velarde Luyo | To-Do |
+| **TS25** | Endpoints de registros históricos y panel | TK-TS25-01 | Implementar `GET /api/v1/data-records` y `/{dataRecordId}` | Desarrollar controladores para lectura general de registros históricos. | 9 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS25** | Endpoints de registros históricos y panel | TK-TS25-02 | Implementar filtros `/period` y `/type/{dataType}` con validaciones | Permitir filtrado por rango de fechas y validar la enumeración de `dataType`. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS26** | Endpoints de generación de reportes | TK-TS26-01 | Implementar `POST /api/v1/reports/weekly`, `/monthly` y `/semester` | Crear endpoints de solicitud de consolidación de reportes. | 15 | 2 | Bruce Via Luna | To-Do |
+| **TS26** | Endpoints de generación de reportes | TK-TS26-02 | Proceso asíncrono de consolidación y publicación de eventos | Generar resúmenes en estado `GENERATING` -> `GENERATED` y publicar eventos. | 15 | 3 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS27** | Endpoints de consulta de reportes | TK-TS27-01 | Implementar `GET /api/v1/reports` y `/{reportId}` | Crear endpoints para listar reportes ordenados y ver resumen detallado. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **TS27** | Endpoints de consulta de reportes | TK-TS27-02 | Detalle por día | Devolver las cifras diarias de cada reporte. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS29** | Puerto del directorio de titulares | TK-TS29-01 | Definir puerto `CardHolderDirectoryPort` y modelo snapshot | Crear interfaz y DTOs de lectura del directorio de titulares. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS29** | Puerto del directorio de titulares | TK-TS29-02 | Implementar adaptador sobre la tabla `card_holders` | Consultar estado, rol y vigencia de la credencial retornando política `CARD_INACTIVE`. | 9 | 1.5 | Bruce Via Luna | To-Do |
+| **TS27** | Endpoints de consulta de reportes | TK-TS27-02 | Implementar endpoints específicos `/weekly`, `/monthly`, `/semester` | Exponer vistas de lectura agrupadas por la periodicidad del reporte. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS29** | Puerto del directorio de titulares | TK-TS29-01 | Definir puerto `CardHolderDirectoryPort` y modelo snapshot | Crear interfaz y DTOs de lectura del directorio de titulares. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS29** | Puerto del directorio de titulares | TK-TS29-02 | Implementar adaptador sobre la tabla `card_holders` | Consultar estado, rol y vigencia de la credencial retornando política `CARD_INACTIVE`. | 9 | 2 | Bruce Via Luna | To-Do |
 
 #### 7.2.1.3. Development Evidence for Sprint Review
 
@@ -4987,6 +4994,361 @@ Durante el desarrollo de este Sprint, el equipo de trabajo coordinó de manera c
 La distribución y participación activa de los integrantes del equipo se reflejó en el flujo de control de versiones con Git y GitHub, asegurando contribuciones en los componentes clave del sistema.
 
 <img src="assets/images/evidence/team-evidence.png" alt="Evidencia del equipo" width="850">
+
+### 7.2.1. Sprint 2
+
+El objetivo principal del Sprint 1 fue implementar las secciones principales de la Landing Page y el frontend de TarjePafi y desarrollar las funcionalidades base del backend para la gestión de proyectos y tareas.
+Este sprint combinó tareas de diseño visual, estructura HTML, desarrollo en JavaScript y construcción de endpoints.
+
+#### 7.2.2.1. Sprint Planning 2
+
+| Elemento | Detalle |
+|-----------|----------|
+| Sprint # | Sprint 2 |
+| Fecha | 26 de noviembre del 2026 |
+| Hora | 5:00 p.m. |
+| Lugar | Virtual – Google Meet |
+| Elaborado por | Erick Leonardo Palomino Fiestas |
+| Participantes (Reunión de planificación) | Todos los participantes |
+| Resumen de la revisión anterior | Iniciar la creacion de un frontend y consumo efectivo de un backend Mockup para la visualizacion de interfaces y acceso a funciones basicas|
+| Resumen de la retrospectiva anterior |Se lograron dichos objetivos para acercarse de forma mas rapida a la resolucion del Frontend y pasar a la version final de la aplicacion |
+| Objetivo del Sprint | El objetivo de este sprint es culminar el desarrollo total del proyecto, desarrollando la landing page y terminando con el frontend, backen y almacenamiento de datos para la gestión de cuentas y demostracion de funcionamiento. Se busca garantizar que los usuarios accedan a la version final de la aplicacion.<br> Resultado esperado: Desplegar la primera final del sistema. <br>Impacto: Validar la propuesta de valor y realizar un despliegue completo.<br> Usuarios objetivo: Personas dentro de espacios universitarios.<br> Evento clave: Los usuarios pueden usar las tarjetas en una simulacion y se acceder a las funciones adecuadas para cada rol. |
+| Velocidad del Sprint | 85 Story Points |
+| Suma de Story Points | 105 + 85 = 190 Story Points  |
+
+#### 7.2.2.2. Sprint Backlog 2
+
+| Código US / TS | Título | Id de Tarea | Título de la Tarea | Descripción | Estimación (hrs) | Story Points | Asignado a | Estado |
+| :--- | :--- | :--- | :--- | :--- | :---: | :---: | :--- | :---: |
+| **US01** | Registro de Asistencia Estudiantil | TK-US01-01 | Configurar lector NFC para lectura de tarjetas de estudiantes | Programar el lector físico para capturar la tarjeta del estudiante en la puerta del aula. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US01** | Registro de Asistencia Estudiantil | TK-US01-02 | Integración del pipeline de marcación automática | Conectar la lectura física con la transmisión en tiempo real hacia el servicio de asistencia. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US01** | Registro de Asistencia Estudiantil | TK-US01-03 | Pruebas end-to-end de marcación estudiantil | Validar el flujo desde la marcación en puerta hasta la persistencia del registro. | 6 | 1 | Bruce Via Luna | To-Do |
+| **US02** | Confirmación de Asistencia | TK-US02-01 | Diseñar interfaz visual/auditiva de retroalimentación en lector | Configurar pantalla LED/Buzzer del lector para mostrar la confirmación. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US02** | Confirmación de Asistencia | TK-US02-02 | Implementar transmisión del evento "Asistencia tomada" al dispositivo | Enviar señal de respuesta inmediata desde el backend/gateway al hardware. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **US03** | Reserva y Activación de Espacios de Estudio | TK-US03-01 | Integrar lectura de tarjeta en cubículos de estudio | Configurar validación física de tarjeta en la entrada de cubículos reservados. | 15 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US03** | Reserva y Activación de Espacios de Estudio | TK-US03-02 | Flujo de activación física y confirmación de ocupación | Conectar el tap con la confirmación presencial y apertura del ambiente. | 15 | 3 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US04** | Visualización de Reportes Administrativos | TK-US04-01 | Diseñar Dashboard UI de reportes y afluencia | Crear componentes gráficos para visualizar la afluencia de personas y métricas globales. | 15 | 3 | Bruce Via Luna | To-Do |
+| **US04** | Visualización de Reportes Administrativos | TK-US04-02 | Consumir endpoints de reportes generados | Conectar el Dashboard con los servicios backend de reportes semanales, mensuales y semestrales. | 15 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US06** | Acceso Multicentro con la Tarjeta | TK-US06-01 | Habilitar lecturas NFC en puntos de biblioteca y laboratorios | Registrar y configurar lectores en puntos de acceso diversos fuera de las aulas. | 9 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **US06** | Acceso Multicentro con la Tarjeta | TK-US06-02 | Validar accesos transversales por credencial activa | Permitir validación multicentro consultando los permisos unificados de la tarjeta. | 9 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US07** | Participación en Eventos Universitarios | TK-US07-01 | Integrar lecturas NFC en puntos de acceso a eventos | Configurar terminales móviles o fijos para control de asistencia a eventos extracurriculares. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US07** | Participación en Eventos Universitarios | TK-US07-02 | Validar inscripción y registrar ingreso de estudiantes | Verificar si el estudiante está registrado en el evento y emitir la marca correspondiente. | 9 | 2 | Bruce Via Luna | To-Do |
+| **US08** | Identificación Estudiantil | TK-US08-01 | Desarrollar vista/terminal de verificación de identidad estudiantil | Implementar interfaz para que el personal visualice los datos del estudiante al escanear tarjeta. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US08** | Identificación Estudiantil | TK-US08-02 | Conectar consulta de datos básicos de titular por UID | Retornar foto y datos principales del alumno al pasar su tarjeta por el lector. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **US12** | Control de Acceso en Áreas Restringidas | TK-US12-01 | Desarrollar mensajes de rechazo en lector para zonas no autorizadas | Enviar señalización de "Acceso Denegado" al hardware cuando un usuario no tenga permiso. | 9 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US12** | Control de Acceso en Áreas Restringidas | TK-US12-02 | Registrar incidencias de intento de ingreso no autorizado | Persistir el evento de denegación en la base de datos para auditoría de seguridad. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US17** | Registro de Horas de Trabajo del Personal | TK-US17-01 | Marcación de salida al pasar tarjeta al final de la jornada | Registrar el evento de cierre de jornada laboral al realizar tap en los torniquetes/lectores. | 9 | 2 | Bruce Via Luna | To-Do |
+| **US17** | Registro de Horas de Trabajo del Personal | TK-US17-02 | Cálculo de jornada y acumulación de horas del personal | Calcular la diferencia entre entrada y salida para el control de horas trabajadas. | 9 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US19** | Visualización de Horas Acumuladas en Espacios | TK-US19-01 | Diseñar vista de uso de espacios en dashboard administrativo | Crear gráficos y métricas visuales de horas acumuladas de uso por ambiente. | 9 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **US19** | Visualización de Horas Acumuladas en Espacios | TK-US19-02 | Integrar consulta de horas desde el módulo de datos | Conectar los endpoints históricos para calcular totales de ocupación acumulada. | 9 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US20** | Historial de Asistencia Docente | TK-US20-01 | Interfaz de consulta de historial de escaneo para profesores | Diseñar vista con el registro cronológico detallado de marcaciones del docente. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US20** | Historial de Asistencia Docente | TK-US20-02 | Conectar interfaz con endpoints de consulta por titular | Consumir el historial del titular garantizando precisión en marcas de fecha y hora. | 9 | 2 | Bruce Via Luna | To-Do |
+| **US21** | Registro de Asistencia en Reuniones | TK-US21-01 | Habilitar modo "Reunión/Capacitación" en lectores de salas | Configurar el contexto de marcación para eventos administrativos o docentes no académicos. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US21** | Registro de Asistencia en Reuniones | TK-US21-02 | Registrar marcación de presencia en reuniones | Persistir la asistencia del profesor a reuniones dentro de su historial integral. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **US22** | Registro de Llegada a Clases | TK-US22-01 | Captura de timestamp de llegada del docente | Guardar la marca temporal exacta y ubicación al escanear la tarjeta del profesor al inicio. | 9 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US22** | Registro de Llegada a Clases | TK-US22-02 | Integración de control de horas trabajadas docente | Conectar el timestamp de ingreso con el reporte de cumplimiento de horario del docente. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US23** | Registro de Duración de Clases | TK-US23-01 | Lógica de cálculo de tiempo transcurrido entre taps de inicio y fin | Calcular la diferencia exacta de tiempo entre el escaneo de entrada y salida del docente. | 9 | 2 | Bruce Via Luna | To-Do |
+| **US23** | Registro de Duración de Clases | TK-US23-02 | Persistencia de duración de clase en el expediente académico | Almacenar el total de minutos/horas dictados por sesión finalizada. | 9 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US24** | Cierre de Turno | TK-US24-01 | Flujo de marcado de cierre de turno operativo | Procesar la marcación explícita de fin de turno del personal administrativo/de servicio. | 9 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **US24** | Cierre de Turno | TK-US24-02 | Validación de turno completo y consolidación de registro | Confirmar la coherencia del turno finalizado y actualizar el estado de permanencia. | 9 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US25** | Registro de Curso y Materia | TK-US25-01 | Mapear asignación de aula/horario con curso y materia | Asociar la ubicación del lector y la hora del tap con la programación académica del profesor. | 9 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US25** | Registro de Curso y Materia | TK-US25-02 | Exponer detalle de curso en el registro de asistencia docente | Añadir el nombre del curso y materia a los registros de marcación generados. | 9 | 1 | Bruce Via Luna | To-Do |
+| **US28** | Liberación de Reserva | TK-US28-01 | Configurar temporizador de tolerancia de 10 minutos para reservas | Establecer la regla temporal de cancelación automática de reservas incumplidas. | 9 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US28** | Liberación de Reserva | TK-US28-02 | Notificar y actualizar disponibilidad en panel administrativo | Reflejar de inmediato la liberación del espacio en el dashboard de administración. | 9 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **TS14** | Endpoints de apertura y cierre de la ventana de asistencia | TK-TS14-01 | Implementar `POST /api/v1/class-sessions/{sessionId}/attendance-window/open` | Desarrollar endpoint para apertura manual de la ventana de marcación. | 9 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS14** | Endpoints de apertura y cierre de la ventana de asistencia | TK-TS14-02 | Implementar `POST /api/v1/class-sessions/{sessionId}/attendance-window/close` | Desarrollar endpoint para cierre anticipado/manual de la ventana. | 9 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS15** | Endpoint de registro manual de asistencia | TK-TS15-01 | Implementar `POST /api/v1/attendance-records` | Crear controlador para registrar marcaciones manuales sin lector físico. | 6 | 1 | Bruce Via Luna | To-Do |
+| **TS15** | Endpoint de registro manual de asistencia | TK-TS15-02 | Validación de datos y flujo de pruebas | Integrar reglas de validación y habilitar pruebas del flujo de asistencia. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS16** | Endpoint de justificación de inasistencias | TK-TS16-01 | Implementar `POST /api/v1/class-sessions/{sessionId}/justifications` | Crear endpoint para subir y vincular justificaciones de inasistencia. | 9 | 2 | Piero Alberto Velarde Luyo | To-Do |
+| **TS16** | Endpoint de justificación de inasistencias | TK-TS16-02 | Actualizar estado de registro de asistencia a JUSTIFIED | Modificar la marca de inasistencia previa según la justificación aprobada. | 9 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS18** | Endpoints de gestión de espacios | TK-TS18-01 | Implementar `POST /api/v1/admin/spaces` | Crear endpoint para registro de nuevos espacios físicos en el campus. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS18** | Endpoints de gestión de espacios | TK-TS18-02 | Implementar `PATCH /api/v1/admin/spaces/{spaceId}/status` | Desarrollar lógica de actualización de estado operativo de espacios. | 9 | 2 | Bruce Via Luna | To-Do |
+| **TS19** | Endpoints de consulta de espacios y aforo | TK-TS19-01 | Implementar `GET /api/v1/admin/spaces` y `/{spaceId}` | Desarrollar endpoints para listar y ver detalles de espacios. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS19** | Endpoints de consulta de espacios y aforo | TK-TS19-02 | Implementar `GET /api/v1/admin/spaces/{spaceId}/occupancy` | Calcular y responder el aforo y ocupación actual en tiempo real. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **TS20** | Endpoints de registro y cancelación de reservas | TK-TS20-01 | Implementar `POST /api/v1/admin/spaces/{spaceId}/reservations` | Crear endpoint para programar reservas de espacios por la administración. | 15 | 3 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS20** | Endpoints de registro y cancelación de reservas | TK-TS20-02 | Implementar `POST /api/v1/admin/reservations/{reservationId}/cancel` | Crear endpoint para cancelación explícita de reservas existentes. | 15 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS21** | Endpoints de consulta de reservas | TK-TS21-01 | Implementar `GET /api/v1/admin/reservations/{reservationId}` y `/active` | Crear endpoints para consulta de detalle y reservas actualmente en curso. | 9 | 2 | Bruce Via Luna | To-Do |
+| **TS21** | Endpoints de consulta de reservas | TK-TS21-02 | Implementar `GET /api/v1/admin/spaces/{spaceId}/reservations` | Consultar el historial de reservas filtrado por espacio. | 9 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS23** | Liberación automática y cierre de reservas | TK-TS23-01 | Implementar Job programado (`@Scheduled`) de evaluación de reservas | Crear proceso en segundo plano que se ejecute cada minuto revisando reservas activas. | 15 | 2  | Piero Alberto Velarde Luyo | To-Do |
+| **TS23** | Liberación automática y cierre de reservas | TK-TS23-02 | Desarrollar reglas de expiración por no check-in (10 min) y cierre de franja | Marcar reservas como perdidas y actualizar espacios a disponibles tras fin de franja. | 15 | 3 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS28** | Endpoint de cambio de política de acceso de un espacio | TK-TS28-01 | Implementar `PATCH /api/v1/admin/spaces/{spaceId}/access-policy` | Crear controlador para recibir la actualización de roles autorizados por espacio. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS28** | Endpoint de cambio de política de acceso de un espacio | TK-TS28-02 | Persistir y aplicar nueva política de acceso en runtime | Guardar los cambios y actualizar el control de acceso inmediato para el espacio. | 6 | 1 | Bruce Via Luna | To-Do |
+| **TS30** | Endpoint de consulta de permanencias en el campus | TK-TS30-01 | Implementar `GET /api/v1/admin/card-holders/{cardHolderId}/campus-presences` | Desarrollar endpoint para consultar entradas, salidas y calcular horas acumuladas. | 18 | 3 | Erick Leonardo Palomino Fiestas | To-Do |
+
+#### 7.2.2.3. Development Evidence for Sprint Review
+
+Durante este Sprint el equipo desarrolló el Backend API en Spring Boot con un módulo por bounded context, junto con el firmware del lector NFC (ESP32) incluido en el mismo repositorio. Además, integró la Web App con los servicios reales en reemplazo de la Fake API del Sprint 1. La Landing Page no tuvo cambios en este Sprint.
+
++ Development Evidence for Backend
+
+| Repository| Branch | Commit Id| Commit Message | Commit Message Body|Commited on (Date)|
+|--------|---------------|------------|---------------|---------|--|
+| tarjepafi-backend|feature/demo-reset|af9c362|Add demo database reset tooling|Add a Python utility to check, snapshot, and transactionally restore demo data, plus a Windows double-click launcher. Document restore prerequisites and presentation steps, and update progress with deployed verification details.|30/11/2026
+| tarjepafi-backend|develop|f837f63|Merge pull request #24 from ArquiEmergentes/feature/frontend-feedback|fix|30/11/2026
+| tarjepafi-backend|feature/frontend-feedback|39be188|fix|Add the signed-in user's credential endpoint, standardize validation errors, fix work-shift date filtering, and preserve reader connectivity when moving the simulated clock. Update demo access records and related API documentation and tests.|30/11/2026
+| tarjepafi-backend|develop|cae0313|Merge pull request #23 from ArquiEmergentes/feature/swagger-verified|Update PROGRESS.md|25/11/2026
+| tarjepafi-backend|feature/swagger-verified|6912f3c|Update PROGRESS.md|-|25/11/2026
+| tarjepafi-backend|develop|bc6b2a3|Merge pull request #22 from ArquiEmergentes/feature/swagger-examples|Document OpenAPI examples and error responses|25/11/2026
+| tarjepafi-backend|feature/swagger-examples|5139fcc|Document OpenAPI examples and error responses|Add examples for API request and response fields, document the shared Problem error response and Swagger authorization flow, and add tests to guard the OpenAPI documentation.|25/11/2026
+| tarjepafi-backend|develop|7286f31|Merge pull request #21 from ArquiEmergentes/feature/phase9-evidence|Document backend evidence and frontend handoff|25/11/2026
+| tarjepafi-backend|feature/phase9-evidence|52ce56e|Document backend evidence and frontend handoff|Add phase 9 evidence, a frontend integration guide, and a script to generate the deployed API endpoint inventory. Update progress and performance notes with verification results and remaining demo tasks.|25/11/2026
+| tarjepafi-backend|develop|65499cc|Merge pull request #20 from ArquiEmergentes/feature/phase9-hardening|feat: Harden sign-in and tune tap throughput|24/11/2026
+| tarjepafi-backend|feature/phase9-hardening|e7fa2df|feat: Harden sign-in and tune tap throughput|Add sign-in throttling and route-role coverage, and increase tap pipeline concurrency and database pool capacity. Include load-test tooling and document performance results and deployment settings.|24/11/2026
+| tarjepafi-backend|develop|5aac868|Merge pull request #19 from ArquiEmergentes/feature/phase8-verified|docs: mark phase 8 deployed and verified|24/11/2026
+| tarjepafi-backend|feature/phase8-verified|e75e505|docs: mark phase 8 deployed and verified|Freeze the reservations API contract after deployed verification and update progress to identify phase 9 as the next step.|24/11/2026
+| tarjepafi-backend|develop|1dee168|Merge pull request #18 from ArquiEmergentes/feature/reservations|feat: add space reservations and check-in workflow|24/11/2026
+| tarjepafi-backend|feature/reservations|5cf9eb2|feat: add space reservations and check-in workflow|Implement reservation creation, cancellation, queries, reader check-in, and automatic forfeiture/completion. Add release email notifications, demo seed data, API documentation, and integration tests.|24/11/2026
+| tarjepafi-backend|develop|f0f3b12|Merge pull request #17 from ArquiEmergentes/feature/phase7-verified|docs: mark phase 7 verified|24/11/2026
+| tarjepafi-backend|feature/phase7-verified|2b31cdd|docs: mark phase 7 verified|Record the deployed API verification for phase 7, freeze its contract, and set reservations as the next implementation step.|24/11/2026
+| tarjepafi-backend|develop|56b007c|Merge pull request #16 from ArquiEmergentes/feature/data-management|feat(data-management): add reporting APIs|24/11/2026
+| tarjepafi-backend|feature/data-management|1b8014d|feat(data-management): add reporting APIs|Ingest integration events as idempotent data records and add admin endpoints for record queries, dashboards, and asynchronous reports. Include demo seed data, database migration, API documentation, and tests.|24/11/2026
+| tarjepafi-backend|develop|e1b5313|Merge pull request #15 from ArquiEmergentes/feature/wokwi-reader-firmware|Feature/wokwi reader firmware|23/11/2026
+| tarjepafi-backend|feature/wokwi-reader-firmware|5040ff6|Update PROGRESS.md|-|23/11/2026
+| tarjepafi-backend|feature/wokwi-reader-firmware|f1a0a50|fix(firmware): improve MQTT and offline testing|Reduce the MQTT keep-alive to accommodate Wokwi's slower simulated time, and add an 'o' serial command to toggle forced offline mode.|23/11/2026
+| tarjepafi-backend|develop|019bf0f|Merge pull request #14 from ArquiEmergentes/feature/wokwi-reader-firmware|Fix Wokwi NFC tag UID mapping|23/11/2026
+| tarjepafi-backend|feature/wokwi-reader-firmware|3efccc3|Fix Wokwi NFC tag UID mapping|Use the four-byte UID reported by the simulated MFRC522 for the teacher demo tag, and document the discrepancy from the NFC tag's documented seven-byte UID.|23/11/2026
+| tarjepafi-backend|develop|0463e17|Merge pull request #13 from ArquiEmergentes/feature/wokwi-reader-firmware|Order telemetry by insertion sequence|23/11/2026
+| tarjepafi-backend|feature/wokwi-reader-firmware|2a7c5e2|Order telemetry by insertion sequence|Add a database-generated sequence to telemetry records and use it to consistently order samples with matching capture times.|23/11/2026
+| tarjepafi-backend|develop|f6f0bcf|Merge pull request #12 from ArquiEmergentes/feature/wokwi-reader-firmware|fix(iot): stamp live events with campus time|23/11/2026
+| tarjepafi-backend|feature/wokwi-reader-firmware|cde4eae|fix(iot): stamp live events with campus time|Use campus time for live taps, heartbeats, telemetry, and errors to prevent drifting device clocks from making readers appear offline. Buffered taps retain their device timestamp; document the behavior and test both cases.|23/11/2026
+| tarjepafi-backend|develop|f60a7e5|Merge pull request #11 from ArquiEmergentes/feature/wokwi-reader-firmware|Feature/wokwi reader firmware|23/11/2026
+| tarjepafi-backend|feature/wokwi-reader-firmware|2bdb9b2|feat: support buffered taps and Wokwi tags|Persist and expose whether a tap was buffered offline, add an opt-in demo seed for Wokwi preset tags, and configure bearer JWT authorization in Swagger UI. Update API and deployment docs and adapter tests.|23/11/2026
+| tarjepafi-backend|feature/wokwi-reader-firmware|908b129|feat(firmware): add Wokwi ESP32 reader|-|23/11/2026
+| tarjepafi-backend|develop|c1b87c0|Merge pull request #10 from ArquiEmergentes/feature/phase5-verified|docs: allow frontend dev port 4781|23/11/2026
+| tarjepafi-backend|feature/phase5-verified|7dba78b|docs: allow frontend dev port 4781|Add localhost:4781 to the default CORS origins and document it as the frontend development port, while retaining localhost:4200 for compatibility.|23/11/2026
+| tarjepafi-backend|develop|5bb4949|Merge pull request #9 from ArquiEmergentes/feature/phase5-verified|docs: record phase 5 deployment|23/11/2026
+| tarjepafi-backend|feature/phase5-verified|1076b08|docs: record phase 5 deployment|Updated the API changelog and project progress with the Phase 5 deployment status, verification results, pending-tap behavior, and deployed-stack notes.|23/11/2026
+| tarjepafi-backend|develop|3ed7451|Merge pull request #8 from ArquiEmergentes/feature/phase5-tap-resolution|feat: resolve taps for attendance and access|23/11/2026
+| tarjepafi-backend|feature/phase5-tap-resolution|7cf3298|feat: resolve taps for attendance and access|Add class-session attendance, space access controls, work shifts, and related API endpoints. Replace the fallback tap resolver with context-specific processing, add database migrations and demo seeds, and document the phase 5 contract and walkthrough.|23/11/2026
+| tarjepafi-backend|develop|aa68450|Merge pull request #7 from ArquiEmergentes/feature/phase4-verified|feat: update progress|23/11/2026
+| tarjepafi-backend|feature/phase4-verified|a90e959|feat: update progress|-|23/11/2026
+| tarjepafi-backend|develop|bc50a8a|Merge pull request #6 from ArquiEmergentes/feature/iot-backbone|feat: add reader monitoring backbone|23/11/2026
+| tarjepafi-backend|feature/iot-backbone|8d30173|feat: add reader monitoring backbone|Add reader management, MQTT event ingestion, telemetry and incident tracking, tap simulation and polling APIs, and display replies. Document the phase 4 API and device contracts, and add end-to-end coverage.|23/11/2026
+| tarjepafi-backend|develop|347fc80|Merge pull request #5 from ArquiEmergentes/feature/phase3-verified|feat: update plan|23/11/2026
+| tarjepafi-backend|feature/phase3-verified|4a845ae|feat: update plan|-|23/11/2026
+| tarjepafi-backend|develop|690a11e|Merge pull request #4 from ArquiEmergentes/feature/credentials-catalogues|feat: card rules and features|23/11/2026
+| tarjepafi-backend|feature/credentials-catalogues|a5e66b2|feat: card rules and features|-|23/11/2026
+| tarjepafi-backend|develop|f28a671|Merge pull request #3 from ArquiEmergentes/feature/api-contract-iam|feat: update implementation plan|22/11/2026
+| tarjepafi-backend|develop|5a72a05|Merge pull request #2 from ArquiEmergentes/feature/chile-central-region|Feature/chile central region|22/11/2026
+| tarjepafi-backend|feature/api-contract-iam|d2918d4|feat: update implementation plan|-|22/11/2026
+| tarjepafi-backend|feature/chile-central-region|0411ee9|feat; update plan|-|22/11/2026
+| tarjepafi-backend|feature/chile-central-region|3396675|docs: plan revision 4, frontend built separately from the API|The web app is no longer part of this plan: another team member rebuilds the frontend from the backend API and the Wokwi reader. Web app steps are replaced by API contract steps (Swagger, docs/API.md, docs/http files, frozen per phase), live lists become polling-friendly, Verify blocks use API reads, and the plan gains a frontend handoff section.|22/11/2026
+| tarjepafi-backend|feature/chile-central-region|cb75246|update progress|-|16/11/2026
+| tarjepafi-backend|develop|6d5cada|Merge pull request #1 from ArquiEmergentes/feature/demo-environment|feat: set environment|16/11/2026
+| tarjepafi-backend|feature/demo-environment|d30a2ac|feat: set environment|-|16/11/2026
+| tarjepafi-backend|develop|35ddfbf|Update PROGRESS.md|-|16/11/2026
+| tarjepafi-backend|main|33f8d37|Initial commit|-|15/11/2026
+
++ Development Evidence for Frontend
+
+| Repository| Branch | Commit Id| Commit Message | Commit Message Body|Commited on (Date)|
+|--------|---------------|------------|---------------|---------|--|
+| tarjepafi-webapp|develop|652e6b8|Merge pull request #11 from ArquiEmergentes/fix/qa-dashboard-reservas-reportes|Fix/qa dashboard reservas reportes|30/11/2026
+| tarjepafi-webapp|fix/qa-dashboard-reservas-reportes|17cce9d|fix(webapp): CSV de reportes legible en Excel, traducido y con separador por idioma|-|30/11/2026
+| tarjepafi-webapp|fix/qa-dashboard-reservas-reportes|3ba64f4|fix(webapp): actividad reciente del dashboard con las lecturas del simulador y código del titular|-|30/11/2026
+| tarjepafi-webapp|fix/qa-dashboard-reservas-reportes|f159134|fix(webapp): nueva reserva solo ofrece espacios con reserva y muestra los roles que admiten|-|30/11/2026
+| tarjepafi-webapp|fix/qa-dashboard-reservas-reportes|f0f5c80|fix(webapp): espaciado de los campos en el diálogo de registrar espacio|-|30/11/2026
+| tarjepafi-webapp|develop|a07b425|Merge pull request #10 from ArquiEmergentes/chore/netlify-deploy|chore(deploy): configuración de Netlify para la webapp|30/11/2026
+| tarjepafi-webapp|chore/netlify-deploy|dd6d598|fix(webapp): espaciado de los campos en el diálogo de nueva reserva|-|30/11/2026
+| tarjepafi-webapp|chore/netlify-deploy|76cea98|chore(deploy): _redirects de Netlify para que las rutas de Angular no den 404 al recargar|-|30/11/2026
+| tarjepafi-webapp|chore/netlify-deploy|9c339dc|chore(deploy): configuración de Netlify para la webapp|-|30/11/2026
+| tarjepafi-webapp|develop|1cafef3|Merge pull request #9 from ArquiEmergentes/feat/backend-integration|Feat/backend integration|30/11/2026
+| tarjepafi-webapp|feat/backend-integration|9a8d445|docs(webapp): fase 7, limpieza, textos y README de la integración con el backend|- Sin rastros de json-server, localhost:3000 ni generación de ids en el cliente. - Textos que hablaban de la hora simulada o de la API local, actualizados a la hora del campus y al servidor desplegado; ES y EN con las mismas claves. - README de la webapp: cómo correrla (puerto 4781), la API y el arranque en frío, usuarios demo, hora del campus, arquitectura DDD, trazabilidad US → pantalla → API → cómo probarla, guion de la demo con Wokwi (y el atajo del plan B tras un salto de reloj) y pendientes para el backend. - README de la raíz actualizado.|29/11/2026
+| tarjepafi-webapp|feat/backend-integration|97432f1|feat(webapp): fase 6, pantallas de espacios, reservas y jornadas (A8, A9, A10)|- A8 Espacios: lista con filtros, alta, mantenimiento y política de acceso con roles. - A9 Reservas: en curso con polling, por espacio y rango, detalle, cancelación y nueva reserva para un titular, con la regla de los 10 minutos en pantalla. - A10 Jornadas: jornadas con filtros y presencias en el campus con total de horas. - Sección "Espacios y personal" en el menú del admin. - Se quitan el create/update heredado de json-server y BaseResource; BaseAssembler queda en una sola dirección. - Mensajes para 400 sin code y 500. El filtro de fecha de jornadas empieza vacío porque GET /work-shifts?date= responde 500 (pendiente para el backend).|29/11/2026
+| tarjepafi-webapp|feat/backend-integration|afffce0|feat(webapp): fase 5, dashboard y reportes contra el backend (A1, A7)|- Dashboard: GET /dashboard, conteos de lectores y credenciales y ocupación de la entrada del campus, con polling cada 5 s; asistencia del día por estado en lugar del desglose por sesión que la API no ofrece. - Reportes: POST /reports/{tipo} (202) y espera hasta GENERATED; periodo opcional (lo decide el backend); detalle con days y CSV armado en el navegador. - Se eliminan data-recorder, report-calculator, la consulta de lecturas por rango, el cálculo local del dashboard, la validación y el periodo por defecto de reportes e id-generator. - Test del store de reportes (202 y espera de GET /reports/{id}).|29/11/2026
+| tarjepafi-webapp|feat/backend-integration|2713156|feat(webapp): fase 4, vistas del docente y registros de acceso contra el backend (D1-D5, A6)|- Docente: /class-sessions/mine, detalle con roster, polling de /attendance?after=, editar con motivo, justificar (JUSTIFIED) y confirmar pendientes con errores por code. - Mi asistencia y mis reuniones desde /class-sessions/attendance/mine y meetings/mine. - Se eliminan del cliente la toma de asistencia por lectura, la confirmación al llegar el docente, el cierre automático con ABSENT y los servicios ledger, closing, overview y catálogo académico. - A6: polling de GET /access-records con filtros de decisión y espacio en la API y motivos de denegación de reservas. - Dashboard: asistencia y accesos del día desde GET /dashboard.|29/11/2026
+| tarjepafi-webapp|feat/backend-integration|1349f97|feat(webapp): fase 3, lectores IoT, incidencias y simulador contra el backend (A4, A5)|- Reader, Incident y CardTapEvent con availableActions, tone, source y buffered de la API. - Se eliminan del cliente la máquina de estados del lector, el cálculo de OFFLINE por heartbeats, la creación de incidencias, la validación de configuración y la resolución de lecturas (attendance-tap, access-control y tap-result). - Lista y detalle de lectores con polling cada 5 s; configuración con errors[] por campo; incidencias con "Marcar como resuelta"; pestaña de últimas lecturas. - Simulador: POST /iot/readers/{id}/taps con espera de PENDING, pantalla con displayMessage y tone, accesos rápidos a tarjetas y lectores de la demo, lecturas en vivo cada 2 s con origen Wokwi o simulador y etiqueta de guardada sin conexión. - Se quitan health check, falla de conexión simulada y reenviar lectura.|29/11/2026
+| tarjepafi-webapp|feat/backend-integration|9879769|feat(webapp): fase 2, credenciales contra el backend (A2, A3)|- Credential guarda availableActions y holder de la API; se elimina la máquina de estados y las reglas de nota, tarjeta activa única, matrícula y verificación del cliente. - Lista: filtros status y q en GET /credentials; el rol se filtra sobre el resultado. - Detalle: GET /credentials/{id}, historial y permisos (GET/PUT/DELETE por espacio). - Acciones block, report-lost, deactivate, reactivate y link-holder con errores por code. - Verificar matrículas: vista previa y ejecución en la API, con su resumen. - Titulares desde GET /card-holders; se quita el acceso efectivo calculado en el cliente.|29/11/2026
+| tarjepafi-webapp|feat/backend-integration|9af1c77|feat(webapp): fase 1 de la integración con el backend|- Configuración: API desplegada en Azure (URL local comentada), ng serve en el puerto 4781. - Se elimina json-server (carpeta server/, scripts api, api:seed y dev, dependencias). - BaseApiEndpoint: listas y detalle con filtros, acciones, PUT/PATCH/DELETE y listas por cursor. - Interceptor HTTP: Bearer token; un 401 fuera del sign-in cierra la sesión y lleva al login. - Errores RFC 9457: mapeo de code a errors.* (ES/EN) con mensaje genérico por defecto. - Aviso de arranque en frío ("Conectando con el servidor…") con timeout y reintento. - Reloj del campus desde GET/PUT /simulation/clock y control para el admin en el header. - Servicio de polling reutilizable; fechas locales sin zona; badge tolerante a enums nuevos. - IAM: sign-in y /auth/me, sesión con "Recordarme", guards por rol y pantalla informativa para estudiante y trabajador. - Tests del interceptor, del mapeo de errores, del polling y de fechas.|29/11/2026
+| tarjepafi-webapp|feat/sprint1-fase7-testing-suite|6b6add6|.|-|16/11/2026
+| tarjepafi-webapp|develop|87a18eb|Merge pull request #8 from ArquiEmergentes/revert-7-feat/sprint1-fase7-testing-suite|Revert "Feat/sprint1 fase7 testing suite"|15/11/2026
+| tarjepafi-webapp|revert-7-feat/sprint1-fase7-testing-suite|0adca67|Revert "Feat/sprint1 fase7 testing suite"|-|15/11/2026
+| tarjepafi-webapp|develop|db667fc|Merge pull request #7 from ArquiEmergentes/feat/sprint1-fase7-testing-suite|Feat/sprint1 fase7 testing suite|15/11/2026
+
+#### 7.2.2.4. Testing Suite Evidence for Sprint Review
+
+
+
+#### 7.2.2.5. Execution Evidence for Sprint Review
+
+
+
+#### 7.2.2.6. Services Documentation Evidence for Sprint Review
+
+Durante este Sprint el equipo documentó el Backend API con OpenAPI (springdoc-openapi) y lo publicó con Swagger UI en Azure. Quedaron documentadas 66 operaciones, cada una con ejemplos de request y response, sus respuestas de error y autorización con Bearer JWT.
+
++ Swagger UI: https://tarjepafi-api-pafi7k2.azurewebsites.net/swagger-ui.html
++ Repositorio de Web Services: https://github.com/ArquiEmergentes/tarjepafi-backend
+
+A continuación se presentan los endpoints implementados. Todas las rutas parten de `https://tarjepafi-api-pafi7k2.azurewebsites.net/api/v1` y, salvo el inicio de sesión, requieren el header `Authorization: Bearer <token>`.
+
++ **Authentication y Settings (IAM)** — Swagger: grupos *Authentication*, *Credentials* y *Settings*
+
+| Endpoint / Ruta | Verbo HTTP | Acción implementada | Sintaxis de llamada | Parámetros | Ejemplo de Response y Descripción |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `/auth/sign-in` | `POST` | Inicio de sesión con correo institucional y contraseña. | `POST /api/v1/auth/sign-in` | **Body:** `email` (string, `@upc.edu.pe`), `password` (string). | `200 {"token": "eyJhbGciOi...", "user": {"id": "usr-002", "email": "docente@upc.edu.pe", "role": "TEACHER", "status": "ACTIVE"}}`<br>*Devuelve el JWT (válido por 8 horas) y el usuario. Errores: `401 INVALID_CREDENTIALS`, `403 ACCOUNT_DISABLED`, `429 TOO_MANY_ATTEMPTS` después de 5 intentos fallidos.* |
+| `/auth/me` | `GET` | Obtener el usuario dueño del token. | `GET /api/v1/auth/me` | **Header:** `Authorization: Bearer <token>`. | `200 {"id": "usr-002", "email": "docente@upc.edu.pe", "role": "TEACHER", "status": "ACTIVE"}`<br>*Permite restaurar la sesión al recargar la Web App.* |
+| `/auth/me/credential` | `GET` | Consultar la tarjeta del usuario autenticado. | `GET /api/v1/auth/me/credential` | **Header:** token de cualquier rol. | `200 {"id": "cred-001", "cardUid": "04:3D:9B:12:8F", "status": "ACTIVE", "holder": {"code": "U202312966", "fullName": "Javier Gonzales Paredes"}}`<br>*Devuelve la credencial activa del titular. `404 CREDENTIAL_NOT_FOUND` si no tiene tarjeta.* |
+| `/settings` | `GET` | Consultar la configuración del campus. | `GET /api/v1/settings` | Ninguno. | `200 {"term": "2026-2", "enrollmentDeadline": "2026-10-03T23:59:59", "defaultToleranceMinutes": 10}`<br>*Ciclo vigente, fecha límite de matrícula y tolerancia por defecto.* |
+| `/simulation/clock` | `GET` | Consultar el reloj del campus. | `GET /api/v1/simulation/clock` | Ninguno. | `200 {"now": "2026-10-07T09:50:00", "simulated": true}`<br>*Hora que leen las reglas de negocio en el entorno demo.* |
+| `/simulation/clock` | `PUT` | Mover el reloj simulado (solo demo, rol ADMIN). | `PUT /api/v1/simulation/clock` | **Body:** `now` (date-time). | `200 {"now": "2026-10-07T10:05:00", "simulated": true}`<br>*Permite probar la tolerancia y la liberación de reservas. `409` si el reloj sigue la hora real.* |
+
++ **Card holders y Credentials** — Swagger: grupos *Card holders* y *Credentials* (rol ADMIN)
+
+| Endpoint / Ruta | Verbo HTTP | Acción implementada | Sintaxis de llamada | Parámetros | Ejemplo de Response y Descripción |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `/card-holders` | `GET` | Listar o buscar titulares de tarjeta. | `GET /api/v1/card-holders?role=STUDENT&q=gonzales` | **Query:** `role` (string), `q` (string), `code` (string, exacto). | `200 [{"id": "ch-u202312966", "code": "U202312966", "fullName": "Javier Gonzales Paredes", "role": "STUDENT", "enrollmentStatus": "COMPLETED"}]`<br>*Titulares ordenados por nombre.* |
+| `/card-holders/{id}` | `GET` | Obtener un titular. | `GET /api/v1/card-holders/ch-u202312966` | **Path:** `id`. | `200 {"id": "ch-u202312966", "code": "U202312966", ...}`<br>*`404 HOLDER_NOT_FOUND` si no existe.* |
+| `/credentials` | `GET` | Listar las tarjetas NFC con su titular. | `GET /api/v1/credentials?status=ACTIVE&q=U2023` | **Query:** `status`, `cardHolderId`, `q` (UID, nombre o código). | `200 [{"id": "cred-001", "cardUid": "04:3D:9B:12:8F", "status": "ACTIVE", "availableActions": ["BLOCK", "REPORT_LOST", "DEACTIVATE"], "holder": {...}}]`<br>*`availableActions` indica qué acciones permite el estado actual.* |
+| `/credentials/{id}` | `GET` | Obtener una tarjeta. | `GET /api/v1/credentials/cred-001` | **Path:** `id`. | `200 {"id": "cred-001", "status": "ACTIVE", ...}`<br>*`404 CREDENTIAL_NOT_FOUND`.* |
+| `/credentials/{id}/history` | `GET` | Historial de cambios de estado. | `GET /api/v1/credentials/cred-001/history` | **Path:** `id`. | `200 [{"fromStatus": "ACTIVE", "toStatus": "BLOCKED", "reason": "MANUAL", "changedBy": "usr-001", "changedAt": "2026-10-07T09:55:00", "note": "Uso indebido"}]`<br>*Trazabilidad de cada transición (US10, US13).* |
+| `/credentials/{id}/block` | `POST` | Bloquear una tarjeta activa (US10). | `POST /api/v1/credentials/cred-001/block` | **Body:** `note` (string, obligatorio). | `200 {"id": "cred-001", "status": "BLOCKED", "availableActions": ["DEACTIVATE", "REACTIVATE"]}`<br>*`400 NOTE_REQUIRED`, `409 ACTION_NOT_ALLOWED`.* |
+| `/credentials/{id}/report-lost` | `POST` | Reportar una tarjeta como perdida (US10). | `POST /api/v1/credentials/cred-001/report-lost` | **Body opcional:** `note`. | `200 {"id": "cred-001", "status": "LOST"}`<br>*Registra el motivo `LOST` en el historial.* |
+| `/credentials/{id}/deactivate` | `POST` | Dar de baja una tarjeta (US10). | `POST /api/v1/credentials/cred-001/deactivate` | **Body opcional:** `note`. | `200 {"id": "cred-001", "status": "DEACTIVATED"}`<br>*Válido desde ACTIVE, BLOCKED o LOST.* |
+| `/credentials/{id}/reactivate` | `POST` | Reactivar una tarjeta (US13). | `POST /api/v1/credentials/cred-001/reactivate` | **Body opcional:** `note`. | `200 {"id": "cred-001", "status": "ACTIVE"}`<br>*`409 HOLDER_HAS_ACTIVE_CARD`, `422 ENROLLMENT_NOT_COMPLETED` si la matrícula está pendiente.* |
+| `/credentials/{id}/link-holder` | `POST` | Vincular la tarjeta a un titular (US11). | `POST /api/v1/credentials/cred-050/link-holder` | **Body:** `holderCode` (string). | `200 {"id": "cred-050", "cardHolderId": "ch-u202312966", "holder": {...}}`<br>*`409 ALREADY_LINKED`, `404 HOLDER_NOT_FOUND`.* |
+| `/credentials/{id}/permissions` | `GET` | Listar excepciones de acceso de la tarjeta (US14). | `GET /api/v1/credentials/cred-001/permissions` | **Path:** `id`. | `200 [{"id": "...", "credentialId": "cred-001", "spaceId": "sp-lab-e", "effect": "ALLOW"}]`<br>*Las excepciones tienen prioridad sobre los roles del espacio.* |
+| `/credentials/{id}/permissions/{spaceId}` | `PUT` | Crear o reemplazar una excepción (US14). | `PUT /api/v1/credentials/cred-001/permissions/sp-lab-e` | **Body:** `effect` (`ALLOW` / `DENY`). | `200 {"credentialId": "cred-001", "spaceId": "sp-lab-e", "effect": "ALLOW"}`<br>*`404 SPACE_NOT_FOUND`.* |
+| `/credentials/{id}/permissions/{spaceId}` | `DELETE` | Eliminar una excepción (US14). | `DELETE /api/v1/credentials/cred-001/permissions/sp-lab-e` | **Path:** `id`, `spaceId`. | `204 No Content`<br>*`404 PERMISSION_NOT_FOUND` si no existía.* |
+| `/credentials/enrollment-verification/preview` | `GET` | Vista previa de la verificación de matrículas (US15). | `GET /api/v1/credentials/enrollment-verification/preview` | Ninguno. | `200 {"deadline": "2026-10-03T23:59:59", "deadlinePassed": true, "deactivated": [...], "unchangedCount": 45, "failedCount": 0}`<br>*Muestra qué tarjetas se desactivarían, sin cambiar nada.* |
+| `/credentials/enrollment-verification` | `POST` | Ejecutar la verificación de matrículas (US15). | `POST /api/v1/credentials/enrollment-verification` | Ninguno. | `200 {"executedAt": "2026-10-07T09:50:00", "deactivated": [...5 tarjetas], "unchangedCount": 45}`<br>*Desactiva las tarjetas de estudiantes con matrícula pendiente con el motivo `ENROLLMENT_NOT_COMPLETED`.* |
+
++ **Academic catalogues y Spaces** — Swagger: grupos *Academic catalogues* y *Spaces* (cualquier usuario autenticado)
+
+| Endpoint / Ruta | Verbo HTTP | Acción implementada | Sintaxis de llamada | Parámetros | Ejemplo de Response y Descripción |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `/courses` | `GET` | Listar los cursos. | `GET /api/v1/courses` | Ninguno. | `200 [{"id": "...", "code": "1ASI0728", "name": "...", "subject": "..."}]`<br>*Cursos ordenados por código.* |
+| `/class-schedules` | `GET` | Listar los horarios semanales. | `GET /api/v1/class-schedules?spaceId=sp-a301` | **Query:** `teacherId`, `spaceId`, `term`. | `200 [{"courseId": "...", "section": "...", "spaceId": "sp-a301", "dayOfWeek": 3, "startTime": "10:00", "endTime": "12:00"}]`<br>*Slots de clase por aula y docente.* |
+| `/enrollments` | `GET` | Listar las matrículas. | `GET /api/v1/enrollments?studentId=ch-u202312966` | **Query:** `studentId`, `scheduleId`, `term`, `status`. | `200 [{"studentId": "ch-u202312966", "scheduleId": "...", "term": "2026-2", "status": "ACTIVE"}]`<br>*Base para validar la asistencia del estudiante.* |
+| `/spaces` | `GET` | Listar los espacios del campus. | `GET /api/v1/spaces?type=CLASSROOM` | **Query:** `type`. | `200 [{"id": "sp-a301", "code": "A-301", "type": "CLASSROOM", "capacity": 40, "status": "AVAILABLE", "accessPolicy": "OPEN", "allowedRoles": ["STUDENT", "TEACHER"]}]`<br>*Catálogo de espacios con su política de acceso.* |
+| `/spaces/{id}` | `GET` | Obtener un espacio. | `GET /api/v1/spaces/sp-a301` | **Path:** `id`. | `200 {"id": "sp-a301", "code": "A-301", ...}`<br>*`404 SPACE_NOT_FOUND`.* |
+
++ **IoT readers e IoT events** — Swagger: grupos *IoT readers* e *IoT events* (rol ADMIN)
+
+| Endpoint / Ruta | Verbo HTTP | Acción implementada | Sintaxis de llamada | Parámetros | Ejemplo de Response y Descripción |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `/iot/readers` | `GET` | Listar los lectores NFC. | `GET /api/v1/iot/readers?status=ACTIVE` | **Query:** `status`, `spaceId`. | `200 [{"id": "RDR-A-301", "name": "Lector Aula A-301", "deviceType": "CLASSROOM_READER", "status": "ACTIVE", "configuration": {"readerMode": "ATTENDANCE", "heartbeatInterval": 60, "firmwareVersion": "2.4.1"}}]`<br>*Estado operativo de cada lector.* |
+| `/iot/readers` | `POST` | Registrar un lector (TS05). | `POST /api/v1/iot/readers` | **Body:** `id` (`RDR-X-000`), `name`, `deviceType`, `spaceId`, `configuration`. | `201 {"id": "RDR-A-304", "status": "REGISTERED", "availableActions": ["ACTIVATE", "START_MAINTENANCE"]}`<br>*`400 READER_ID_INVALID`, `409 READER_ID_TAKEN`.* |
+| `/iot/readers/{id}` | `GET` | Detalle con telemetría, incidencias y últimas lecturas. | `GET /api/v1/iot/readers/RDR-A-301` | **Path:** `id`. | `200 {"reader": {...}, "telemetry": [...], "incidents": [...], "recentTaps": [...]}`<br>*Últimas 20 muestras y 20 lecturas.* |
+| `/iot/readers/{id}/configuration` | `PUT` | Reemplazar la configuración (TS06). | `PUT /api/v1/iot/readers/RDR-A-301/configuration` | **Body:** `readerMode`, `communicationInterval`, `heartbeatInterval`, `firmwareVersion`. | `200 {"id": "RDR-A-301", "configuration": {...}}`<br>*`400 READER_CONFIGURATION_INVALID` con la lista `errors`.* |
+| `/iot/readers/{id}/activate` | `POST` | Activar un lector (TS07). | `POST /api/v1/iot/readers/RDR-A-304/activate` | **Path:** `id`. | `200 {"id": "RDR-A-304", "status": "ACTIVE"}`<br>*Desde REGISTERED o INACTIVE.* |
+| `/iot/readers/{id}/deactivate` | `POST` | Desactivar un lector (TS08). | `POST /api/v1/iot/readers/RDR-A-304/deactivate` | **Path:** `id`. | `200 {"id": "RDR-A-304", "status": "INACTIVE"}`<br>*`409 ACTION_NOT_ALLOWED` si el estado no lo permite.* |
+| `/iot/readers/{id}/start-maintenance` | `POST` | Poner un lector en mantenimiento (TS09). | `POST /api/v1/iot/readers/RDR-A-301/start-maintenance` | **Path:** `id`. | `200 {"id": "RDR-A-301", "status": "MAINTENANCE"}`<br>*El lector deja de procesar lecturas.* |
+| `/iot/readers/{id}/end-maintenance` | `POST` | Terminar el mantenimiento (TS09). | `POST /api/v1/iot/readers/RDR-A-301/end-maintenance` | **Path:** `id`. | `200 {"id": "RDR-A-301", "status": "ACTIVE"}` |
+| `/iot/readers/{id}/telemetry` | `GET` | Muestras de telemetría. | `GET /api/v1/iot/readers/RDR-A-301/telemetry?limit=50` | **Query:** `limit` (máx. 500). | `200 [{"capturedAt": "2026-10-07T09:49:30", "signalStrength": -61, "uptime": 86400, "status": "ACTIVE"}]`<br>*Una señal menor a -75 dBm pasa el lector a DEGRADED.* |
+| `/iot/readers/{id}/incidents` | `GET` | Incidencias de un lector. | `GET /api/v1/iot/readers/RDR-C-107/incidents?open=true` | **Query:** `open` (boolean). | `200 [{"type": "DEVICE_OFFLINE", "detectedAt": "...", "resolvedAt": null}]` |
+| `/iot/readers/{id}/tap-events` | `GET` | Lecturas de un lector (polling). | `GET /api/v1/iot/readers/RDR-A-301/tap-events?after=120` | **Query:** `after` (cursor), `limit` (máx. 200). | `200 {"items": [...], "nextCursor": "125"}`<br>*Solo devuelve los eventos nuevos desde el cursor.* |
+| `/iot/readers/{id}/taps` | `POST` | Simular una lectura de tarjeta. | `POST /api/v1/iot/readers/RDR-A-301/taps` | **Body:** `cardUid` (string). | `200 {"id": "...", "outcome": "ATTENDANCE", "tone": "success", "displayMessage": "Asistencia registrada ...", "source": "SIMULATOR"}`<br>*Publica la lectura en el broker como lo haría el lector y devuelve el resultado (`202` si sigue PENDING).* |
+| `/iot/tap-events` | `GET` | Lecturas de todos los lectores (polling). | `GET /api/v1/iot/tap-events?readerId=RDR-A-301` | **Query:** `readerId`, `after`, `limit`. | `200 {"items": [{"cardUid": "04:3D:9B:12:8F", "outcome": "ACCESS", "buffered": false}], "nextCursor": "130"}` |
+| `/iot/tap-events/{id}` | `GET` | Obtener una lectura. | `GET /api/v1/iot/tap-events/{id}` | **Path:** `id`. | `200 {"id": "...", "outcome": "REJECTED", "messageKey": "tap.cardInactive"}`<br>*`404 TAP_EVENT_NOT_FOUND`.* |
+| `/iot/incidents` | `GET` | Incidencias de todos los lectores. | `GET /api/v1/iot/incidents?open=true` | **Query:** `readerId`, `open`. | `200 [{"id": "...", "readerId": "RDR-C-107", "type": "DEVICE_OFFLINE", "resolvedAt": null}]` |
+| `/iot/incidents/{id}/resolve` | `POST` | Marcar una incidencia como resuelta. | `POST /api/v1/iot/incidents/{id}/resolve` | **Path:** `id`. | `200 {"id": "...", "resolvedAt": "2026-10-07T10:00:00"}`<br>*`409 INCIDENT_ALREADY_RESOLVED`.* |
+
++ **Class sessions (teacher)** — Swagger: grupo *Class sessions (teacher)* (rol TEACHER)
+
+| Endpoint / Ruta | Verbo HTTP | Acción implementada | Sintaxis de llamada | Parámetros | Ejemplo de Response y Descripción |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `/class-sessions/mine` | `GET` | Clases del docente en un día. | `GET /api/v1/class-sessions/mine?date=2026-10-07` | **Query:** `date` (opcional). | `200 [{"session": {"id": "...", "status": "IN_PROGRESS"}, "course": {...}, "counts": {"pending": 2, "present": 18, "late": 3, "absent": 0, "total": 25}}]` |
+| `/class-sessions/{id}` | `GET` | Detalle de una clase con su lista de alumnos. | `GET /api/v1/class-sessions/{id}` | **Path:** `id`. | `200 {"session": {...}, "roster": [{"code": "U202312966", "fullName": "...", "record": {"status": "PRESENT"}}]}`<br>*`403 NOT_YOUR_SESSION`.* |
+| `/class-sessions/{id}/attendance` | `GET` | Registros de asistencia (polling). | `GET /api/v1/class-sessions/{id}/attendance?after=10` | **Query:** `after`, `limit`. | `200 {"items": [{"cardHolderId": "...", "status": "PENDING", "checkInAt": "..."}], "nextCursor": "12"}` |
+| `/class-sessions/{id}/confirm-pending` | `POST` | Confirmar las marcas pendientes (TS14). | `POST /api/v1/class-sessions/{id}/confirm-pending` | **Path:** `id`. | `200 {"confirmed": 2}`<br>*Cada marca PENDING pasa a PRESENT o LATE según su hora. `409 NOTHING_TO_CONFIRM`.* |
+| `/class-sessions/{id}/attendance/{studentId}` | `PUT` | Editar el estado de un alumno con motivo (TS15). | `PUT /api/v1/class-sessions/{id}/attendance/ch-u202312966` | **Body:** `status`, `reason` (obligatorio). | `200 {"status": "PRESENT", "source": "TEACHER_EDIT", "editReason": "Llegó con el docente"}` |
+| `/class-sessions/{id}/attendance/{studentId}/justify` | `POST` | Justificar una inasistencia (TS16). | `POST /api/v1/class-sessions/{id}/attendance/ch-u202312966/justify` | **Body:** `reason`. | `200 {"status": "JUSTIFIED", ...}` |
+| `/class-sessions/attendance/mine` | `GET` | Marcas propias del docente. | `GET /api/v1/class-sessions/attendance/mine` | Ninguno. | `200 [{"record": {"checkInAt": "...", "checkOutAt": "...", "durationMinutes": 90}, "session": {...}, "course": {...}}]` |
+| `/class-sessions/meetings/mine` | `GET` | Reuniones a las que está invitado el docente. | `GET /api/v1/class-sessions/meetings/mine` | Ninguno. | `200 [{"session": {"type": "MEETING", ...}, "record": null}]` |
+
++ **Space access y Reservations** — Swagger: grupos *Space access (admin)* y *Reservations (admin)* (rol ADMIN)
+
+| Endpoint / Ruta | Verbo HTTP | Acción implementada | Sintaxis de llamada | Parámetros | Ejemplo de Response y Descripción |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `/access-records` | `GET` | Intentos de acceso (polling). | `GET /api/v1/access-records?decision=DENIED` | **Query:** `spaceId`, `cardHolderId`, `decision`, `after`, `limit`. | `200 {"items": [{"spaceId": "sp-lab-e", "decision": "DENIED", "denialReason": "UNAUTHORIZED_ROLE"}], "nextCursor": "40"}` |
+| `/work-shifts` | `GET` | Jornadas del personal. | `GET /api/v1/work-shifts?status=OPEN` | **Query:** `cardHolderId`, `status`, `date`. | `200 [{"cardHolderId": "...", "entryAt": "2026-10-07T07:58:00", "exitAt": null, "status": "OPEN"}]` |
+| `/card-holders/{id}/campus-presences` | `GET` | Permanencias en el campus (TS30). | `GET /api/v1/card-holders/{id}/campus-presences?from=...&to=...` | **Query:** `from`, `to`. | `200 {"items": [{"entryAt": "...", "exitAt": "...", "durationMinutes": 480}], "totalMinutes": 480}` |
+| `/spaces` | `POST` | Registrar un espacio (TS18). | `POST /api/v1/spaces` | **Body:** `code`, `name`, `type`, `building`, `floor`, `capacity`, `accessPolicy`, `allowedRoles`. | `201 {"id": "...", "code": "A-304", "status": "AVAILABLE"}`<br>*`409 SPACE_CODE_EXISTS`.* |
+| `/spaces/{id}/status` | `PATCH` | Cambiar el estado del espacio (TS18). | `PATCH /api/v1/spaces/sp-a301/status` | **Body:** `status` (`AVAILABLE` / `MAINTENANCE`). | `200 {"id": "sp-a301", "status": "MAINTENANCE"}`<br>*Las lecturas siguientes se deniegan con `SPACE_IN_MAINTENANCE`.* |
+| `/spaces/{id}/access-policy` | `PATCH` | Cambiar política y roles (TS28). | `PATCH /api/v1/spaces/sp-cub-l1/access-policy` | **Body:** `accessPolicy`, `allowedRoles`. | `200 {"id": "sp-cub-l1", "accessPolicy": "RESERVATION_REQUIRED", "allowedRoles": ["STUDENT"]}` |
+| `/spaces/{id}/occupancy` | `GET` | Aforo y ocupación actual (TS19). | `GET /api/v1/spaces/sp-ent-01/occupancy` | **Path:** `id`. | `200 {"capacity": 600, "currentOccupancy": 33, "isFull": false, "tracked": true}` |
+| `/spaces/{spaceId}/reservations` | `POST` | Reservar un espacio para un titular (TS20). | `POST /api/v1/spaces/sp-cub-l1/reservations` | **Body:** `cardHolderId`, `startTime`, `endTime`. | `201 {"reservationCode": "RES-2026-04872", "status": "CONFIRMED", "checkInWindowEnd": "2026-10-07T10:10:00"}`<br>*Si no se registra la tarjeta en 10 minutos, la reserva pasa a FORFEITED y se notifica por correo (US28).* |
+| `/spaces/{spaceId}/reservations` | `GET` | Reservas de un espacio en un rango (TS21). | `GET /api/v1/spaces/sp-cub-l1/reservations?from=...&to=...` | **Query:** `from`, `to`. | `200 [{"reservationCode": "RES-2026-04872", "status": "CHECKED_IN"}]` |
+| `/reservations/active` | `GET` | Reservas en curso (TS21). | `GET /api/v1/reservations/active` | Ninguno. | `200 [{"spaceId": "sp-cub-l1", "status": "CONFIRMED", ...}]` |
+| `/reservations/{reservationId}` | `GET` | Obtener una reserva (TS21). | `GET /api/v1/reservations/{reservationId}` | **Path:** `reservationId`. | `200 {"id": "...", "status": "CHECKED_IN", "checkedInAt": "2026-10-07T10:03:00"}` |
+| `/reservations/{reservationId}/cancel` | `POST` | Cancelar una reserva (TS20). | `POST /api/v1/reservations/{reservationId}/cancel` | **Path:** `reservationId`. | `200 {"status": "CANCELLED"}`<br>*`409 INVALID_RESERVATION_STATE` si no está CONFIRMED.* |
+
++ **Data management** — Swagger: grupo *Data management (admin)* (rol ADMIN)
+
+| Endpoint / Ruta | Verbo HTTP | Acción implementada | Sintaxis de llamada | Parámetros | Ejemplo de Response y Descripción |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `/dashboard` | `GET` | Métricas del día para el dashboard. | `GET /api/v1/dashboard?date=2026-10-07` | **Query:** `date` (opcional). | `200 {"attendance": {"byStatus": {...}, "rate": 73.7}, "access": {"granted": 33, "denied": 4}, "readings": {"today": 41, "byHour": [...], "recent": [...]}, "readersWithIncidents": 2}`<br>*Se calcula a partir de los registros de datos inmutables.* |
+| `/data-records` | `GET` | Registros de datos (polling, TS24). | `GET /api/v1/data-records?type=ACCESS` | **Query:** `type`, `source`, `subjectId`, `from`, `to`, `after`, `limit`. | `200 {"items": [{"sourceContext": "SPACE_AND_FACILITY", "dataType": "ACCESS", "payload": {"decision": "GRANTED"}}], "nextCursor": "88"}` |
+| `/reports/{type}` | `POST` | Solicitar un reporte semanal, mensual o semestral (TS26). | `POST /api/v1/reports/weekly` | **Path:** `type`. **Body opcional:** `periodStart`, `periodEnd` (`yyyy-MM-dd`). | `202 {"id": "...", "reportType": "WEEKLY", "status": "GENERATING"}`<br>*Se genera de forma asíncrona; se consulta hasta que pase a GENERATED.* |
+| `/reports` | `GET` | Listar los reportes (TS27). | `GET /api/v1/reports` | Ninguno. | `200 [{"id": "rep-001", "reportType": "WEEKLY", "status": "GENERATED", "summary": {"attendanceRate": 0, "accessGranted": 0, "peakHour": null}}]` |
+| `/reports/{id}` | `GET` | Detalle de un reporte con cifras por día (TS27). | `GET /api/v1/reports/rep-001` | **Path:** `id`. | `200 {"report": {...}, "days": [{"date": "2026-10-07", "readings": 41, "attendanceRate": 80.0, "accessGranted": 33, "accessDenied": 4}]}` |
+
+<br>
+
+**Interacción con la documentación**
+
+Se ingresó a Swagger UI, donde se muestran los endpoints agrupados por bounded context.
+
+<img src="assets/images/evidencesprint2/7r.png" alt="Swagger UI del Backend API" width="850">
+
+Se inició sesión con `POST /auth/sign-in` usando el usuario demo `admin@upc.edu.pe`. El token obtenido se ingresó en el botón **Authorize**.
+
+<img src="assets/images/evidencesprint2/8r.png" alt="Inicio de sesión y autorización en Swagger UI" width="850">
+
+Se ejecutó `GET /credentials?status=ACTIVE`, que devuelve las tarjetas de muestra con su titular y las acciones permitidas.
+
+<img src="assets/images/evidencesprint2/9r.png" alt="Consulta de credenciales en Swagger UI" width="850">
+
+<br>
+
+**Commits relacionados con la documentación de Web Services**
+
+| Repository| Branch | Commit Id| Commit Message | Commit Message Body|Commited on (Date)|
+|--------|---------------|------------|---------------|---------|--|
+| tarjepafi-backend|feature/frontend-feedback|39be188|fix|Add the signed-in user's credential endpoint, standardize validation errors, fix work-shift date filtering, and preserve reader connectivity when moving the simulated clock. Update demo access records and related API documentation and tests.|30/11/2026
+| tarjepafi-backend|develop|cae0313|Merge pull request #23 from ArquiEmergentes/feature/swagger-verified|Update PROGRESS.md|25/11/2026
+| tarjepafi-backend|feature/swagger-verified|6912f3c|Update PROGRESS.md|-|25/11/2026
+| tarjepafi-backend|develop|bc6b2a3|Merge pull request #22 from ArquiEmergentes/feature/swagger-examples|Document OpenAPI examples and error responses|25/11/2026
+| tarjepafi-backend|feature/swagger-examples|5139fcc|Document OpenAPI examples and error responses|Add examples for API request and response fields, document the shared Problem error response and Swagger authorization flow, and add tests to guard the OpenAPI documentation.|25/11/2026
+| tarjepafi-backend|develop|7286f31|Merge pull request #21 from ArquiEmergentes/feature/phase9-evidence|Document backend evidence and frontend handoff|25/11/2026
+| tarjepafi-backend|feature/phase9-evidence|52ce56e|Document backend evidence and frontend handoff|Add phase 9 evidence, a frontend integration guide, and a script to generate the deployed API endpoint inventory. Update progress and performance notes with verification results and remaining demo tasks.|25/11/2026
+| tarjepafi-backend|feature/phase8-verified|e75e505|docs: mark phase 8 deployed and verified|Freeze the reservations API contract after deployed verification and update progress to identify phase 9 as the next step.|24/11/2026
+| tarjepafi-backend|feature/phase7-verified|2b31cdd|docs: mark phase 7 verified|Record the deployed API verification for phase 7, freeze its contract, and set reservations as the next implementation step.|24/11/2026
+| tarjepafi-backend|feature/wokwi-reader-firmware|2bdb9b2|feat: support buffered taps and Wokwi tags|Persist and expose whether a tap was buffered offline, add an opt-in demo seed for Wokwi preset tags, and configure bearer JWT authorization in Swagger UI. Update API and deployment docs and adapter tests.|23/11/2026
+| tarjepafi-backend|feature/phase5-verified|7dba78b|docs: allow frontend dev port 4781|Add localhost:4781 to the default CORS origins and document it as the frontend development port, while retaining localhost:4200 for compatibility.|23/11/2026
+| tarjepafi-backend|feature/phase5-verified|1076b08|docs: record phase 5 deployment|Updated the API changelog and project progress with the Phase 5 deployment status, verification results, pending-tap behavior, and deployed-stack notes.|23/11/2026
+| tarjepafi-backend|feature/chile-central-region|3396675|docs: plan revision 4, frontend built separately from the API|The web app is no longer part of this plan: another team member rebuilds the frontend from the backend API and the Wokwi reader. Web app steps are replaced by API contract steps (Swagger, docs/API.md, docs/http files, frozen per phase), live lists become polling-friendly, Verify blocks use API reads, and the plan gains a frontend handoff section.|22/11/2026
+
+#### 7.2.2.7. Software Deployment Evidence for Sprint Review
+
+Durante este Sprint el equipo desplegó el Backend API en Microsoft Azure con la base de datos en Neon y automatizó su construcción con GitHub Actions. Además, conectó la Web App de Netlify a los servicios reales y el lector NFC simulado en Wokwi.
+
+Primero se creó el proyecto TarjePafi en Neon, con una base de datos PostgreSQL en la rama production, y se obtuvo su cadena de conexión para el backend.
+
+<img src="assets/images/evidencesprint2/2r.jpeg" alt="Proyecto PostgreSQL en Neon" width="850">
+
+Luego se configuró el workflow ci de GitHub Actions en el repositorio del backend. Con cada Pull Request y cada integración a develop, el workflow ejecuta las pruebas y publica la imagen Docker del backend en GitHub Container Registry.
+
+<img src="assets/images/evidencesprint2/3r.jpeg" alt="Workflow ci en GitHub Actions" width="850">
+
+En Azure, con la suscripción Azure for Students, se creó la aplicación web tarjepafi-api-pafi7k2 dentro del grupo de recursos rg-tarjepafi-demo, en la región Chile Central, con el plan asp-tarjepafi-demo (B1, Linux). La aplicación usa la imagen publicada por el workflow y tiene configuradas las variables de conexión a Neon, al broker RabbitMQ y el secreto JWT.
+
+<img src="assets/images/evidencesprint2/1r.jpeg" alt="App Service del Backend en Azure" width="850">
+
+Se verificó que el Backend API respondiera en el dominio público de Azure con la documentación de Swagger UI disponible.
+
+<img src="assets/images/evidencesprint2/4r.png" alt="Swagger UI desplegado en Azure" width="850">
+
+En la Web App se agregaron los archivos netlify.toml y _redirects, y la URL del API en environment.ts se cambió para apuntar al backend en Azure. Netlify volvió a compilar y publicar la aplicación en https://tarje-pafi.netlify.app.
+
+<img src="assets/images/evidencesprint2/5r.png" alt="Web App desplegada en Netlify" width="850">
+
+Finalmente, se cargó el firmware del lector en un proyecto ESP32 de Wokwi con el lector MFRC522, la pantalla LCD, los LEDs y el buzzer. El proyecto quedó conectado al broker de Azure para enviar las lecturas al backend.
+
+<img src="assets/images/evidencesprint2/6r.png" alt="Lector NFC simulado en Wokwi" width="850">
+
+#### 7.2.2.8. Team Collaboration Insights during Sprint
 
 
 ## 7.3. Validation Interviews
