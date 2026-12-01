@@ -305,6 +305,15 @@ Repositorio del reporte: 'https://github.com/ArquiEmergentes/tarjepafi-report'
       - [7.2.1.6. Services Documentation Evidence for Sprint Review](#7216-services-documentation-evidence-for-sprint-review)
       - [7.2.1.7. Software Deployment Evidence for Sprint Review](#7217-software-deployment-evidence-for-sprint-review)
       - [7.2.1.8. Team Collaboration Insights during Sprint](#7218-team-collaboration-insights-during-sprint)
+    - [7.2.2. Sprint 2](#722-sprint-2)
+      - [7.2.2.1. Sprint Planning 2](#7221-sprint-planning-2)
+      - [7.2.2.2. Sprint Backlog 2](#7222-sprint-backlog-2)
+      - [7.2.2.3. Development Evidence for Sprint Review](#7223-development-evidence-for-sprint-review)
+      - [7.2.2.4. Testing Suite Evidence for Sprint Review](#7224-testing-suite-evidence-for-sprint-review)
+      - [7.2.2.5. Execution Evidence for Sprint Review](#7225-execution-evidence-for-sprint-review)
+      - [7.2.2.6. Services Documentation Evidence for Sprint Review](#7226-services-documentation-evidence-for-sprint-review)
+      - [7.2.2.7. Software Deployment Evidence for Sprint Review](#7227-software-deployment-evidence-for-sprint-review)
+      - [7.2.2.8. Team Collaboration Insights during Sprint](#7228-team-collaboration-insights-during-sprint)
   - [7.3. Validation Interviews](#73-validation-interviews)
     - [7.3.1. Diseño de Entrevistas](#731-diseño-de-entrevistas)
     - [7.3.2. Registro de Entrevistas](#732-registro-de-entrevistas)
@@ -4124,14 +4133,14 @@ Este sprint combinó tareas de diseño visual, estructura HTML, desarrollo en Ja
 | **US09** | Sección de Preguntas Frecuentes (FAQ) | TK-US09-02 | Poblar contenido e integrar búsqueda | Cargar las preguntas frecuentes sobre TarjePAFI y añadir opción de filtrado/búsqueda rápida. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
 | **US10** | Baja de Tarjeta para Estudiantes Retirados | TK-US10-01 | Implementar lógica de desactivación/baja de tarjeta | Cambiar el estado de la credencial a "Desactivada" en el directorio de titulares. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
 | **US10** | Baja de Tarjeta para Estudiantes Retirados | TK-US10-02 | Probar rechazo de acceso para tarjetas dadas de baja | Verificar que cualquier intento de uso de una tarjeta desactivada sea denegado. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **US11** | Vinculación a Base de Datos | TK-US11-01 | Diseñar tabla y modelo de sincronización `card_holders` | Modelar la vinculación entre los UIDs de las tarjetas y el Padrón de Estudiantes. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **US11** | Vinculación a Base de Datos | TK-US11-02 | Manejo de excepciones y errores de "Estudiante no encontrado" | Emitir mensajes de error adecuados cuando una tarjeta no se encuentre en la BD. | 9 | 1.5 | Bruce Via Luna | To-Do |
+| **US11** | Vinculación a Base de Datos | TK-US11-01 | Diseñar tabla y modelo de sincronización `card_holders` | Modelar la vinculación entre los UIDs de las tarjetas y el Padrón de Estudiantes. | 9 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US11** | Vinculación a Base de Datos | TK-US11-02 | Manejo de excepciones y errores de "Estudiante no encontrado" | Emitir mensajes de error adecuados cuando una tarjeta no se encuentre en la BD. | 9 | 1 | Bruce Via Luna | To-Do |
 | **US13** | Reactivación de Tarjetas | TK-US13-01 | Desarrollar función de reactivación de credenciales | Cambiar el estado de la tarjeta de "Desactivada" a "Activa" tras la reincorporación. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
 | **US13** | Reactivación de Tarjetas | TK-US13-02 | Validar restitución inmediata de accesos | Confirmar que el estudiante reactivado pueda usar nuevamente todos los servicios autorizados. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **US14** | Personalización de Permisos de Acceso | TK-US14-01 | Interfaz de asignación de permisos por rol y tarjeta | Diseñar la vista administrativa para asignar roles y permisos a credenciales. | 9 | 1.5 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **US14** | Personalización de Permisos de Acceso | TK-US14-02 | Integración del guardado de permisos y validación de accesos | Aplicar inmediatamente las modificaciones de permisos en las puertas/lectores. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **US15** | Desactivación de Tarjetas por Matrícula Incompleta | TK-US15-01 | Crear proceso batch/event-driven de verificación de matrícula | Evaluar la fecha límite de matrícula frente al estado del estudiante. | 15 | 2.5 | Bruce Via Luna | To-Do |
-| **US15** | Desactivación de Tarjetas por Matrícula Incompleta | TK-US15-02 | Desactivar automáticamente tarjetas sin matrícula completa | Cambiar el estado de las credenciales a inactivo si no registraron matrícula a tiempo. | 15 | 2.5 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US14** | Personalización de Permisos de Acceso | TK-US14-01 | Interfaz de asignación de permisos por rol y tarjeta | Diseñar la vista administrativa para asignar roles y permisos a credenciales. | 9 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US14** | Personalización de Permisos de Acceso | TK-US14-02 | Integración del guardado de permisos y validación de accesos | Aplicar inmediatamente las modificaciones de permisos en las puertas/lectores. | 9 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US15** | Desactivación de Tarjetas por Matrícula Incompleta | TK-US15-01 | Crear proceso batch/event-driven de verificación de matrícula | Evaluar la fecha límite de matrícula frente al estado del estudiante. | 15 | 3 | Bruce Via Luna | To-Do |
+| **US15** | Desactivación de Tarjetas por Matrícula Incompleta | TK-US15-02 | Desactivar automáticamente tarjetas sin matrícula completa | Cambiar el estado de las credenciales a inactivo si no registraron matrícula a tiempo. | 15 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
 | **US16** | Registro de Asistencia Docente | TK-US16-01 | Desarrollar lógica de sesión docente al pasar tarjeta | Reconocer el tap del docente como disparador/consolidador de asistencia del aula. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
 | **US16** | Registro de Asistencia Docente | TK-US16-02 | Consolidar marcaciones previas de estudiantes | Asociar automáticamente los registros de los alumnos en cola a la sesión iniciada por el profesor. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
 | **US16** | Registro de Asistencia Docente | TK-US16-03 | Manejo de sesión sin estudiantes registrados | Generar notificación/informe cuando la sesión del docente no contenga marcaciones de alumnos. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
@@ -4145,52 +4154,50 @@ Este sprint combinó tareas de diseño visual, estructura HTML, desarrollo en Ja
 | **TS01** | Aprovisionamiento de cuentas administrativas | TK-TS01-02 | Cifrado BCrypt y prevención de duplicados | Aplicar BCrypt para contraseñas iniciales y verificar no re-crear cuentas existentes. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
 | **TS02** | Endpoint de inicio de sesión | TK-TS02-01 | Implementar DTOs y endpoint `POST /api/v1/auth/sign-in` | Crear la estructura de petición/respuesta y controller de autenticación. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
 | **TS02** | Endpoint de inicio de sesión | TK-TS02-02 | Generar Token JWT (`TokenResource`) y manejo de credenciales inválidas | Integrar generador de JWT y responder 401 Unauthorized / 400 Bad Request según corresponda. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS03** | Filtro de autenticación y autorización JWT | TK-TS03-01 | Implementar `JwtAuthenticationFilter` en la cadena de seguridad | Interceptación de solicitudes HTTP y extracción/validación de la cabecera `Authorization: Bearer`. | 9 | 1.5 | Bruce Via Luna | To-Do |
-| **TS03** | Filtro de autenticación y autorización JWT | TK-TS03-02 | Configurar autorización basada en roles (401 vs 403) | Proteger endpoints administrativos garantizando respuestas HTTP 401 y 403 según el rol. | 9 | 1.5 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS04** | Endpoint de perfil autenticado | TK-TS04-01 | Implementar `GET /api/v1/auth/me` con retorno de `UserResource` | Retornar los datos del usuario autenticado excluyendo el hash de la contraseña. | 3 | 0.5 | Piero Alberto Velarde Luyo | To-Do |
-| **TS04** | Endpoint de perfil autenticado | TK-TS04-02 | Validar estado de cuenta (401) | Rechazar el token de una cuenta suspendida o inactiva. | 3 | 0.5 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS03** | Filtro de autenticación y autorización JWT | TK-TS03-01 | Implementar `JwtAuthenticationFilter` en la cadena de seguridad | Interceptación de solicitudes HTTP y extracción/validación de la cabecera `Authorization: Bearer`. | 9 | 1 | Bruce Via Luna | To-Do |
+| **TS03** | Filtro de autenticación y autorización JWT | TK-TS03-02 | Configurar autorización basada en roles (401 vs 403) | Proteger endpoints administrativos garantizando respuestas HTTP 401 y 403 según el rol. | 9 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS04** | Endpoint de perfil autenticado | TK-TS04-01 | Implementar `GET /api/v1/auth/me` con retorno de `UserResource` | Retornar los datos del usuario autenticado excluyendo el hash de la contraseña. | 3 | 1 | Piero Alberto Velarde Luyo | To-Do |
 | **TS05** | Endpoint de registro de lectores IoT | TK-TS05-01 | Definir DTOs, contrato OpenAPI y validar payload | Crear las clases de Request/Response y reglas de validación para `POST /api/v1/iot/readers`. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
 | **TS05** | Endpoint de registro de lectores IoT | TK-TS05-02 | Implementar lógica de dominio de Readers y manejo de duplicados | Escribir servicios de validación de `readerId` existente y control de excepciones. | 12 | 2 | Bruce Via Luna | To-Do |
-| **TS05** | Endpoint de registro de lectores IoT | TK-TS05-03 | Publicar el cambio de estado y persistir | Guardar el lector y publicar `iot.reader-status-changed`. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS05** | Endpoint de registro de lectores IoT | TK-TS05-03 | Publicación de evento `ReaderRegistered` y persistencia DB | Mapear entidades JPA/DB y publicar evento de integración tras el guardado exitoso. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS05** | Endpoint de registro de lectores IoT | TK-TS05-04 | Pruebas unitarias e integración en `POST /api/v1/iot/readers` | Cobertura de tests para casos 201 Created, 409 Conflict y 400 Bad Request. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **TS06** | Endpoint de consulta de lector IoT | TK-TS06-01 | Implementar DTO `ReaderResource` y mapeo de datos de lector | Crear la estructura de respuesta con estado, ubicación y `lastSeenAt`. | 3 | 0.5 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS06** | Endpoint de consulta de lector IoT | TK-TS06-02 | Implementar `GET /api/v1/iot/readers/{readerId}` y manejar 404 Not Found | Desarrollar el controlador para buscar lectores y retornar 404 si no existen. | 3 | 0.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS07** | Endpoint de configuración de lector IoT | TK-TS07-01 | Implementar `PUT /api/v1/iot/readers/{readerId}/configuration` | Reemplazar la configuración del lector. | 9 | 1.5 | Bruce Via Luna | To-Do |
-| **TS07** | Endpoint de configuración de lector IoT | TK-TS07-02 | Validar reglas de configuración | Responder 400 con las reglas incumplidas y conservar la anterior. | 9 | 1.5 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS08** | Endpoints de activación y desactivación de lectores | TK-TS08-01 | Implementar `/activate` | Pasar a ACTIVE y publicar `iot.reader-status-changed`. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **TS08** | Endpoints de activación y desactivación de lectores | TK-TS08-02 | Implementar `/deactivate` | Pasar a INACTIVE, publicar el cambio y rechazar sus lecturas. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS09** | Telemetría y mantenimiento de lectores | TK-TS09-01 | Implementar `GET /api/v1/iot/readers/{readerId}/telemetry` | Retornar lista de telemetría ordenada cronológicamente por `capturedAt`. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS09** | Telemetría y mantenimiento de lectores | TK-TS09-02 | Detalle y mantenimiento del lector | Exponer estado y última comunicación, e inicio y fin de mantenimiento. | 9 | 1.5 | Bruce Via Luna | To-Do |
+| **TS06** | Endpoint de consulta de lector IoT | TK-TS06-02 | Implementar `GET /api/v1/iot/readers/{readerId}` y manejar 404 Not Found | Desarrollar el controlador para buscar lectores y retornar 404 si no existen. | 3 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS07** | Endpoint de configuración de lector IoT | TK-TS07-01 | Implementar `PATCH /api/v1/iot/readers/{readerId}/configuration` | Crear endpoint para actualizar parámetros del `ConfigurationProfile`. | 9 | 2 | Bruce Via Luna | To-Do |
+| **TS07** | Endpoint de configuración de lector IoT | TK-TS07-02 | Validar reglas del dominio y emitir `DeviceConfigured` | Mantener configuración previa en caso de 400 Bad Request y publicar evento si es válido. | 9 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS08** | Endpoints de activación y desactivación de lectores | TK-TS08-01 | Implementar `POST /api/v1/iot/readers/{readerId}/activate` y evento `DeviceActivated` | Cambiar estado a activo y notificar evento de activación. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **TS08** | Endpoints de activación y desactivación de lectores | TK-TS08-02 | Implementar `POST /api/v1/iot/readers/{readerId}/deactivate` y omitir `CardTapEvent` | Pasar a inactivo, publicar `DeviceDeactivated` y filtrar sus lecturas posteriores. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS09** | Endpoints de telemetría y salud de lectores | TK-TS09-01 | Implementar `GET /api/v1/iot/readers/{readerId}/telemetry` | Retornar lista de telemetría ordenada cronológicamente por `capturedAt`. | 9 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS09** | Endpoints de telemetría y salud de lectores | TK-TS09-02 | Implementar `GET /api/v1/iot/readers/{readerId}/health` | Retornar estado de salud actual del lector y marca de última comunicación. | 9 | 1 | Bruce Via Luna | To-Do |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | TK-TS10-01 | Configurar colas, exchanges y binding de RabbitMQ | Definir arquitectura de mensajería para eventos de lecturas NFC. | 12 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | TK-TS10-02 | Implementar `DevicePayloadAdapter` | Traducir los payloads heterogéneos del hardware a la estructura estándar de dominio. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | TK-TS10-03 | Desarrollar `DeviceEventConsumer` | Escuchar mensajes de RabbitMQ, validar estado del lector y emitir `CardTapEvent`. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
 | **TS10** | Ingesta de lecturas NFC mediante RabbitMQ y ACL | TK-TS10-04 | Manejo de lecturas no autorizadas y Dead-Letter Queue | Descartar lecturas de lectores no registrados y enrutar payloads malformados a la DLQ. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS11** | Procesamiento de heartbeats y detección de lectores desconectados | TK-TS11-01 | Implementar actualización de `lastSeenAt` con heartbeats | Procesar mensajes periódicos para actualizar la salud del lector. | 15 | 2.5 | Bruce Via Luna | To-Do |
-| **TS11** | Procesamiento de heartbeats y detección de lectores desconectados | TK-TS11-02 | Job de detección de desconexión y emisión de `DeviceOfflineDetected` | Evaluar lectores que superen el umbral sin comunicación, marcarlos como offline y registrar incidencia. | 15 | 2.5 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS12** | Cierre automático de sesiones de clase | TK-TS12-01 | Cierre automático de sesiones | Cerrar las sesiones 15 minutos después de su fin. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **TS12** | Cierre automático de sesiones de clase | TK-TS12-02 | Registrar inasistencias | Crear registros ABSENT para quienes no marcaron. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS12** | Cierre automático de sesiones de clase | TK-TS12-03 | Publicar el cierre | Publicar `attendance.session-closed` sin repetir cierres. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS11** | Procesamiento de heartbeats y detección de lectores desconectados | TK-TS11-01 | Implementar actualización de `lastSeenAt` con heartbeats | Procesar mensajes periódicos para actualizar la salud del lector. | 15 | 3 | Bruce Via Luna | To-Do |
+| **TS11** | Procesamiento de heartbeats y detección de lectores desconectados | TK-TS11-02 | Job de detección de desconexión y emisión de `DeviceOfflineDetected` | Evaluar lectores que superen el umbral sin comunicación, marcarlos como offline y registrar incidencia. | 15 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS12** | Cierre automático de sesiones de clase | TK-TS12-01 | Configurar consumidores para `ClassSessionStarted` y `ClassSessionEnded` | Suscribir el bounded context de asistencia a los eventos de inicio y fin de clase. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **TS12** | Cierre automático de sesiones de clase | TK-TS12-02 | Implementar idempotencia en creación de `ClassSession` | Garantizar que el procesamiento evite duplicados usando `externalSessionCode`. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS12** | Cierre automático de sesiones de clase | TK-TS12-03 | Implementar lógica de cierre de ventana de asistencia | Manejar la actualización de estado a cerrado al recibir `ClassSessionEnded`. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
 | **TS13** | Registro de asistencia a partir de CardTapEvent | TK-TS13-01 | Implementar `CardTapEventConsumer` en Academic Attendance | Escuchar `CardTapEvent` y orquestar la conversión a `RegisterAttendanceCommand`. | 12 | 2 | Bruce Via Luna | To-Do |
 | **TS13** | Registro de asistencia a partir de CardTapEvent | TK-TS13-02 | Evaluar reglas de negocio de puntualidad (PRESENT vs LATE) | Verificar la tolerancia de tiempo de la sesión para asignar la marca correspondiente. | 12 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS13** | Registro de asistencia a partir de CardTapEvent | TK-TS13-03 | Manejo de rechazos de asistencia (`AttendanceRejected`) | Validar vigencia de tarjeta y existencia de sesión activa en el aula para emitir rechazos. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
 | **TS13** | Registro de asistencia a partir de CardTapEvent | TK-TS13-04 | Pruebas de idempotencia por `eventId` e integración | Garantizar el descarte de marcaciones duplicadas recibidas en ráfaga. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS17** | Endpoints de consulta de asistencia del docente | TK-TS17-01 | Implementar `GET /api/v1/class-sessions/{sessionId}/attendance` | Crear endpoint para listar marcas de asistencia por sesión de clase. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS17** | Endpoints de consulta de asistencia del docente | TK-TS17-02 | Historial propio del docente | Implementar `/attendance/mine` y `/meetings/mine`. | 9 | 1.5 | Bruce Via Luna | To-Do |
-| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-01 | Consumidor de accesos y jornadas | Registrar accesos en torniquetes y abrir o cerrar jornadas. | 12 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-02 | Control de zonas restringidas | Validar permisos y roles, y publicar `space.access-denied`. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
-| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-03 | Check-in de reservas | Pasar a CHECKED_IN y publicar `space.reservation-activated`. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-04 | Reparto de lecturas e idempotencia | Dejar las aulas a asistencia y no reprocesar eventos. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-01 | Diseñar modelo inmutable `DataRecord` y persistencia | Crear estructura de almacenamiento histórico centralizado para Data Management. | 10 | 1.5 | Bruce Via Luna | To-Do |
-| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-02 | Consumidor multiorigen | Consumir eventos de IoT, asistencia, espacios y credenciales. | 10 | 1.5 | Erick Leonardo Palomino Fiestas | To-Do |
-| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-03 | Validación y dead-letter queue | Enviar a la DLQ los eventos inconsistentes y descartar duplicados. | 10 | 2 | Piero Alberto Velarde Luyo | To-Do |
-| **TS25** | Endpoints de registros históricos y panel | TK-TS25-01 | Implementar `GET /api/v1/data-records` | Listar registros con cursor. | 9 | 1.5 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS25** | Endpoints de registros históricos y panel | TK-TS25-02 | Filtros y panel | Filtrar por tipo, origen, sujeto y fechas, e implementar `/dashboard`. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS26** | Endpoints de generación de reportes | TK-TS26-01 | Implementar `POST /api/v1/reports/weekly`, `/monthly` y `/semester` | Crear endpoints de solicitud de consolidación de reportes. | 15 | 2.5 | Bruce Via Luna | To-Do |
-| **TS26** | Endpoints de generación de reportes | TK-TS26-02 | Consolidación asíncrona | Generar los resúmenes de `GENERATING` a `GENERATED`. | 15 | 2.5 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS17** | Endpoints de consulta de asistencia del docente | TK-TS17-01 | Implementar `GET /api/v1/class-sessions/{sessionId}/attendance` | Crear endpoint para listar marcas de asistencia por sesión de clase. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS17** | Endpoints de consulta de asistencia del docente | TK-TS17-02 | Implementar `GET /api/v1/card-holders/{cardHolderId}/attendance-history` con validación de rango | Retornar historial por titular validando que `from` sea menor o igual a `to`. | 9 | 2 | Bruce Via Luna | To-Do |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-01 | Desarrollar `SpaceCardTapEventConsumer` para ingresos y salidas de campus | Controlar ocupación, permanencia y publicación de `CampusEntryGranted` / `CampusExitRecorded`. | 12 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-02 | Lógica de control para zonas restringidas (`SpaceAccessDenied`) | Validar roles autorizados en áreas de acceso exclusivo del personal. | 12 | 2 | Piero Alberto Velarde Luyo | To-Do |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-03 | Implementar Check-in de reservas en espacios | Cambiar estado de reserva a `CHECKED_IN` e ingresar eventos `ReservationActivated`. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS22** | Control de acceso, jornadas y activación de reservas a partir de CardTapEvent | TK-TS22-04 | Manejo de lecturas fuera de alcance, DLQ e idempotencia | Filtrar eventos de aulas o lectores sin espacio configurado y evitar reprocesamiento. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-01 | Diseñar modelo inmutable `DataRecord` y persistencia | Crear estructura de almacenamiento histórico centralizado para Data Management. | 10 | 1 | Bruce Via Luna | To-Do |
+| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-02 | Implementar consumidor multiorigen (IoT, Attendance, Space) | Consumir eventos de los 3 bounded contexts e ingerirlos como `DataRegistered`. | 10 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS24** | Ingesta de eventos al historial de datos | TK-TS24-03 | Validación de coherencia y manejo de incoherencias (`DataRegistrationError`) | Filtrar eventos con inconsistencias de context/dataType y asegurar descarte de duplicados. | 10 | 2 | Piero Alberto Velarde Luyo | To-Do |
+| **TS25** | Endpoints de registros históricos y panel | TK-TS25-01 | Implementar `GET /api/v1/data-records` y `/{dataRecordId}` | Desarrollar controladores para lectura general de registros históricos. | 9 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS25** | Endpoints de registros históricos y panel | TK-TS25-02 | Implementar filtros `/period` y `/type/{dataType}` con validaciones | Permitir filtrado por rango de fechas y validar la enumeración de `dataType`. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS26** | Endpoints de generación de reportes | TK-TS26-01 | Implementar `POST /api/v1/reports/weekly`, `/monthly` y `/semester` | Crear endpoints de solicitud de consolidación de reportes. | 15 | 2 | Bruce Via Luna | To-Do |
+| **TS26** | Endpoints de generación de reportes | TK-TS26-02 | Proceso asíncrono de consolidación y publicación de eventos | Generar resúmenes en estado `GENERATING` -> `GENERATED` y publicar eventos. | 15 | 3 | Erick Leonardo Palomino Fiestas | To-Do |
 | **TS27** | Endpoints de consulta de reportes | TK-TS27-01 | Implementar `GET /api/v1/reports` y `/{reportId}` | Crear endpoints para listar reportes ordenados y ver resumen detallado. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
-| **TS27** | Endpoints de consulta de reportes | TK-TS27-02 | Detalle por día | Devolver las cifras diarias de cada reporte. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
-| **TS29** | Puerto del directorio de titulares | TK-TS29-01 | Definir puerto `CardHolderDirectoryPort` y modelo snapshot | Crear interfaz y DTOs de lectura del directorio de titulares. | 9 | 1.5 | Renzo Sebastian Rivera Ratachi | To-Do |
-| **TS29** | Puerto del directorio de titulares | TK-TS29-02 | Implementar adaptador sobre la tabla `card_holders` | Consultar estado, rol y vigencia de la credencial retornando política `CARD_INACTIVE`. | 9 | 1.5 | Bruce Via Luna | To-Do |
+| **TS27** | Endpoints de consulta de reportes | TK-TS27-02 | Implementar endpoints específicos `/weekly`, `/monthly`, `/semester` | Exponer vistas de lectura agrupadas por la periodicidad del reporte. | 6 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS29** | Puerto del directorio de titulares | TK-TS29-01 | Definir puerto `CardHolderDirectoryPort` y modelo snapshot | Crear interfaz y DTOs de lectura del directorio de titulares. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS29** | Puerto del directorio de titulares | TK-TS29-02 | Implementar adaptador sobre la tabla `card_holders` | Consultar estado, rol y vigencia de la credencial retornando política `CARD_INACTIVE`. | 9 | 2 | Bruce Via Luna | To-Do |
 
 #### 7.2.1.3. Development Evidence for Sprint Review
 
@@ -4987,6 +4994,107 @@ Durante el desarrollo de este Sprint, el equipo de trabajo coordinó de manera c
 La distribución y participación activa de los integrantes del equipo se reflejó en el flujo de control de versiones con Git y GitHub, asegurando contribuciones en los componentes clave del sistema.
 
 <img src="assets/images/evidence/team-evidence.png" alt="Evidencia del equipo" width="850">
+
+### 7.2.1. Sprint 2
+
+El objetivo principal del Sprint 1 fue implementar las secciones principales de la Landing Page y el frontend de TarjePafi y desarrollar las funcionalidades base del backend para la gestión de proyectos y tareas.
+Este sprint combinó tareas de diseño visual, estructura HTML, desarrollo en JavaScript y construcción de endpoints.
+
+#### 7.2.2.1. Sprint Planning 2
+
+| Elemento | Detalle |
+|-----------|----------|
+| Sprint # | Sprint 2 |
+| Fecha | 26 de noviembre del 2026 |
+| Hora | 5:00 p.m. |
+| Lugar | Virtual – Google Meet |
+| Elaborado por | Erick Leonardo Palomino Fiestas |
+| Participantes (Reunión de planificación) | Todos los participantes |
+| Resumen de la revisión anterior | Iniciar la creacion de un frontend y consumo efectivo de un backend Mockup para la visualizacion de interfaces y acceso a funciones basicas|
+| Resumen de la retrospectiva anterior |Se lograron dichos objetivos para acercarse de forma mas rapida a la resolucion del Frontend y pasar a la version final de la aplicacion |
+| Objetivo del Sprint | El objetivo de este sprint es culminar el desarrollo total del proyecto, desarrollando la landing page y terminando con el frontend, backen y almacenamiento de datos para la gestión de cuentas y demostracion de funcionamiento. Se busca garantizar que los usuarios accedan a la version final de la aplicacion.<br> Resultado esperado: Desplegar la primera final del sistema. <br>Impacto: Validar la propuesta de valor y realizar un despliegue completo.<br> Usuarios objetivo: Personas dentro de espacios universitarios.<br> Evento clave: Los usuarios pueden usar las tarjetas en una simulacion y se acceder a las funciones adecuadas para cada rol. |
+| Velocidad del Sprint | 85 Story Points |
+| Suma de Story Points | 105 + 85 = 190 Story Points  |
+
+#### 7.2.2.2. Sprint Backlog 2
+
+| Código US / TS | Título | Id de Tarea | Título de la Tarea | Descripción | Estimación (hrs) | Story Points | Asignado a | Estado |
+| :--- | :--- | :--- | :--- | :--- | :---: | :---: | :--- | :---: |
+| **US01** | Registro de Asistencia Estudiantil | TK-US01-01 | Configurar lector NFC para lectura de tarjetas de estudiantes | Programar el lector físico para capturar la tarjeta del estudiante en la puerta del aula. | 12 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US01** | Registro de Asistencia Estudiantil | TK-US01-02 | Integración del pipeline de marcación automática | Conectar la lectura física con la transmisión en tiempo real hacia el servicio de asistencia. | 12 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US01** | Registro de Asistencia Estudiantil | TK-US01-03 | Pruebas end-to-end de marcación estudiantil | Validar el flujo desde la marcación en puerta hasta la persistencia del registro. | 6 | 1 | Bruce Via Luna | To-Do |
+| **US02** | Confirmación de Asistencia | TK-US02-01 | Diseñar interfaz visual/auditiva de retroalimentación en lector | Configurar pantalla LED/Buzzer del lector para mostrar la confirmación. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US02** | Confirmación de Asistencia | TK-US02-02 | Implementar transmisión del evento "Asistencia tomada" al dispositivo | Enviar señal de respuesta inmediata desde el backend/gateway al hardware. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **US03** | Reserva y Activación de Espacios de Estudio | TK-US03-01 | Integrar lectura de tarjeta en cubículos de estudio | Configurar validación física de tarjeta en la entrada de cubículos reservados. | 15 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US03** | Reserva y Activación de Espacios de Estudio | TK-US03-02 | Flujo de activación física y confirmación de ocupación | Conectar el tap con la confirmación presencial y apertura del ambiente. | 15 | 3 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US04** | Visualización de Reportes Administrativos | TK-US04-01 | Diseñar Dashboard UI de reportes y afluencia | Crear componentes gráficos para visualizar la afluencia de personas y métricas globales. | 15 | 3 | Bruce Via Luna | To-Do |
+| **US04** | Visualización de Reportes Administrativos | TK-US04-02 | Consumir endpoints de reportes generados | Conectar el Dashboard con los servicios backend de reportes semanales, mensuales y semestrales. | 15 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US06** | Acceso Multicentro con la Tarjeta | TK-US06-01 | Habilitar lecturas NFC en puntos de biblioteca y laboratorios | Registrar y configurar lectores en puntos de acceso diversos fuera de las aulas. | 9 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **US06** | Acceso Multicentro con la Tarjeta | TK-US06-02 | Validar accesos transversales por credencial activa | Permitir validación multicentro consultando los permisos unificados de la tarjeta. | 9 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US07** | Participación en Eventos Universitarios | TK-US07-01 | Integrar lecturas NFC en puntos de acceso a eventos | Configurar terminales móviles o fijos para control de asistencia a eventos extracurriculares. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US07** | Participación en Eventos Universitarios | TK-US07-02 | Validar inscripción y registrar ingreso de estudiantes | Verificar si el estudiante está registrado en el evento y emitir la marca correspondiente. | 9 | 2 | Bruce Via Luna | To-Do |
+| **US08** | Identificación Estudiantil | TK-US08-01 | Desarrollar vista/terminal de verificación de identidad estudiantil | Implementar interfaz para que el personal visualice los datos del estudiante al escanear tarjeta. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US08** | Identificación Estudiantil | TK-US08-02 | Conectar consulta de datos básicos de titular por UID | Retornar foto y datos principales del alumno al pasar su tarjeta por el lector. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **US12** | Control de Acceso en Áreas Restringidas | TK-US12-01 | Desarrollar mensajes de rechazo en lector para zonas no autorizadas | Enviar señalización de "Acceso Denegado" al hardware cuando un usuario no tenga permiso. | 9 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US12** | Control de Acceso en Áreas Restringidas | TK-US12-02 | Registrar incidencias de intento de ingreso no autorizado | Persistir el evento de denegación en la base de datos para auditoría de seguridad. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US17** | Registro de Horas de Trabajo del Personal | TK-US17-01 | Marcación de salida al pasar tarjeta al final de la jornada | Registrar el evento de cierre de jornada laboral al realizar tap en los torniquetes/lectores. | 9 | 2 | Bruce Via Luna | To-Do |
+| **US17** | Registro de Horas de Trabajo del Personal | TK-US17-02 | Cálculo de jornada y acumulación de horas del personal | Calcular la diferencia entre entrada y salida para el control de horas trabajadas. | 9 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US19** | Visualización de Horas Acumuladas en Espacios | TK-US19-01 | Diseñar vista de uso de espacios en dashboard administrativo | Crear gráficos y métricas visuales de horas acumuladas de uso por ambiente. | 9 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **US19** | Visualización de Horas Acumuladas en Espacios | TK-US19-02 | Integrar consulta de horas desde el módulo de datos | Conectar los endpoints históricos para calcular totales de ocupación acumulada. | 9 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US20** | Historial de Asistencia Docente | TK-US20-01 | Interfaz de consulta de historial de escaneo para profesores | Diseñar vista con el registro cronológico detallado de marcaciones del docente. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US20** | Historial de Asistencia Docente | TK-US20-02 | Conectar interfaz con endpoints de consulta por titular | Consumir el historial del titular garantizando precisión en marcas de fecha y hora. | 9 | 2 | Bruce Via Luna | To-Do |
+| **US21** | Registro de Asistencia en Reuniones | TK-US21-01 | Habilitar modo "Reunión/Capacitación" en lectores de salas | Configurar el contexto de marcación para eventos administrativos o docentes no académicos. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US21** | Registro de Asistencia en Reuniones | TK-US21-02 | Registrar marcación de presencia en reuniones | Persistir la asistencia del profesor a reuniones dentro de su historial integral. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **US22** | Registro de Llegada a Clases | TK-US22-01 | Captura de timestamp de llegada del docente | Guardar la marca temporal exacta y ubicación al escanear la tarjeta del profesor al inicio. | 9 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US22** | Registro de Llegada a Clases | TK-US22-02 | Integración de control de horas trabajadas docente | Conectar el timestamp de ingreso con el reporte de cumplimiento de horario del docente. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US23** | Registro de Duración de Clases | TK-US23-01 | Lógica de cálculo de tiempo transcurrido entre taps de inicio y fin | Calcular la diferencia exacta de tiempo entre el escaneo de entrada y salida del docente. | 9 | 2 | Bruce Via Luna | To-Do |
+| **US23** | Registro de Duración de Clases | TK-US23-02 | Persistencia de duración de clase en el expediente académico | Almacenar el total de minutos/horas dictados por sesión finalizada. | 9 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US24** | Cierre de Turno | TK-US24-01 | Flujo de marcado de cierre de turno operativo | Procesar la marcación explícita de fin de turno del personal administrativo/de servicio. | 9 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **US24** | Cierre de Turno | TK-US24-02 | Validación de turno completo y consolidación de registro | Confirmar la coherencia del turno finalizado y actualizar el estado de permanencia. | 9 | 2 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **US25** | Registro de Curso y Materia | TK-US25-01 | Mapear asignación de aula/horario con curso y materia | Asociar la ubicación del lector y la hora del tap con la programación académica del profesor. | 9 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **US25** | Registro de Curso y Materia | TK-US25-02 | Exponer detalle de curso en el registro de asistencia docente | Añadir el nombre del curso y materia a los registros de marcación generados. | 9 | 1 | Bruce Via Luna | To-Do |
+| **US28** | Liberación de Reserva | TK-US28-01 | Configurar temporizador de tolerancia de 10 minutos para reservas | Establecer la regla temporal de cancelación automática de reservas incumplidas. | 9 | 2 | Erick Leonardo Palomino Fiestas | To-Do |
+| **US28** | Liberación de Reserva | TK-US28-02 | Notificar y actualizar disponibilidad en panel administrativo | Reflejar de inmediato la liberación del espacio en el dashboard de administración. | 9 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **TS14** | Endpoints de apertura y cierre de la ventana de asistencia | TK-TS14-01 | Implementar `POST /api/v1/class-sessions/{sessionId}/attendance-window/open` | Desarrollar endpoint para apertura manual de la ventana de marcación. | 9 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS14** | Endpoints de apertura y cierre de la ventana de asistencia | TK-TS14-02 | Implementar `POST /api/v1/class-sessions/{sessionId}/attendance-window/close` | Desarrollar endpoint para cierre anticipado/manual de la ventana. | 9 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS15** | Endpoint de registro manual de asistencia | TK-TS15-01 | Implementar `POST /api/v1/attendance-records` | Crear controlador para registrar marcaciones manuales sin lector físico. | 6 | 1 | Bruce Via Luna | To-Do |
+| **TS15** | Endpoint de registro manual de asistencia | TK-TS15-02 | Validación de datos y flujo de pruebas | Integrar reglas de validación y habilitar pruebas del flujo de asistencia. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS16** | Endpoint de justificación de inasistencias | TK-TS16-01 | Implementar `POST /api/v1/class-sessions/{sessionId}/justifications` | Crear endpoint para subir y vincular justificaciones de inasistencia. | 9 | 2 | Piero Alberto Velarde Luyo | To-Do |
+| **TS16** | Endpoint de justificación de inasistencias | TK-TS16-02 | Actualizar estado de registro de asistencia a JUSTIFIED | Modificar la marca de inasistencia previa según la justificación aprobada. | 9 | 1 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS18** | Endpoints de gestión de espacios | TK-TS18-01 | Implementar `POST /api/v1/admin/spaces` | Crear endpoint para registro de nuevos espacios físicos en el campus. | 9 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS18** | Endpoints de gestión de espacios | TK-TS18-02 | Implementar `PATCH /api/v1/admin/spaces/{spaceId}/status` | Desarrollar lógica de actualización de estado operativo de espacios. | 9 | 2 | Bruce Via Luna | To-Do |
+| **TS19** | Endpoints de consulta de espacios y aforo | TK-TS19-01 | Implementar `GET /api/v1/admin/spaces` y `/{spaceId}` | Desarrollar endpoints para listar y ver detalles de espacios. | 6 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS19** | Endpoints de consulta de espacios y aforo | TK-TS19-02 | Implementar `GET /api/v1/admin/spaces/{spaceId}/occupancy` | Calcular y responder el aforo y ocupación actual en tiempo real. | 6 | 1 | Piero Alberto Velarde Luyo | To-Do |
+| **TS20** | Endpoints de registro y cancelación de reservas | TK-TS20-01 | Implementar `POST /api/v1/admin/spaces/{spaceId}/reservations` | Crear endpoint para programar reservas de espacios por la administración. | 15 | 3 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS20** | Endpoints de registro y cancelación de reservas | TK-TS20-02 | Implementar `POST /api/v1/admin/reservations/{reservationId}/cancel` | Crear endpoint para cancelación explícita de reservas existentes. | 15 | 2 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS21** | Endpoints de consulta de reservas | TK-TS21-01 | Implementar `GET /api/v1/admin/reservations/{reservationId}` y `/active` | Crear endpoints para consulta de detalle y reservas actualmente en curso. | 9 | 2 | Bruce Via Luna | To-Do |
+| **TS21** | Endpoints de consulta de reservas | TK-TS21-02 | Implementar `GET /api/v1/admin/spaces/{spaceId}/reservations` | Consultar el historial de reservas filtrado por espacio. | 9 | 1 | Erick Leonardo Palomino Fiestas | To-Do |
+| **TS23** | Liberación automática y cierre de reservas | TK-TS23-01 | Implementar Job programado (`@Scheduled`) de evaluación de reservas | Crear proceso en segundo plano que se ejecute cada minuto revisando reservas activas. | 15 | 2  | Piero Alberto Velarde Luyo | To-Do |
+| **TS23** | Liberación automática y cierre de reservas | TK-TS23-02 | Desarrollar reglas de expiración por no check-in (10 min) y cierre de franja | Marcar reservas como perdidas y actualizar espacios a disponibles tras fin de franja. | 15 | 3 | Javier Sebastián Gonzales Alvarado | To-Do |
+| **TS28** | Endpoint de cambio de política de acceso de un espacio | TK-TS28-01 | Implementar `PATCH /api/v1/admin/spaces/{spaceId}/access-policy` | Crear controlador para recibir la actualización de roles autorizados por espacio. | 6 | 1 | Renzo Sebastian Rivera Ratachi | To-Do |
+| **TS28** | Endpoint de cambio de política de acceso de un espacio | TK-TS28-02 | Persistir y aplicar nueva política de acceso en runtime | Guardar los cambios y actualizar el control de acceso inmediato para el espacio. | 6 | 1 | Bruce Via Luna | To-Do |
+| **TS30** | Endpoint de consulta de permanencias en el campus | TK-TS30-01 | Implementar `GET /api/v1/admin/card-holders/{cardHolderId}/campus-presences` | Desarrollar endpoint para consultar entradas, salidas y calcular horas acumuladas. | 18 | 3 | Erick Leonardo Palomino Fiestas | To-Do |
+
+#### 7.2.2.3. Development Evidence for Sprint Review
+
+
+#### 7.2.2.4. Testing Suite Evidence for Sprint Review
+
+
+
+#### 7.2.2.5. Execution Evidence for Sprint Review
+
+
+
+#### 7.2.2.6. Services Documentation Evidence for Sprint Review
+
+
+
+#### 7.2.2.7. Software Deployment Evidence for Sprint Review
+
+
+
+#### 7.2.2.8. Team Collaboration Insights during Sprint
 
 
 ## 7.3. Validation Interviews
