@@ -5961,8 +5961,6 @@ Link: 'https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312966_upc_edu_pe/I
 
   + La evaluación heurística aplicada a ElectroLink permitió al equipo practicar la auditoría de usabilidad y diseño inclusivo con una escala de severidad. Varios de los problemas encontrados, como mensajes de error genéricos, filtros sin resumen visible, acciones críticas sin confirmación o iconos sin etiquetas accesibles, sirven como lista de control para revisar las propias interfaces de TarjePAFI antes de las siguientes entregas.
 
-## Conclusiones y recomendaciones
-
 + TF:
 
   + TarjePAFI resuelve la gestión fragmentada del campus porque cada tecnología emergente cubre una parte del problema. La credencial NFC elimina los registros manuales: el usuario solo acerca su tarjeta, sin depender de la batería, la red o una aplicación en el celular, que eran justamente las fallas del carné digital mencionadas en las entrevistas. Los lectores IoT capturan la lectura en el lugar donde ocurre (aula, ingreso o cubículo) y la conservan ante cortes de red. MQTT y RabbitMQ desacoplan a los lectores del procesamiento y reparten cada evento entre Academic Attendance, Space and Facility y Data Management. Los servicios cloud permiten operar todo esto sin infraestructura propia en el campus. Juntas, estas tecnologías convierten cada lectura en un dato que se ve casi en tiempo real en la plataforma web, con lo que la universidad pasa de procesos aislados a una vista integrada de asistencia, accesos y ocupación.
@@ -5973,7 +5971,7 @@ Link: 'https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312966_upc_edu_pe/I
 
   + La automatización del ciclo de entrega redujo el trabajo manual y el riesgo en cada integración. GitHub Actions ejecuta las pruebas y publica la imagen Docker del backend en cada Pull Request e integración a develop, Netlify vuelve a publicar la Web App en cada cambio a main, y Swagger UI documenta las 66 operaciones del API con ejemplos y autorización JWT. Con esto, frontend y backend pudieron avanzar en paralelo sobre un contrato común.
 
-+ Recomendaciones:
+## Recomendaciones
 
   + Incorporar n8n como mejora futura para automatizar las acciones que ocurren después de un evento de dominio, sin trasladar reglas de negocio fuera del backend. Los flujos propuestos en la sección 4.1.1 son tres: avisar al estudiante cuando su reserva se libera por no activarla en los 10 minutos de tolerancia, alertar al personal de soporte cuando un lector queda fuera de línea y escalar la incidencia si no se resuelve a tiempo, y enviar cada semana y cada mes los reportes de asistencia y afluencia a los responsables administrativos. Como n8n se suscribiría a los eventos que ya circulan por RabbitMQ, se podrían agregar o cambiar canales de notificación sin volver a desplegar los servicios centrales.
 
@@ -5986,6 +5984,10 @@ Link: 'https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312966_upc_edu_pe/I
   + Integrar los adaptadores simulados del directorio de titulares y del sistema académico con los sistemas reales de la universidad. Como estas dependencias se modelaron como puertos, la integración solo requiere implementar nuevos adaptadores, sin modificar el núcleo del dominio.
 
   + Definir, junto con la universidad, políticas de retención y acceso a los datos de asistencia y accesos conforme a la Ley N° 29733 de Protección de Datos Personales. También se recomienda incorporar monitoreo de la infraestructura en Azure y planificar el escalamiento del plan B1 y de los consumidores de RabbitMQ a medida que aumenten los lectores y las sedes.
+
+# About the team
+
+Link del video: 'https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312966_upc_edu_pe/IQDpFeaRx-uPQolmtlgeaxCkAZd53MVfDWi2aKIHJeKni1M?e=OjJMoJ'
 
 # Bibliografía
 
@@ -6010,4 +6012,9 @@ Link del PPT: 'https://canva.link/6w07ca9lagsijv0'
 
 Link del Video: 'https://canva.link/bxmdxpftk3cfien'
 
-Link Front end: 'https://tarjepafi.netlify.app'
+Link WebApp: 'https://tarje-pafi.netlify.app/'
+
+Link BackEnd: 'https://tarjepafi-api-pafi7k2.azurewebsites.net/swagger-ui/index.html#/'
+
+Link Wokwi: 'https://wokwi.com/projects/481540943147128833'
+
