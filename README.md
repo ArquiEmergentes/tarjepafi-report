@@ -5948,6 +5948,32 @@ Link: 'https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312966_upc_edu_pe/I
 
   + La evaluación heurística aplicada a ElectroLink permitió al equipo practicar la auditoría de usabilidad y diseño inclusivo con una escala de severidad. Varios de los problemas encontrados, como mensajes de error genéricos, filtros sin resumen visible, acciones críticas sin confirmación o iconos sin etiquetas accesibles, sirven como lista de control para revisar las propias interfaces de TarjePAFI antes de las siguientes entregas.
 
+## Conclusiones y recomendaciones
+
++ TF:
+
+  + TarjePAFI resuelve la gestión fragmentada del campus porque cada tecnología emergente cubre una parte del problema. La credencial NFC elimina los registros manuales: el usuario solo acerca su tarjeta, sin depender de la batería, la red o una aplicación en el celular, que eran justamente las fallas del carné digital mencionadas en las entrevistas. Los lectores IoT capturan la lectura en el lugar donde ocurre (aula, ingreso o cubículo) y la conservan ante cortes de red. MQTT y RabbitMQ desacoplan a los lectores del procesamiento y reparten cada evento entre Academic Attendance, Space and Facility y Data Management. Los servicios cloud permiten operar todo esto sin infraestructura propia en el campus. Juntas, estas tecnologías convierten cada lectura en un dato que se ve casi en tiempo real en la plataforma web, con lo que la universidad pasa de procesos aislados a una vista integrada de asistencia, accesos y ocupación.
+
+  + Con el Sprint 2, que sumó 85 Story Points a los 105 del Sprint 1, la solución quedó funcionando de extremo a extremo con servicios reales. El Backend API en Spring Boot, organizado como monolito modular con un módulo por bounded context, se desplegó en Microsoft Azure con la base de datos PostgreSQL en Neon. La Web App en Netlify reemplazó la Fake API por los servicios desplegados. El lector ESP32 con MFRC522, simulado en Wokwi, publica sus lecturas en el broker de Azure. Como la URL del API se definió desde el Sprint 1 en los archivos de entorno de Angular, el cambio a los servicios reales no obligó a modificar componentes ni servicios del frontend.
+
+  + Las decisiones arquitectónicas del Capítulo IV se pudieron verificar con pruebas y no quedaron solo como diagramas. Las pruebas de integración con Testcontainers levantan PostgreSQL y RabbitMQ reales para comprobar la idempotencia de las lecturas, el envío de mensajes fallidos a dead-letter queues y la matriz de permisos por rol. La prueba de carga verifica un ritmo sostenido de 300 lecturas por minuto, por encima del mínimo de 200 definido en los escenarios de calidad, y una ráfaga de 200 lecturas sin pérdida. Esto respalda la elección de una arquitectura basada en eventos para absorber los picos de lecturas al inicio de clases.
+
+  + La automatización del ciclo de entrega redujo el trabajo manual y el riesgo en cada integración. GitHub Actions ejecuta las pruebas y publica la imagen Docker del backend en cada Pull Request e integración a develop, Netlify vuelve a publicar la Web App en cada cambio a main, y Swagger UI documenta las 66 operaciones del API con ejemplos y autorización JWT. Con esto, frontend y backend pudieron avanzar en paralelo sobre un contrato común.
+
++ Recomendaciones:
+
+  + Incorporar n8n como mejora futura para automatizar las acciones que ocurren después de un evento de dominio, sin trasladar reglas de negocio fuera del backend. Los flujos propuestos en la sección 4.1.1 son tres: avisar al estudiante cuando su reserva se libera por no activarla en los 10 minutos de tolerancia, alertar al personal de soporte cuando un lector queda fuera de línea y escalar la incidencia si no se resuelve a tiempo, y enviar cada semana y cada mes los reportes de asistencia y afluencia a los responsables administrativos. Como n8n se suscribiría a los eventos que ya circulan por RabbitMQ, se podrían agregar o cambiar canales de notificación sin volver a desplegar los servicios centrales.
+
+  + Atender la principal observación de las entrevistas de validación: cuando el lector rechace una tarjeta, el mensaje debe indicar el motivo (tarjeta bloqueada, matrícula pendiente o fuera de horario) y qué debe hacer el usuario. Se recomienda acompañarlo con material de apoyo, como un tutorial breve o carteles junto a los lectores, durante las primeras semanas de uso.
+
+  + Realizar un piloto con lectores físicos ESP32 y MFRC522 en un grupo reducido de aulas y cubículos antes de una implementación mayor. La simulación en Wokwi validó el firmware y la integración, pero no reemplaza las pruebas de cobertura Wi-Fi, alimentación eléctrica, distancia de lectura y resistencia del dispositivo en condiciones reales del campus.
+
+  + Reemplazar las credenciales basadas solo en el UID por tarjetas con autenticación criptográfica, como MIFARE DESFire, en una implementación real. El UID de una tarjeta NFC puede copiarse con herramientas accesibles, lo que permitiría suplantar a un usuario en la asistencia o en los accesos.
+
+  + Integrar los adaptadores simulados del directorio de titulares y del sistema académico con los sistemas reales de la universidad. Como estas dependencias se modelaron como puertos, la integración solo requiere implementar nuevos adaptadores, sin modificar el núcleo del dominio.
+
+  + Definir, junto con la universidad, políticas de retención y acceso a los datos de asistencia y accesos conforme a la Ley N° 29733 de Protección de Datos Personales. También se recomienda incorporar monitoreo de la infraestructura en Azure y planificar el escalamiento del plan B1 y de los consumidores de RabbitMQ a medida que aumenten los lectores y las sedes.
+
 # Bibliografía
 
 + Azizi, S., Nair, G., Rabiee, R., & Olofsson, T. (2020). Application of Internet of Things in academic buildings for space use efficiency using occupancy and booking data. Building and Environment, 186, 107355. https://doi.org/10.1016/j.buildenv.2020.107355
