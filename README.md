@@ -168,6 +168,17 @@ Repositorio del reporte: 'https://github.com/ArquiEmergentes/tarjepafi-report'
   <img src="assets/insight tb2 2.png" alt="insights1" width="500">
 </p>
 
++ TF1:
+
+<p align="center">
+  <img src="assets/insights-tf-0.png" alt="insights1" width="500">
+</p>
+
+<p align="center">
+  <img src="assets/insights-tf.png" alt="insights1" width="500">
+</p>
+
+
 
 
 
