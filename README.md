@@ -5459,6 +5459,19 @@ Finalmente, se cargó el firmware del lector en un proyecto ESP32 de Wokwi con e
 
 #### 7.2.2.8. Team Collaboration Insights during Sprint
 
+Durante el desarrollo de este segundo Sprint, el equipo de trabajo coordinó de manera colaborativa las actividades de diseño, estructuración de vistas, definición de esquemas de datos simulados y configuración de la infraestructura de despliegue completo de la aplicacion.
+
+**Collaboration Insights for Landing Page**
+
+<img src="assets/images/evidencesprint2/landing_com.png" alt="Lector NFC simulado en Wokwi" width="850">
+
+**Collaboration Insights for Frontend**
+
+<img src="assets/images/evidencesprint2/Front_com.png" alt="Lector NFC simulado en Wokwi" width="850">
+
+**Collaboration Insights for Backend**
+
+<img src="assets/images/evidencesprint2/back_com.png" alt="Lector NFC simulado en Wokwi" width="850">
 
 ## 7.3. Validation Interviews
 
